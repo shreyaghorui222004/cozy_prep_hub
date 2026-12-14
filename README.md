@@ -1,6 +1,6 @@
 # Cozy Prep Hub
 
-A modern, multi-user **Study & Placement Prep Dashboard** built with a glossy black glassmorphic UI, curated **DSA & Tech Interview Sheets** (including *Striver A2Z*, *TCS NQT Questions*, and *20 Essential DSA Patterns*), **660+ tech & quant companies**, an **Application Tracker (Table + Kanban)**, **Study Timer & Analytics**, **installable PWA support**, and **Google / Email cloud sync** powered by **Supabase**.
+A modern, multi-user **Study & Placement Prep Dashboard** built with a glossy black glassmorphic UI, curated **DSA & Tech Interview Sheets** (including *Striver A2Z* and *TCS NQT Questions*), **660+ tech & quant companies**, an **Application Tracker (Table + Kanban)**, **Study Timer & Analytics**, **installable PWA support**, and **Google / Email cloud sync** powered by **Supabase**.
 
 🌐 **Live App:** [cozyprephub.vercel.app](https://cozyprephub.vercel.app/)
 
@@ -30,12 +30,12 @@ A modern, multi-user **Study & Placement Prep Dashboard** built with a glossy bl
   - Install **Cozy Prep Hub** on Android, iPhone/iPad, Windows, and macOS from Chrome, Firefox, Safari, Edge, or Samsung Internet via `manifest.webmanifest` and `sw.js`.
   - Offline caching for the app shell, icons, and bundled study/company datasets, with automatic cloud sync when back online.
 - **Curated Study Sheets**
-  - **DSA Sheets:** *Striver A2Z*, *TCS NQT Questions*, and *20 Essential DSA Patterns* (all 20 patterns with LeetCode links & difficulty ordering).
+  - **DSA Sheets:** *Striver A2Z* and *TCS NQT Questions*.
   - **Tech, SQL & Career Sheets:** *SQL Practice*, *Top 110 SQL Queries*, *System Design Sheet* (32 HLD & LLD problems), *GenAI Interview Q&A*, *LLM & GenAI Questions*, *LLM & GenAI Topics*, *Resume Interview Questions*, *Aptitude Tracker*, and categorized *Interview Questions* across Core CS, Web, Languages & Databases.
   - Track completion status (`Not started`, `In progress`, `Done`, `Revise`), confidence ratings (`1–5`), custom notes, personal code/answers, random Practice mode, direct LeetCode/GFG/search links, and add your own custom questions.
   - **Spaced Repetition (`Due Today`):** Dashboard revision queue with **Easy / Hard / Forgot** ratings (`1d / 3d / 7d / 15d / 30d` intervals) and automatic interval adjustment.
   - **CodeMirror Editor & SQL.js Runner:** Syntax-highlighted code notes (`C++`, `Python`, `Java`, `SQL`, `JavaScript`, `Markdown`) and an **in-browser SQLite WebAssembly (SQL.js) runner** with pre-seeded sample tables for *SQL Practice* & *Top 110 SQL Queries*.
-  - **LeetCode & Codeforces Auto-Sync:** Automatically match solved problems from public Codeforces / LeetCode submissions to mark *Striver A2Z*, *20 Essential DSA Patterns*, and *TCS NQT* questions Done.
+  - **LeetCode & Codeforces Auto-Sync:** Automatically match solved problems from public Codeforces / LeetCode submissions to mark *Striver A2Z* and *TCS NQT* questions Done.
 - **Mock Interview Mode**
   - Pick any sheet or topic, practice under a per-question countdown timer, write or speak answers (Web Speech API dictation), self-rate into your spaced-repetition queue, and request optional **AI Feedback** via a secure Supabase Edge Function (`supabase/functions/ai-feedback`).
 - **PWA & Email Reminders**
