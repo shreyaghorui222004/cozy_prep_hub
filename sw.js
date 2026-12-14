@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cozy-prep-hub-v18';
+const CACHE_NAME = 'cozy-prep-hub-v19';
 const APP_ASSETS = [
   './',
   './index.html',
