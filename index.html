@@ -48,16 +48,27 @@ a.ql.lc{color:#fbbf24;border-color:rgba(251,191,36,.38);background:rgba(251,191,
 a.ql.gfg{color:#6bc9a0;border-color:rgba(107,201,160,.38);background:rgba(107,201,160,.12)}
 a.ql.srch{color:var(--tx2);border-color:var(--bd);background:rgba(255,255,255,.04);font-weight:500}
 .ql-ed{opacity:.45;padding:2px!important;min-height:0!important}.row:hover .ql-ed,.ql-ed:focus-visible{opacity:1}
-.pl{font-size:11px;padding:1px 8px;border-radius:20px;border:1px solid var(--bd);color:var(--tx2)}.pl.Easy,.pl.Low{color:var(--ok)}.pl.Medium,.pl.Must{color:var(--warn)}.pl.Hard,.pl.High{color:var(--err)}
-details{background:var(--card);backdrop-filter:blur(var(--bl));border:1px solid var(--bd);border-radius:14px;margin-bottom:10px;overflow:hidden}summary{padding:11px 14px;cursor:pointer;display:flex;gap:12px;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}summary .bar{width:90px;margin-left:auto}
-h1{margin:0;font-size:22px;font-weight:600;display:flex;align-items:center;gap:10px}h2{font-size:14px;margin:20px 0 10px;color:var(--lv);font-weight:600}
+.pl{font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--bd);color:#94A3B8;background:rgba(255,255,255,.04)}.pl.Easy,.pl.Low{color:#4ADE80;border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.10)}.pl.Medium,.pl.Must{color:#FDBA74;border-color:rgba(253,186,116,.38);background:rgba(253,186,116,.10)}.pl.Hard,.pl.High{color:#FDA4AF;border-color:rgba(253,164,175,.38);background:rgba(253,164,175,.10)}
+details{background:var(--card);backdrop-filter:blur(var(--bl));border:1px solid var(--bd);border-radius:14px;margin-bottom:10px;overflow:hidden}summary{padding:11px 14px;cursor:pointer;display:flex;gap:12px;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}summary b{color:#F9A8D4}summary .bar{width:90px;margin-left:auto}
+h1{margin:0;font-size:22px;font-weight:600;display:flex;align-items:center;gap:10px;color:#C4B5FD}h1 svg.i{color:#C4B5FD}h2{font-size:14px;margin:20px 0 10px;color:#A78BFA;font-weight:600}
 .fl{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:50;padding:8vh 14px;overflow:auto}.ov>div{width:min(640px,100%);margin:auto;background:rgba(14,16,24,.96);border:1px solid var(--bd);border-radius:18px;padding:16px}
-#dr{position:fixed;right:0;top:0;bottom:0;width:min(560px,100%);background:rgba(12,14,21,.97);border-left:1px solid var(--bd);padding:20px;overflow:auto;z-index:40;display:none}
+@keyframes drIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+#dr{position:fixed;right:0;top:0;bottom:0;width:min(580px,100%);background:linear-gradient(160deg,rgba(21,25,40,.95) 0%,rgba(12,15,25,.97) 58%,rgba(17,20,35,.96) 100%);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border-left:1px solid rgba(255,255,255,.14);box-shadow:inset 1px 0 0 rgba(255,255,255,.11),-14px 0 42px rgba(0,0,0,.55);padding:18px 20px 26px;overflow:auto;z-index:40;display:none;color:#E2E8F0;scrollbar-color:rgba(167,139,250,.35) transparent}
+#dr.open{animation:drIn .22s cubic-bezier(.22,1,.36,1)}
 #dr.sql-dr{width:min(820px,95vw)}
-#dr_rz{position:fixed;top:0;bottom:0;left:0;width:8px;cursor:col-resize;z-index:41;background:transparent}
+#dr_rz{position:fixed;top:0;bottom:0;left:0;width:8px;cursor:col-resize;z-index:41;background:transparent;transition:background .15s}
 #dr_rz:hover{background:rgba(167,139,250,.35)}
-#dr > pre,#dr #ans pre{white-space:pre-wrap;background:rgba(0,0,0,.35);border:1px solid var(--bd);border-radius:12px;padding:12px;font:13.5px/20px ui-monospace,Menlo,Consolas,monospace}
+.dr-hd{background:linear-gradient(135deg,rgba(167,139,250,.15),rgba(147,197,253,.07) 55%,rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.11);border-radius:14px;padding:11px 14px;margin-bottom:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.dr-cat{color:#C4B5FD;font-size:12px;font-weight:500}.q-title{font-size:19px;margin:6px 0 4px;color:#93C5FD;font-weight:600;line-height:1.35}
+.grad-h{background:linear-gradient(90deg,#C4B5FD,#93C5FD);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t-chip{font-size:11.5px;padding:2px 9px;border-radius:99px;border:1px solid rgba(249,168,212,.35);background:rgba(249,168,212,.11);color:#F9A8D4;font-weight:500}
+.st-sel{font-weight:600;transition:border-color .16s,box-shadow .16s}.st-Done{color:#4ADE80!important;border-color:rgba(74,222,128,.45)!important}.st-Inprogress{color:#FDBA74!important;border-color:rgba(253,186,116,.45)!important}.st-Revise{color:#FDE68A!important;border-color:rgba(253,230,138,.45)!important}
+.hint-box{border:1px solid rgba(252,211,77,.28);background:rgba(252,211,77,.07);border-radius:12px;padding:11px 13px;color:#E2E8F0;white-space:pre-wrap;line-height:1.6;font-size:13px}.hint-hd{color:#FCD34D!important}.sol-hd{color:#6EE7B7!important}
+#dr select,#dr input,#dr textarea,.sql-pane select,.sql-pane input,.sql-pane textarea{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:11px;color:#E2E8F0;transition:border-color .16s,box-shadow .16s}
+#dr select:focus,#dr input:focus,#dr textarea:focus,.sql-pane select:focus,.sql-pane input:focus,.sql-pane textarea:focus{outline:none;border-color:rgba(167,139,250,.68);box-shadow:0 0 0 3px rgba(167,139,250,.18)}
+#dr button,.sql-pane button{border-radius:11px;transition:all .16s}
+#dr > pre,#dr #ans pre,.sol-pre{white-space:pre-wrap;background:rgba(12,18,24,.72);border:1px solid rgba(110,231,183,.28);border-radius:12px;padding:12px;font:13.5px/20px ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;color:#6EE7B7;overflow:auto}
 .fm{display:grid;gap:10px;grid-template-columns:1fr 1fr}.fm label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--tx2)}.fm .w{grid-column:1/-1}.fm input,.fm select,.fm textarea{width:100%}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 10px;border-top:1px solid var(--bd);font-size:13px}th{color:var(--tx2);font-weight:500;font-size:12px}
 .kb{display:grid;grid-auto-flow:column;grid-auto-columns:250px;gap:12px;overflow:auto;padding-bottom:8px}.kc{background:rgba(255,255,255,.04);border:1px solid var(--bd);border-radius:14px;padding:10px;min-height:140px}.kc .a{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:9px;margin-top:8px;cursor:grab}
@@ -194,7 +205,10 @@ body.light select option{background:#fff;color:#151828}
 body.light button,body.light select,body.light input,body.light textarea{background-image:none;background-color:rgba(255,255,255,.92);color:var(--tx);border-color:rgba(20,26,48,.16)}
 body.light button.p{background:linear-gradient(180deg,#8b6ef3,#6d4de8);color:#fff;border-color:#6d4de8;box-shadow:0 6px 16px rgba(109,77,232,.28)}
 body.light .ov>div,body.light #dr{background:rgba(250,251,255,.98);color:var(--tx);border-color:rgba(20,26,48,.14)}
-body.light #dr > pre,body.light #dr #ans pre{background:rgba(20,26,48,.05);color:var(--tx)}
+body.light #dr > pre,body.light #dr #ans pre,body.light .sol-pre{background:rgba(20,26,48,.05);color:#0c8558;border-color:rgba(12,133,88,.25)}
+body.light #dr .q-title{color:#3556d4}body.light #dr .dr-cat{color:#6d4de8}body.light .grad-h{background:linear-gradient(90deg,#6d4de8,#2563eb);-webkit-background-clip:text;color:transparent}
+body.light #dr select,body.light #dr input,body.light #dr textarea,body.light .sql-pane select,body.light .sql-pane input,body.light .sql-pane textarea{background:rgba(255,255,255,.92);color:var(--tx);border-color:rgba(20,26,48,.16)}
+body.light summary b,body.light .t-chip{color:#b83280}body.light .hint-hd{color:#b7791f!important}body.light .hint-box{color:var(--tx);background:rgba(245,180,30,.10)}body.light h1{color:#5634cf}body.light h1 svg.i{color:#5634cf}
 body.light .rev-row,body.light .tk,body.light .tl,body.light .kc,body.light .cal-d{background:rgba(20,26,48,.04)}
 body.light .srow:hover,body.light .row:hover,body.light #sb .nv:hover{background:rgba(109,77,232,.08)}
 body.light .bar{background:rgba(20,26,48,.10)}
@@ -212,7 +226,10 @@ body.light .lg{background:#fff;border-color:rgba(20,26,48,.12)}
 .sql-box{border:1px solid var(--bd);border-radius:14px;padding:12px;background:rgba(255,255,255,.03);margin-top:12px}
 .sql-tbl{overflow:auto;max-height:240px;border:1px solid var(--bd);border-radius:10px;margin-top:8px}
 .sql-tbl table{margin:0}.sql-tbl th,.sql-tbl td{padding:6px 9px;font-size:12px;white-space:nowrap}
-.CodeMirror{height:240px;min-height:160px;max-height:360px;border-radius:11px;border:1px solid var(--bd);background:#0f121b!important;color:#e6eaf5!important;font-family:ui-monospace,"Cascadia Code",Menlo,Consolas,monospace!important;font-size:13.5px!important;line-height:20px!important;box-shadow:none!important}
+.CodeMirror{height:230px;min-height:160px;max-height:360px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#0f121b!important;color:#E2E8F0!important;font-family:ui-monospace,"Cascadia Code",Menlo,Consolas,monospace!important;font-size:13.5px!important;line-height:20px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 20px rgba(0,0,0,.32)!important;transition:border-color .16s,box-shadow .16s}
+.CodeMirror.CodeMirror-focused{border-color:rgba(167,139,250,.68)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 3px rgba(167,139,250,.18)!important}
+.CodeMirror-selected{background:rgba(147,197,253,.20)!important}.CodeMirror-focused .CodeMirror-selected{background:rgba(167,139,250,.28)!important}
+#cm_ta,#sql_ed_ta,#sqlsb_ta{background:#0f121b;color:#E2E8F0;font:13.5px/20px ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;padding:8px 10px}
 .CodeMirror-scroll{min-height:160px;max-height:360px;overflow:auto!important;margin-bottom:0!important;margin-right:0!important;padding-bottom:0!important}
 .CodeMirror-lines{padding:6px 0!important}
 .CodeMirror pre,.CodeMirror pre.CodeMirror-line,.CodeMirror pre.CodeMirror-line-like{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;margin:0!important;padding:0 10px!important;font-family:inherit!important;font-size:13.5px!important;line-height:20px!important;min-height:20px!important;box-shadow:none!important;white-space:pre!important}
@@ -241,7 +258,7 @@ body.light .CodeMirror-cursor{border-left-color:var(--ac)!important}
 .sql-hrz:hover::after{background:var(--ac);width:68px}
 .sql-tabs{display:flex;gap:6px;margin-bottom:10px;border-bottom:1px solid var(--bd);padding-bottom:8px;flex:none}
 .sql-sec{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}
-.sql-sec h4{margin:0 0 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--lv)}
+.sql-sec h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#A78BFA}
 .sql-hint{margin-top:12px}
 .sql-ed-wrap{display:flex;flex-direction:column;min-height:160px}
 .sql-qrow{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;cursor:pointer;border:1px solid transparent;margin-bottom:4px}
@@ -289,7 +306,7 @@ const syncLabel=()=>syncSt==='synced'?'Cloud synced':syncSt==='syncing'?'Syncing
 function updSyncUI(){document.querySelectorAll('[data-sync-dot]').forEach(e=>e.className='sdot '+syncClass());document.querySelectorAll('[data-sync-lbl]').forEach(e=>e.textContent=syncLabel())}
 async function pushCloud(immediate){clearTimeout(syncTimer);if(!sb||!authUser)return;const run=async()=>{syncSt='syncing';updSyncUI();try{const ts=lastTs||Date.now();const{error}=await sb.from('user_states').upsert({user_id:authUser.id,state:S,client_updated_at:ts},{onConflict:'user_id'});if(error)throw error;syncSt='synced';syncMsg=''}catch(e){syncSt='error';syncMsg=e.message||'Sync failed'}updSyncUI()};if(immediate)await run();else syncTimer=setTimeout(run,700)}
 async function syncAccount(user){if(!sb||!user)return;syncSt='syncing';updSyncUI();const uid=user.id,name=user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'Member';try{const{data:rem,error}=await sb.from('user_states').select('state,client_updated_at').eq('user_id',uid).maybeSingle();if(error)throw error;const loc=readLocal(uid);if(rem&&rem.state&&(!loc||(rem.client_updated_at||0)>=loc.ts)){S=cleanState(rem.state,name);lastTs=rem.client_updated_at||Date.now();writeLocal(uid,S,lastTs);syncSt='synced'}else if(loc&&loc.data){S=cleanState(loc.data,name);lastTs=loc.ts||Date.now();await pushCloud(true)}else{const g=readLocal(null);S=g&&guestDirty(g.data)?cleanState(g.data,name):cleanState(null,name);lastTs=Date.now();writeLocal(uid,S,lastTs);await pushCloud(true)}}catch(e){const loc=readLocal(uid);if(loc){S=cleanState(loc.data,name);lastTs=loc.ts}syncSt='error';syncMsg=e.message||'Could not load cloud state'}loadT();render()}
-function initSb(){const{url,key}=getSbCfg();if(!url||!key||!window.supabase?.createClient){sb=null;authReady=true;return false}sb=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});sb.auth.getSession().then(({data})=>{const u=data?.session?.user||null;authReady=true;if(u&&u.id!==authUser?.id){authUser=u;syncAccount(u)}else render()}).catch(()=>{authReady=true;render()});sb.auth.onAuthStateChange((ev,sess)=>{const u=sess?.user||null;authReady=true;if(ev==='SIGNED_OUT'){clearInterval(T.iv);T.run=false;T.base=0;T.startedAt=null;if(typeof mkStopRec==='function')mkStopRec();if(typeof MK!=='undefined'){clearInterval(MK.iv);MK.active=false;MK.done=false}authUser=null;syncSt='local';S=DEF();lastTs=0;$('#pal').style.display='none';$('#dr').style.display='none';$('#md').style.display='none';document.body.classList.remove('focus');render();return}if(u&&(u.id!==authUser?.id||ev==='SIGNED_IN'||ev==='USER_UPDATED')){const prev=authUser?.id;authUser=u;if(prev!==u.id)syncAccount(u);else render()}});return true}
+function initSb(){const{url,key}=getSbCfg();if(!url||!key||!window.supabase?.createClient){sb=null;authReady=true;return false}sb=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});sb.auth.getSession().then(({data})=>{const u=data?.session?.user||null;authReady=true;if(u&&u.id!==authUser?.id){authUser=u;syncAccount(u)}else render()}).catch(()=>{authReady=true;render()});sb.auth.onAuthStateChange((ev,sess)=>{const u=sess?.user||null;authReady=true;if(ev==='SIGNED_OUT'){clearInterval(T.iv);T.run=false;T.base=0;T.startedAt=null;if(typeof mkStopRec==='function')mkStopRec();if(typeof MK!=='undefined'){clearInterval(MK.iv);MK.active=false;MK.done=false}if(typeof closeDrawer==='function')closeDrawer(true);authUser=null;syncSt='local';S=DEF();lastTs=0;$('#pal').style.display='none';$('#md').style.display='none';document.body.classList.remove('focus');render();return}if(u&&(u.id!==authUser?.id||ev==='SIGNED_IN'||ev==='USER_UPDATED')){const prev=authUser?.id;authUser=u;if(prev!==u.id)syncAccount(u);else render()}});return true}
 const save=(skipCloud)=>{if(!skipCloud&&authUser&&typeof checkBadges==='function')checkBadges(true);lastTs=Date.now();writeLocal(authUser?.id||null,S,lastTs);if(!skipCloud&&authUser&&sb)pushCloud(false)};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -407,7 +424,7 @@ function theme(){const c=S.cfg,lt=c.theme==='light',r=document.documentElement.s
 function sidebar(){const w=(col&&!hov)?60:S.cfg.sbw,sb=$('#sb');sb.style.width=w+'px';sb.classList.toggle('nr',w<120);
  sb.innerHTML=`<div class="nv" data-a="col" title="Expand or collapse" role="button" tabindex="0"><span style="color:var(--lv)">${ic('menu')}</span><span class="lb"><b>Cozy Prep Hub</b></span></div><div class="nl">${NAV.map(([id,n,i])=>`<div class="nv ${id===route?'on':''}" data-a="go" data-id="${id}" title="${esc(n)}" role="link" tabindex="0">${ic(i)}<span class="lb">${esc(n)}</span></div>`).join('')}</div><div class="acc">${authUser?`<div class="nv" style="flex:1;min-width:0;padding:6px 8px" data-a="authOpen" title="${esc(authUser.email||'Account')}" role="button" tabindex="0">${avatarHtml(26)}<span class="lb lb-hide"><span style="display:block;font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis">${esc(acctName())}</span><span class="sm" style="display:flex;align-items:center;gap:5px;font-size:11px"><span class="sdot ${syncClass()}" data-sync-dot></span><span data-sync-lbl>${syncLabel()}</span></span></span></div><button class="g lb-hide" data-a="logout" title="Log out" aria-label="Log out">${ic('logout')}</button>`:`<div class="nv" style="flex:1" data-a="authOpen" title="Sign In / Log In" role="button" tabindex="0"><span style="color:var(--lv)">${ic('user')}</span><span class="lb">Sign In / Log In</span></div>`}</div><div id="rz" title="Drag to resize"></div>`;
  $('#main').style.paddingLeft=((col?60:S.cfg.sbw)+44)+'px'}
-function go(r){if(!authUser)return;if(route==='mock'&&r!=='mock')mkStopRec();kbIdx=-1;route=r;ui={q:'',f:'All',tp:'All',df:'All',so:'Original'};if(r!=='dash')col=true;location.hash='/'+r;$('#sb').classList.remove('mo');$('.mb').setAttribute('aria-expanded','false');if(pg(r))pushRecent('page',r,pg(r).name);render();$('#main').scrollTop=0}
+function go(r){if(!authUser)return;if(!NAV.some(n=>n[0]===r))r='dash';if(route==='mock'&&r!=='mock')mkStopRec();if(typeof closeDrawer==='function')closeDrawer(false,true);$('#pal').style.display='none';$('#md').style.display='none';$('#md').classList.remove('wide');kbIdx=-1;route=r;ui={q:'',f:'All',tp:'All',df:'All',so:'Original'};if(r!=='dash')col=true;if(location.hash.slice(2)!==r)location.hash='/'+r;$('#sb').classList.remove('mo');$('.mb').setAttribute('aria-expanded','false');if(pg(r))pushRecent('page',r,pg(r).name);render();$('#main').scrollTop=0}
 function render(){theme();if(!authReady){document.body.classList.add('locked');$('#sb').innerHTML='';$('#main').classList.remove('sql-full');$('#main').innerHTML=`<div class="card gate" style="text-align:center"><div class="gate-hd" style="justify-content:center;margin-bottom:0"><img src="./cozy-prep-icon.svg" alt=""><div><h2 style="margin:0;color:var(--tx)">Cozy Prep Hub</h2><div class="sm">Checking your session…</div></div></div></div>`;return}if(!authUser){document.body.classList.add('locked');$('#sb').innerHTML='';$('#dr').style.display='none';$('#pal').style.display='none';document.body.classList.remove('focus');$('#main').classList.remove('sql-full');$('#main').innerHTML=`<div class="card gate"><div class="gate-hd"><img src="./cozy-prep-icon.svg" alt=""><div style="flex:1;min-width:0"><h2 style="margin:0;color:var(--tx)">Cozy Prep Hub</h2><div class="sm">Sign in to access your prep sheets, tracker &amp; analytics</div></div>${canInstallUI()?`<button class="p pwa-btn" data-a="installApp" title="Install Cozy Prep Hub App">${ic('dl')}<span>Install</span></button>`:''}</div>${authFormHtml()}</div>`;return}document.body.classList.remove('locked');sidebar();const isSqlWs=route==='sql';$('#main').classList.toggle('sql-full',isSqlWs);const v=isSqlWs?sqlView:({dash,mock,comps,apps,tools,ana,set})[route];$('#main').innerHTML=`<div class="wrap">${v?v():pageView(pg(route))}</div>`;if(isSqlWs)initSqlWs();else if(pg(route))list();if(route==='comps')cmpList();if(route==='mock'&&MK.active)mkTick();tick2();fmRender()}
 // ---------- dashboard
 const W=(k,cls,html)=>S.cfg.hide[k]?'':`<section class="card ${cls}" data-w="${k}">${html}</section>`;
@@ -442,7 +459,7 @@ const qUrl=i=>((S.items[i.id]||{}).link||i.link||'').trim();
 const qFallback=i=>{const q=i.t+(i.p==='sql'||i.p==='sqlq'?' sql query practice':['striver','tcs','tcsp'].includes(i.p)?' leetcode geeksforgeeks':'');return 'https://www.google.com/search?q='+encodeURIComponent(q)};
 const qSite=u=>{try{const h=new URL(u).hostname.replace(/^www\./,'').toLowerCase();if(h.includes('leetcode'))return['LeetCode','lc'];if(h.includes('geeksforgeeks'))return['GFG','gfg'];if(h.includes('takeuforward'))return['TUF',''];if(h.includes('hackerrank'))return['HackerRank',''];if(h.includes('codingninjas')||h.includes('naukri'))return['Naukri',''];if(h.includes('codeforces'))return['Codeforces',''];if(h.includes('interviewbit'))return['InterviewBit',''];return[h.split('.')[0],'']}catch(e){return['Link','']}};
 const qLinkHtml=i=>{const u=qUrl(i);if(u){const[lbl,cls]=qSite(u);return `<a class="ql ${cls}" href="${esc(u)}" target="_blank" rel="noopener" data-a="ext" title="${esc(u)}">${esc(lbl)} ↗</a><button class="g ql-ed" data-a="qlk" title="Edit direct link" aria-label="Edit link">${ic('pen')}</button>`}return `<a class="ql srch" href="${esc(qFallback(i))}" target="_blank" rel="noopener" data-a="ext" title="Search this question online">Search ↗</a><button class="g ql-ed" data-a="qlk" title="Add direct link" aria-label="Add link">${ic('pen')}</button>`};
-const row=i=>{const s=st(i),m=S.items[i.id]||{};return `<div class="row ${s==='Done'?'d':''}" data-id="${i.id}"><input type="checkbox" data-a="chk" ${s==='Done'?'checked':''} aria-label="Done"><div class="t" data-a="open" tabindex="0">${esc(i.t)}${m.doneAt?`<span class="sm"> · ${m.doneAt}</span>`:''}</div>${i.lv?`<span class="pl ${esc(i.lv)}">${esc(i.lv)}</span>`:'<span></span>'}<div class="ql-cell">${qLinkHtml(i)}</div><select data-a="st" aria-label="Status">${ST.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join('')}</select><button class="g rv ${s==='Revise'?'on':''}" data-a="rv" title="Needs revision">${ic('refresh')}</button><button class="g ${m.bm?'on':''}" data-a="bm" title="Bookmark">${ic('star')}</button></div>`};
+const row=i=>{const s=st(i),m=S.items[i.id]||{};return `<div class="row ${s==='Done'?'d':''}" data-id="${i.id}"><input type="checkbox" data-a="chk" ${s==='Done'?'checked':''} aria-label="Done"><div class="t" data-a="open" tabindex="0">${esc(i.t)}${m.doneAt?`<span class="sm"> · ${m.doneAt}</span>`:''}</div>${i.lv?`<span class="pl ${esc(i.lv)}">${esc(i.lv)}</span>`:'<span></span>'}<div class="ql-cell">${qLinkHtml(i)}</div><select class="st-sel st-${s.replace(/\s+/g,'')}" data-a="st" aria-label="Status">${ST.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join('')}</select><button class="g rv ${s==='Revise'?'on':''}" data-a="rv" title="Needs revision">${ic('refresh')}</button><button class="g ${m.bm?'on':''}" data-a="bm" title="Bookmark">${ic('star')}</button></div>`};
 // ---------- SQL Practice & Top 110 SQL Queries 1->8 workspace
 let SQLW={curId:'',tblPick:'__rel__',tables:[],schemas:{},rows:{},counts:{},relTables:[],expOut:null,expNote:'',expErr:'',res:null,err:'',ms:0,match:null,leftPct:30,loadedFor:'',drW:0};
 function sqlItemsList(){
@@ -468,9 +485,9 @@ function sqlDetectTables(it,tbls){
 }
 function sqlDescribe(it,rel){
  const tblStr=rel.length?rel.map(t=>`<code>${esc(t)}</code>`).join(', '):'the sample database';
- return `<div style="line-height:1.65;font-size:13.5px;color:var(--tx)">
-  <p style="margin:0 0 6px"><b>Problem:</b> ${esc(it.t)}</p>
-  <p class="sm" style="margin:0">Topic: <b>${esc(it.g)}</b>${it.lv?` · Difficulty: <b>${esc(it.lv)}</b>`:''}. Inspect the actual records in ${tblStr} below, then write and execute your SQLite query.</p>
+ return `<div style="line-height:1.65;font-size:13.5px;color:#E2E8F0">
+  <p style="margin:0 0 6px"><b style="color:#93C5FD">Problem:</b> ${esc(it.t)}</p>
+  <p class="sm" style="margin:0;color:#94A3B8">Topic: ${topicBadge(it.g)}${it.lv?` · Difficulty: <span class="pl ${esc(it.lv)}">${esc(it.lv)}</span>`:''}. Inspect the actual records in ${tblStr} below, then write and execute your SQLite query.</p>
  </div>`;
 }
 function sqlTableHtml(cols,rows,limit=50){
@@ -567,13 +584,14 @@ function sqlResHtml(){
 }
 function sqlFlowHtml(it,opts={}){
  const m=meta(it.id),s=st(it),taId=opts.taId||'sql_ed_ta',dynId=opts.dynId||'sql_dyn',resId=opts.resId||'sql_ws_res',runAct=opts.runAct||'sqlWsRun',resetQAct=opts.resetQAct||'sqlWsResetQ',resetDbAct=opts.resetDbAct||'sqlWsResetDb';
+ const stCls='st-'+s.replace(/\s+/g,'');
  return `<div class="sql-sec" style="margin-top:6px;padding-top:8px">
    <h4>1. Question Description</h4>
    <div class="fl" style="margin:0 0 8px;align-items:center">
-    <span class="off-tag">${esc(it.g)}</span>
+    ${topicBadge(it.g)}
     ${it.lv?`<span class="pl ${esc(it.lv)}">${esc(it.lv)}</span>`:''}
     ${qLinkHtml(it)}
-    <select data-a="${opts.stAct||'sqlSt'}" data-id="${it.id}" aria-label="Completion status">${ST.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join('')}</select>
+    <select class="st-sel ${stCls}" data-a="${opts.stAct||'sqlSt'}" data-id="${it.id}" aria-label="Completion status">${ST.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join('')}</select>
     <select data-a="conf" data-id="${it.id}" aria-label="Confidence"><option value="">Conf</option>${[1,2,3,4,5].map(n=>`<option ${m.conf==n?'selected':''}>${n}</option>`).join('')}</select>
     <button data-a="${opts.bmAct||'sqlBm'}" data-id="${it.id}" class="${m.bm?'on':''}" title="Bookmark">★</button>
    </div>
@@ -589,7 +607,7 @@ function sqlFlowHtml(it,opts={}){
   <div class="sql-sec">
    <h4>4. SQL Code Editor <span class="sm" style="text-transform:none;font-weight:400">(SQLite · saved automatically)</span></h4>
    <div class="sql-ed-wrap">
-    <textarea id="${taId}" data-a="mine" data-id="${it.id}" placeholder="-- Write your SQL query here..." style="min-height:170px;font-family:ui-monospace,Consolas,monospace">${esc(m.mine||'')}</textarea>
+    <textarea id="${taId}" data-a="mine" data-id="${it.id}" placeholder="-- Write your SQL query here..." style="min-height:170px">${esc(m.mine||'')}</textarea>
    </div>
   </div>
   <div class="ctl" style="margin-top:10px;align-items:center">
@@ -603,8 +621,8 @@ function sqlFlowHtml(it,opts={}){
   </div>
   <div class="sql-sec">
    <h4>7. Hints &amp; Model Answer</h4>
-   <details class="sql-hint" style="margin-top:6px"><summary><b>Hint</b><span class="sm" style="margin-left:auto">Click to expand</span></summary><div class="sm" style="padding:0 14px 14px;color:var(--tx);white-space:pre-wrap;line-height:1.6">${esc(it.tip||'Review the table schemas and records in Section 2, then filter or join only the needed columns.')}</div></details>
-   <details class="sql-hint" style="margin-top:8px"><summary><b>Model Answer / Solution</b><span class="sm" style="margin-left:auto">Click to expand</span></summary><div style="padding:0 14px 14px">${it.a?`<pre style="white-space:pre-wrap;background:rgba(0,0,0,.32);border:1px solid var(--bd);border-radius:10px;padding:10px;font:13px/20px ui-monospace,Consolas,monospace;margin:0 0 8px">${esc(it.a)}</pre><button class="rbtn" data-a="sqlUseSol" data-id="${it.id}">Copy Solution to Editor</button>`:'<div class="sm">No pre-written model SQL stored for this question.</div>'}</div></details>
+   <details class="sql-hint" style="margin-top:6px"><summary><b class="hint-hd">Hint</b><span class="sm" style="margin-left:auto">Click to expand</span></summary><div style="padding:0 14px 14px"><div class="hint-box">${esc(it.tip||'Review the table schemas and records in Section 2, then filter or join only the needed columns.')}</div></div></details>
+   <details class="sql-hint" style="margin-top:8px"><summary><b class="sol-hd">Model Answer / Solution</b><span class="sm" style="margin-left:auto">Click to expand</span></summary><div style="padding:0 14px 14px">${it.a?`<pre class="sol-pre" style="margin:0 0 8px">${esc(it.a)}</pre><button class="rbtn ez" data-a="sqlUseSol" data-id="${it.id}">Copy Solution to Editor</button>`:'<div class="sm">No pre-written model SQL stored for this question.</div>'}</div></details>
   </div>
   <div class="sql-sec">
    <h4>8. Notes</h4>
@@ -612,7 +630,7 @@ function sqlFlowHtml(it,opts={}){
   </div>`;
 }
 async function sqlExecInto(it,taSel,resSel,dynSel){
- const raw=(_cm&&document.contains(_cm.getWrapperElement())?_cm.getValue():($(taSel)?.value||meta(it.id).mine||'')).trim();
+ const raw=(_cm&&document.body.contains(_cm.getWrapperElement())?_cm.getValue():($(taSel)?.value||meta(it.id).mine||'')).trim();
  meta(it.id).mine=raw;save();
  const resBox=$(resSel);
  if(!raw){SQLW.err='Please enter a SQL query first.';SQLW.res=null;SQLW.match=null;if(resBox)resBox.innerHTML=sqlResHtml();return}
@@ -638,7 +656,7 @@ function sqlView(){
  const tps=[...new Set(allSql.map(i=>i.g))],dfs=[...new Set(allSql.map(i=>i.lv).filter(Boolean))];
  const prevId=idx>0?pool[idx-1].id:'',nextId=(idx>=0&&idx+1<pool.length)?pool[idx+1].id:'';
  return `<div class="sql-top">
-   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1 style="font-size:19px">${ic('db')} ${esc(p.name)}</h1><span class="off-tag on">${pr.d}/${pr.n} Done (${pr.pct}%)</span></div>
+   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1 style="font-size:19px">${ic('db')} <span class="grad-h">${esc(p.name)}</span></h1><span class="off-tag on">${pr.d}/${pr.n} Done (${pr.pct}%)</span></div>
    <div class="ctl" style="align-items:center">
     <select id="tp" aria-label="Topic filter" style="padding:4px 8px;font-size:12px"><option>All</option>${tps.map(x=>`<option ${x===ui.tp?'selected':''}>${esc(x)}</option>`).join('')}</select>
     <select id="df" aria-label="Difficulty filter" style="padding:4px 8px;font-size:12px"><option>All</option>${dfs.map(x=>`<option ${x===ui.df?'selected':''}>${esc(x)}</option>`).join('')}</select>
@@ -670,7 +688,7 @@ function initSqlWs(){
  if(sp&&ws)sp.onpointerdown=e=>{e.preventDefault();const rc=ws.getBoundingClientRect();const mv=ev=>{SQLW.leftPct=Math.max(18,Math.min(55,Math.round(100*(ev.clientX-rc.left)/rc.width)));ws.style.setProperty('--sql-l',SQLW.leftPct+'%');if(_cm)_cm.refresh?.()},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
 }
 function pageView(p){const a=items(p),pr=prog(a),tps=[...new Set(a.map(i=>i.g))],dfs=[...new Set(a.map(i=>i.lv).filter(Boolean))];
- return `<h1>${ic(PI[p.id])} ${esc(p.name)}</h1><div class="sm" style="margin-top:4px">${pr.n} total · ${pr.d} completed · ${pr.n-pr.d} remaining · ${pr.pct}%</div><div class="bar" style="margin:10px 0"><div style="width:${pr.pct}%"></div></div>
+ return `<h1>${ic(PI[p.id])} <span class="grad-h">${esc(p.name)}</span></h1><div class="sm" style="margin-top:4px">${pr.n} total · ${pr.d} completed · ${pr.n-pr.d} remaining · ${pr.pct}%</div><div class="bar" style="margin:10px 0"><div style="width:${pr.pct}%"></div></div>
  <div class="fl"><input id="q" placeholder="Search…" aria-label="Search this sheet" value="${esc(ui.q)}" style="flex:1;min-width:150px"><select id="f" aria-label="Status filter">${['All','Completed','Not completed','Bookmarked','Needs revision'].map(x=>`<option ${x===ui.f?'selected':''}>${x}</option>`).join('')}</select><select id="tp" aria-label="Topic"><option>All</option>${tps.map(x=>`<option ${x===ui.tp?'selected':''}>${esc(x)}</option>`).join('')}</select>${dfs.length?`<select id="df" aria-label="Difficulty"><option>All</option>${dfs.map(x=>`<option ${x===ui.df?'selected':''}>${esc(x)}</option>`).join('')}</select>`:''}<select id="so" aria-label="Sort">${['Original','A–Z'].map(x=>`<option ${x===ui.so?'selected':''}>${x}</option>`).join('')}</select>${a.some(i=>i.a||i.tip)?'<button data-a="rand">Practice</button>':''}${['sql','sqlq'].includes(p.id)?'<button data-a="sqlSandbox">SQL Sandbox</button>':''}${['striver','tcsp','tcs'].includes(p.id)?'<button data-a="openProfileSync">Sync LC / CF</button>':''}<button class="p" data-a="add">+ Add</button></div><div id="list"></div>`}
 function list(){kbIdx=-1;const p=pg(route);if(!p)return;const q=ui.q.toLowerCase(),f=ui.f;let a=items(p).filter(i=>{const s=st(i),m=S.items[i.id]||{};return(!q||(i.t+i.g+i.a+i.tip).toLowerCase().includes(q))&&(ui.tp==='All'||i.g===ui.tp)&&(ui.df==='All'||i.lv===ui.df)&&(f==='All'||(f==='Completed'?s==='Done':f==='Not completed'?s!=='Done':f==='Bookmarked'?m.bm:s==='Revise'))});
  if(ui.so==='A–Z')a=[...a].sort((x,y)=>x.t.localeCompare(y.t));const g={};a.forEach(i=>(g[i.g]=g[i.g]||[]).push(i));const ks=Object.keys(g),open=q||f!=='All'||ui.tp!=='All'||ks.length<=5;
@@ -1026,7 +1044,7 @@ const googleG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true
 function authMsg(txt,ok){const e=$('#amsg');if(!e)return;e.className=ok?'msg-ok':'msg-err';e.textContent=txt;e.style.display=txt?'block':'none'}
 function authFormHtml(){const cfg=getSbCfg();return `${!sb?'<div class="msg-err">Online backend not connected yet. Add your Supabase Project URL and Anon Key below to enable Google &amp; Email login.</div>':''}<button type="button" class="auth-g" data-a="oauthGoogle">${googleG}<span>Continue with Google</span></button><div class="auth-div">or continue with email</div><div class="tabs"><button type="button" class="${authTab==='in'?'p':''}" data-a="atab" data-v="in">Sign In (Log In)</button><button type="button" class="${authTab==='up'?'p':''}" data-a="atab" data-v="up">Sign Up</button></div><div id="amsg" style="display:none"></div><form data-a="asubmit" class="fm" style="grid-template-columns:1fr">${authTab==='up'?'<label>Display name<input name="name" placeholder="Your name" required></label>':''}<label>Email<input name="email" type="email" placeholder="you@example.com" required autocomplete="email"></label><label>Password<input name="pw" type="password" minlength="6" placeholder="Minimum 6 characters" required autocomplete="${authTab==='in'?'current-password':'new-password'}"></label><div class="ctl" style="margin-top:4px;justify-content:space-between;align-items:center"><button class="p" style="flex:1">${authTab==='in'?'Sign In':'Create Account'}</button>${authTab==='in'?'<button type="button" class="g" data-a="forgotPw">Forgot password?</button>':''}</div></form>${hasDefSb?'':`<details style="margin-top:14px;margin-bottom:0" ${!sb?'open':''}><summary class="sm"><b>Online Database Setup (Supabase)</b></summary><div style="padding:0 14px 14px"><form data-a="sbsave" class="fm" style="grid-template-columns:1fr"><label>Supabase Project URL<input name="url" placeholder="https://your-project.supabase.co" value="${esc(cfg.url)}" required></label><label>Supabase Anon Key<input name="key" placeholder="sb_publishable_... or eyJ..." value="${esc(cfg.key)}" required></label><div class="ctl"><button class="p">Save & Connect</button></div></form></div></details>`}`}
 function openAuth(tab){if(tab)authTab=tab;if(!authUser){render();return}$('#mb').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 style="margin:0">Account & Cloud Sync</h2><button class="g" data-a="mx" aria-label="Close">${ic('x')}</button></div><div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">${avatarHtml(44)}<div><div style="font-size:16px;font-weight:600">${esc(acctName())}</div><div class="sm">${esc(authUser.email||'')} · ${esc(authUser.app_metadata?.provider||'email')}</div><div class="sm" style="display:flex;align-items:center;gap:6px;margin-top:3px"><span class="sdot ${syncClass()}" data-sync-dot></span><span data-sync-lbl>${syncLabel()}</span></div></div></div>${syncMsg?`<div class="msg-err">${esc(syncMsg)}</div>`:''}<div class="ctl"><button data-a="syncNow">Sync now</button><button data-a="go" data-id="set" onclick="$('#md').style.display='none'">Settings</button><button class="p" data-a="logout">Sign out / Log out</button><button data-a="mx">Close</button></div>`;$('#md').style.display='block'}
-async function logout(){clearInterval(T.iv);T.run=false;T.base=0;T.startedAt=null;mkStopRec();clearInterval(MK.iv);MK.active=false;MK.done=false;if(sb&&authUser){await pushCloud(true);await sb.auth.signOut();toast('Signed out')}authUser=null;syncSt='local';syncMsg='';$('#md').style.display='none';$('#dr').style.display='none';$('#pal').style.display='none';document.body.classList.remove('focus');S=DEF();lastTs=0;render()}
+async function logout(){clearInterval(T.iv);T.run=false;T.base=0;T.startedAt=null;mkStopRec();clearInterval(MK.iv);MK.active=false;MK.done=false;closeDrawer(true);if(sb&&authUser){await pushCloud(true);await sb.auth.signOut();toast('Signed out')}authUser=null;syncSt='local';syncMsg='';$('#md').style.display='none';$('#pal').style.display='none';document.body.classList.remove('focus');S=DEF();lastTs=0;render()}
 // ---------- CodeMirror, SQL.js runner & LeetCode/Codeforces sync
 const _extP={};
 function loadCss(h){if(document.querySelector(`link[href="${h}"]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=h;document.head.appendChild(l)}
@@ -1098,7 +1116,7 @@ function renderSqlRes(res){
 }
 async function runSqlQuery(q,outSel){
  const out=$(outSel);if(!out)return;
- const sql=(_cm&&document.contains(_cm.getWrapperElement())?_cm.getValue():q||'').trim();
+ const sql=(_cm&&document.body.contains(_cm.getWrapperElement())?_cm.getValue():q||'').trim();
  if(!sql){out.innerHTML='<div class="msg-err">Enter a SQL query first.</div>';return}
  out.innerHTML='<div class="sm">Loading SQLite WebAssembly engine…</div>';
  try{
@@ -1174,29 +1192,51 @@ function openProfileSyncModal(){
  $('#md').style.display='block';
 }
 // ---------- drawer, palette, modal
-function openI(id,hide){if(!authUser)return;const i=all().find(x=>x.id===id);if(!i)return;if(i.p==='sql'&&!hide){$('#dr').style.display='none';SQLW.curId=id;SQLW.tblPick='__rel__';SQLW.res=null;SQLW.err='';SQLW.match=null;route='sql';col=true;location.hash='/sql';render();return}const m=meta(id),lu=qUrl(i),isSql=['sql','sqlq'].includes(i.p),curLang=m.lang||(isSql?'text/x-sql':S.cfg.codeLang||'text/x-c++src');pushRecent('item',id,i.t);
- const dr=$('#dr');dr.style.display='block';dr.classList.toggle('sql-dr',isSql&&!SQLW.drW);dr.style.width=SQLW.drW?(SQLW.drW+'px'):'';
+let activeDrId=null;
+function flushDrawer(){
+ if(!activeDrId)return;
+ const m=meta(activeDrId);let changed=false;
+ if(_cm&&document.body.contains(_cm.getWrapperElement())){const v=_cm.getValue();if(v!==(m.mine||'')){m.mine=v;changed=true}}
+ else{const ta=$('#cm_ta');if(ta&&ta.value!==(m.mine||'')){m.mine=ta.value;changed=true}}
+ const nta=$('#dr textarea[data-a="note"]');
+ if(nta&&nta.value!==(m.note||'')){m.note=nta.value;changed=true}
+ if(changed)save();
+}
+function closeDrawer(skipSave,forceAll){
+ if(!skipSave)flushDrawer();
+ if(_cm&&(forceAll||$('#dr')?.contains(_cm.getWrapperElement())||!document.body.contains(_cm.getWrapperElement()))){try{_cm.toTextArea()}catch(e){}_cm=null}
+ activeDrId=null;
+ SQLW.res=null;SQLW.err='';SQLW.match=null;SQLW.tblPick='__rel__';
+ const dr=$('#dr');
+ if(dr){dr.classList.remove('open','sql-dr');dr.style.display='none';dr.innerHTML=''}
+}
+const TOPIC_TONES=[['#F9A8D4','rgba(249,168,212,.11)','rgba(249,168,212,.35)'],['#93C5FD','rgba(147,197,253,.11)','rgba(147,197,253,.35)'],['#C4B5FD','rgba(196,181,253,.11)','rgba(196,181,253,.35)'],['#6EE7B7','rgba(110,231,183,.11)','rgba(110,231,183,.35)'],['#FDE68A','rgba(253,230,138,.11)','rgba(253,230,138,.35)']];
+function topicBadge(g){const s=String(g||'');let h=0;for(let k=0;k<s.length;k++)h=(h*31+s.charCodeAt(k))|0;const[fg,bg,bd]=TOPIC_TONES[Math.abs(h)%TOPIC_TONES.length];return `<span class="t-chip" style="color:${fg};background:${bg};border-color:${bd}">${esc(s)}</span>`}
+function openI(id,hide){if(!authUser)return;const i=all().find(x=>x.id===id);if(!i)return;flushDrawer();if(i.p==='sql'&&!hide){closeDrawer(true);SQLW.curId=id;SQLW.tblPick='__rel__';SQLW.res=null;SQLW.err='';SQLW.match=null;route='sql';col=true;location.hash='/sql';render();return}const m=meta(id),lu=qUrl(i),s=st(i),stCls='st-'+s.replace(/\s+/g,''),isSql=['sql','sqlq'].includes(i.p),curLang=m.lang||(isSql?'text/x-sql':S.cfg.codeLang||'text/x-c++src');pushRecent('item',id,i.t);
+ activeDrId=id;
+ const dr=$('#dr');dr.classList.remove('open');dr.style.display='block';dr.classList.toggle('sql-dr',isSql&&!SQLW.drW);dr.style.width=SQLW.drW?(SQLW.drW+'px'):'';
+ requestAnimationFrame(()=>dr.classList.add('open'));
  if(isSql){
   SQLW.curId=id;SQLW.tblPick='__rel__';SQLW.res=null;SQLW.err='';SQLW.match=null;
-  dr.innerHTML=`<div id="dr_rz" title="Drag left edge to resize"></div><div style="display:flex;justify-content:space-between;align-items:center"><span class="sm">${esc(pg(i.p).name)} · ${esc(i.g)} · ${esc(i.src||'custom')}</span><button class="g" data-a="dx" aria-label="Close">${ic('x')}</button></div><h2 style="font-size:19px;margin:8px 0 4px;color:var(--tx)">${esc(i.t)}${lu?` <a href="${esc(lu)}" target="_blank" rel="noopener" style="color:var(--lv)">↗</a>`:''}</h2>${sqlFlowHtml(i,{taId:'cm_ta',dynId:'sql_dr_dyn',resId:'sql_dr_res',runAct:'sqlDrRun',resetQAct:'sqlDrResetQ',resetDbAct:'sqlDrResetDb',stAct:'dst',bmAct:'dbm'})}`;
+  dr.innerHTML=`<div id="dr_rz" title="Drag left edge to resize"></div><div class="dr-hd"><div style="display:flex;justify-content:space-between;align-items:center"><span class="dr-cat">${esc(pg(i.p).name)} · ${topicBadge(i.g)} · <span class="sm">${esc(i.src||'custom')}</span></span><button class="g" data-a="dx" aria-label="Close">${ic('x')}</button></div><h2 class="q-title">${esc(i.t)}${lu?` <a href="${esc(lu)}" target="_blank" rel="noopener" style="color:var(--lv)">↗</a>`:''}</h2></div>${sqlFlowHtml(i,{taId:'cm_ta',dynId:'sql_dr_dyn',resId:'sql_dr_res',runAct:'sqlDrRun',resetQAct:'sqlDrResetQ',resetDbAct:'sqlDrResetDb',stAct:'dst',bmAct:'dbm'})}`;
   initCodeEditor($('#cm_ta'),id,'text/x-sql',()=>sqlExecInto(i,'#cm_ta','#sql_dr_res','#sql_dr_dyn'));
   sqlRefreshLiveData(i,false,'#sql_dr_dyn');
  }else{
-  dr.innerHTML=`<div id="dr_rz" title="Drag left edge to resize"></div><div style="display:flex;justify-content:space-between"><span class="sm">${esc(pg(i.p).name)} · ${esc(i.g)} · ${esc(i.src||'custom')}</span><button class="g" data-a="dx" aria-label="Close">${ic('x')}</button></div><h2 style="font-size:19px;margin:10px 0;color:var(--tx)">${esc(i.t)}${lu?` <a href="${esc(lu)}" target="_blank" rel="noopener" style="color:var(--lv)">↗</a>`:''}</h2>
-  <div class="fl"><select data-a="dst" data-id="${id}" aria-label="Status">${ST.map(x=>`<option ${x===st(i)?'selected':''}>${x}</option>`).join('')}</select><select data-a="conf" data-id="${id}" aria-label="Confidence"><option value="">Confidence</option>${[1,2,3,4,5].map(n=>`<option ${m.conf==n?'selected':''}>${n}</option>`).join('')}</select><button data-a="dbm" data-id="${id}" class="${m.bm?'on':''}">★ Bookmark</button></div>
+  dr.innerHTML=`<div id="dr_rz" title="Drag left edge to resize"></div><div class="dr-hd"><div style="display:flex;justify-content:space-between;align-items:center"><span class="dr-cat">${esc(pg(i.p).name)} · ${topicBadge(i.g)} · <span class="sm">${esc(i.src||'custom')}</span></span><button class="g" data-a="dx" aria-label="Close">${ic('x')}</button></div><h2 class="q-title">${esc(i.t)}${lu?` <a href="${esc(lu)}" target="_blank" rel="noopener" style="color:var(--lv)">↗</a>`:''}</h2></div>
+  <div class="fl"><select class="st-sel ${stCls}" data-a="dst" data-id="${id}" aria-label="Status">${ST.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join('')}</select><select data-a="conf" data-id="${id}" aria-label="Confidence"><option value="">Confidence</option>${[1,2,3,4,5].map(n=>`<option ${m.conf==n?'selected':''}>${n}</option>`).join('')}</select><button data-a="dbm" data-id="${id}" class="${m.bm?'on':''}">★ Bookmark</button></div>
   <div class="fl" style="align-items:center"><input data-a="qlink" data-id="${id}" placeholder="Direct question URL (LeetCode, GFG, etc.)…" value="${esc(lu)}" aria-label="Direct question URL" style="flex:1;min-width:180px">${lu?`<a class="ql ${qSite(lu)[1]}" href="${esc(lu)}" target="_blank" rel="noopener" style="padding:7px 12px">${esc(qSite(lu)[0])} ↗</a>`:`<a class="ql srch" href="${esc(qFallback(i))}" target="_blank" rel="noopener" style="padding:7px 12px">Search ↗</a>`}</div>
   ${i.x?`<div class="sm">${Object.entries(i.x).map(([k,v])=>`${esc(k)}: ${esc(v)}`).join(' · ')}</div>`:''}${m.doneAt?`<div class="sm">Last practiced: ${m.doneAt}</div>`:''}
   <div class="fl" style="align-items:center"><span class="sm">Spaced repetition${m.rev?.next?` · next ${m.rev.next} (${INT[m.rev.n||0]}d)`:''}:</span><button class="rbtn ez" data-a="revRate" data-id="${id}" data-r="easy">Easy</button><button class="rbtn hd" data-a="revRate" data-id="${id}" data-r="hard">Hard</button><button class="rbtn fg" data-a="revRate" data-id="${id}" data-r="forgot">Forgot</button></div>
-  ${i.a?(hide?`<button data-a="show" class="p" style="margin:10px 0">Show answer</button><div id="ans" style="display:none"><pre>${esc(i.a)}</pre></div>`:`<h2>Model answer / details</h2><pre>${esc(i.a)}</pre>`):''}${i.tip?`<h2>Note from workbook</h2><div class="card sm" style="white-space:pre-wrap;color:var(--tx)">${esc(i.tip)}</div>`:''}
+  ${i.a?(hide?`<button data-a="show" class="p" style="margin:10px 0">Show answer</button><div id="ans" style="display:none"><pre class="sol-pre">${esc(i.a)}</pre></div>`:`<h2 class="sol-hd">Model answer / details</h2><pre class="sol-pre">${esc(i.a)}</pre>`):''}${i.tip?`<h2 class="hint-hd">Hint &amp; workbook notes</h2><div class="hint-box">${esc(i.tip)}</div>`:''}
   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px"><h2 style="margin:0">My code / answer</h2><select data-a="qlang" data-id="${id}" aria-label="Editor language" style="padding:3px 8px;font-size:12px">${[['text/x-c++src','C++'],['text/x-python','Python'],['text/x-java','Java'],['text/x-sql','SQL'],['javascript','JavaScript'],['markdown','Markdown / Text']].map(([v,l])=>`<option value="${v}" ${curLang===v?'selected':''}>${l}</option>`).join('')}</select></div>
-  <textarea id="cm_ta" data-a="mine" data-id="${id}" style="min-height:150px;margin-top:8px;font-family:ui-monospace,Consolas,monospace" aria-label="My answer">${esc(m.mine||'')}</textarea>
+  <textarea id="cm_ta" data-a="mine" data-id="${id}" style="min-height:150px;margin-top:8px" aria-label="My answer">${esc(m.mine||'')}</textarea>
   <h2>Notes</h2><textarea data-a="note" data-id="${id}" aria-label="Notes">${esc(m.note||'')}</textarea>
   ${hide?`<div class="fl"><button class="p" data-a="pn" data-id="${id}">Prepared · next</button><button data-a="pr" data-id="${id}">Needs revision · next</button><button data-a="rand">Skip</button></div>`:''}`;
   initCodeEditor($('#cm_ta'),id,curLang,null);
  }
  const rz=$('#dr_rz');
  if(rz)rz.onpointerdown=e=>{e.preventDefault();const mv=ev=>{const w=Math.max(420,Math.min(innerWidth*0.95,innerWidth-ev.clientX));SQLW.drW=Math.round(w);dr.classList.remove('sql-dr');dr.style.width=SQLW.drW+'px';rz.style.left=(innerWidth-SQLW.drW)+'px';if(_cm)_cm.refresh?.()},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
- if(rz)rz.style.left=Math.max(0,innerWidth-(SQLW.drW||(isSql?Math.min(820,innerWidth*0.95):Math.min(560,innerWidth))))+'px';
+ if(rz)rz.style.left=Math.max(0,innerWidth-(SQLW.drW||(isSql?Math.min(820,innerWidth*0.95):Math.min(580,innerWidth))))+'px';
 }
 function rand(){const a=items(pg(route)).filter(i=>(i.a||i.tip)&&st(i)!=='Done');if(!a.length){toast('Everything here is marked done.');return}openI(a[Math.floor(Math.random()*a.length)].id,true)}
 function palSearch(q){q=q.toLowerCase();if(q.length<2){$('#pr').innerHTML='<div class="sm">Type at least 2 characters.</div>';return}
@@ -1232,7 +1272,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  if(!authUser&&!['atab','oauthGoogle','forgotPw','installApp','mx'].includes(a))return;
  if(a==='ext'||a==='tuse'){if(a==='tuse')pushRecent('tool',id,'Tool: '+toolById(id).n);return e.stopPropagation()}
  const R={go:()=>go(id),col:()=>{col=!col;sidebar()},menu:()=>el.setAttribute('aria-expanded',$('#sb').classList.toggle('mo')),menuClose:()=>{$('#sb').classList.remove('mo');$('.mb').setAttribute('aria-expanded','false')},installApp:()=>installApp(),pal,togTheme:()=>{S.cfg.theme=S.cfg.theme==='light'?'dark':'light';save();render()},helpKeys:()=>showShortcuts(),
- open:()=>openI(id),dx:()=>$('#dr').style.display='none',
+ open:()=>openI(id),dx:()=>closeDrawer(),
  bm:()=>{const m=meta(id);m.bm=!m.bm;save();render()},dbm:()=>{const m=meta(id);m.bm=!m.bm;save();openI(id);render()},
  authOpen:()=>openAuth(),atab:()=>openAuth(el.dataset.v),syncNow:()=>{if(!sb||!authUser)return openAuth('in');pushCloud(true).then(()=>toast(syncSt==='synced'?'Synced with cloud':syncMsg||'Sync error'))},logout:()=>logout(),
  oauthGoogle:async()=>{if(!sb)return authMsg('Connect Supabase Project URL & Key first below.');const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});if(error)authMsg(error.message)},
@@ -1246,8 +1286,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  remMailTest:()=>testEmailReminder(),
  add:()=>{const t=prompt('Title');if(!t)return;const g=prompt('Topic','My additions')||'My additions';let link=(prompt('Direct question link (optional, https://…)')||'').trim();if(link&&!/^https?:\/\//i.test(link))link='https://'+link;const nid=route+'-c'+Date.now();(S.custom[route]=S.custom[route]||[]).push({id:nid,src:'',g,t,link,st:'Not started',lv:'',a:'',tip:''});if(route==='sql'){SQLW.curId=nid;SQLW.reveal=false;SQLW.res=null;SQLW.err='';SQLW.match=null}save();render()},
  qlk:()=>{const cur=qUrl(it());let v=prompt('Direct link for this question (LeetCode, GFG, etc.). Leave empty to reset.',cur);if(v===null)return;v=v.trim();if(v&&!/^https?:\/\//i.test(v))v='https://'+v;if(v)meta(id).link=v;else delete meta(id).link;save();list()},
- pgo:()=>{$('#pal').style.display='none';route=it().p;ui={q:'',f:'All',tp:'All',df:'All',so:'Original'};col=true;location.hash='/'+route;render();openI(id)},
- rec:()=>{if(el.dataset.k==='page')go(id);else if(el.dataset.k==='item'){const i=it();if(i){route=i.p;col=true;render();openI(id)}}else window.open(toolById(id)?.u,'_blank','noopener')},
+ pgo:()=>{$('#pal').style.display='none';closeDrawer();const item=it();if(!item)return;if(item.p==='sql')openI(id);else{go(item.p);openI(id)}},
+ rec:()=>{if(el.dataset.k==='page')go(id);else if(el.dataset.k==='item'){const i=it();if(i){closeDrawer();if(i.p==='sql')openI(id);else{go(i.p);openI(id)}}}else window.open(toolById(id)?.u,'_blank','noopener')},
  qedit:()=>{qaEdit=!qaEdit;render()},qrm:()=>{S.tools.qa=S.tools.qa.filter(x=>x!==id);save();render(),e.preventDefault()},
  qadd:()=>{const rest=[...TL,...S.tools.custom].filter(t=>!S.tools.qa.includes(t.id));$('#mb').innerHTML=`<h2 style="margin-top:0">Add to Quick Access</h2><div style="max-height:50vh;overflow:auto">${rest.map(t=>`<div class="srow" data-a="qpick" data-id="${t.id}">${tb(t)}${esc(t.n)}</div>`).join('')}</div><div class="ctl" style="margin-top:12px"><button data-a="tnew">Add a custom site</button><button data-a="mx">Close</button></div>`;$('#md').style.display='block'},
  qpick:()=>{S.tools.qa.push(id);save();$('#md').style.display='none';render()},
@@ -1265,22 +1305,22 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  adel:()=>{if(confirm('Delete this application?')){S.apps=S.apps.filter(x=>x.id!==el.closest('[data-aid]').dataset.aid);save();render()}},mx:()=>{$('#md').style.display='none';$('#md').classList.remove('wide')},
  acsv:()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',k=AF.map(f=>f[0]),csv=[AF.map(f=>q(f[1])).join(','),...S.apps.map(x=>k.map(c=>q(c==='resumeId'?(resById(x[c])?.name||''):x[c])).join(','))].join('\n');dl(csv,'applications-'+today()+'.csv','text/csv')},
  av:()=>{anaV=el.dataset.v;render()},
- drillTopic:()=>{route=el.dataset.p;ui={q:'',f:'All',tp:el.dataset.g,df:'All',so:'Original'};col=true;location.hash='/'+route;render()},
+ drillTopic:()=>{closeDrawer();if(route==='mock')mkStopRec();kbIdx=-1;route=el.dataset.p;ui={q:'',f:'All',tp:el.dataset.g,df:'All',so:'Original'};col=true;location.hash='/'+route;render()},
  mockTopic:()=>{MK.sheet=el.dataset.p;MK.topic=el.dataset.g;MK.active=false;MK.done=false;go('mock');mkStart()},
  mkStart:()=>mkStart(),mkSpeak:()=>mkSpeak(),mkHint:()=>{MK.showHint=!MK.showHint;render()},mkAi:()=>mkAiFeedback(),mkRate:()=>mkRate(el.dataset.r),mkEnd:()=>mkFinish(true),mkReset:()=>{MK.active=false;MK.done=false;render()},
  sqlSandbox:()=>openSqlSandbox(),
  sqlSbRun:()=>runSqlQuery($('#sqlsb_ta')?.value,'#sqlsb_out'),
  sqlDrRun:()=>{const x=all().find(q=>q.id===id);if(x)sqlExecInto(x,'#cm_ta','#sql_dr_res','#sql_dr_dyn')},
- sqlDrResetQ:()=>{const ta=$('#cm_ta');if(_cm&&document.contains(_cm.getWrapperElement()))_cm.setValue('');else if(ta)ta.value='';meta(id).mine='';SQLW.res=null;SQLW.err='';SQLW.match=null;save();const rb=$('#sql_dr_res');if(rb)rb.innerHTML=sqlResHtml();toast('Query reset')},
+ sqlDrResetQ:()=>{const ta=$('#cm_ta');if(_cm&&document.body.contains(_cm.getWrapperElement()))_cm.setValue('');else if(ta)ta.value='';meta(id).mine='';SQLW.res=null;SQLW.err='';SQLW.match=null;save();const rb=$('#sql_dr_res');if(rb)rb.innerHTML=sqlResHtml();toast('Query reset')},
  sqlDrResetDb:()=>{const x=all().find(q=>q.id===id);ensureSqlDb(true).then(()=>{toast('Sample database reset');if(x)sqlRefreshLiveData(x,true,'#sql_dr_dyn')})},
  sqlResetSb:()=>ensureSqlDb(true).then(()=>$('#sqlsb_out').innerHTML='<div class="sm" style="color:var(--ok);margin-top:8px">Sample database reset.</div>'),
  sqlPickRow:()=>{SQLW.curId=id;SQLW.tblPick='__rel__';SQLW.res=null;SQLW.err='';SQLW.match=null;render()},
- sqlUseSol:()=>{const x=all().find(q=>q.id===id)||sqlCurrent().cur;if(!x?.a)return;const ta=$('#sql_ed_ta')||$('#cm_ta');if(_cm&&document.contains(_cm.getWrapperElement()))_cm.setValue(x.a);else if(ta)ta.value=x.a;meta(x.id).mine=x.a;save()},
+ sqlUseSol:()=>{const x=all().find(q=>q.id===id)||sqlCurrent().cur;if(!x?.a)return;const ta=$('#sql_ed_ta')||$('#cm_ta');if(_cm&&document.body.contains(_cm.getWrapperElement()))_cm.setValue(x.a);else if(ta)ta.value=x.a;meta(x.id).mine=x.a;save()},
  sqlPrev:()=>{if(!id)return;SQLW.curId=id;SQLW.tblPick='__rel__';SQLW.res=null;SQLW.err='';SQLW.match=null;render()},
  sqlNext:()=>{if(!id)return;SQLW.curId=id;SQLW.tblPick='__rel__';SQLW.res=null;SQLW.err='';SQLW.match=null;render()},
  sqlBm:()=>{const m=meta(id);m.bm=!m.bm;save();render()},
  sqlWsRun:()=>sqlWsRun(),
- sqlWsResetQ:()=>{const{cur}=sqlCurrent();if(!cur)return;if(_cm&&document.contains(_cm.getWrapperElement()))_cm.setValue('');else{const ta=$('#sql_ed_ta');if(ta)ta.value=''}meta(cur.id).mine='';SQLW.res=null;SQLW.err='';SQLW.match=null;save();const rb=$('#sql_ws_res');if(rb)rb.innerHTML=sqlResHtml();toast('Query reset')},
+ sqlWsResetQ:()=>{const{cur}=sqlCurrent();if(!cur)return;if(_cm&&document.body.contains(_cm.getWrapperElement()))_cm.setValue('');else{const ta=$('#sql_ed_ta');if(ta)ta.value=''}meta(cur.id).mine='';SQLW.res=null;SQLW.err='';SQLW.match=null;save();const rb=$('#sql_ws_res');if(rb)rb.innerHTML=sqlResHtml();toast('Query reset')},
  sqlWsResetDb:()=>{const{cur}=sqlCurrent();ensureSqlDb(true).then(()=>{toast('Sample database reset');if(cur)sqlRefreshLiveData(cur,true,'#sql_dyn')})},
  openProfileSync:()=>openProfileSyncModal(),
  tst:()=>{clearInterval(T.iv);T.sub=($('#sub')||{}).value||T.sub;T.base=0;T.startedAt=Date.now();T.run=true;saveT();T.iv=setInterval(tickT,500);tick2()},tpa:()=>{clearInterval(T.iv);if(T.run){T.base=elapsed();T.startedAt=null;T.run=false}else{T.startedAt=Date.now();T.run=true;T.iv=setInterval(tickT,500)}saveT();tick2()},trs:()=>trs(),
@@ -1349,7 +1389,7 @@ function showShortcuts(){
  $('#md').style.display='block';
 }
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(authUser)pal();return}
- if(e.key==='Escape'){['#pal','#md'].forEach(s=>$(s).style.display='none');$('#md').classList.remove('wide');$('#dr').style.display='none';document.body.classList.remove('focus');return}
+ if(e.key==='Escape'){['#pal','#md'].forEach(s=>$(s).style.display='none');$('#md').classList.remove('wide');closeDrawer();document.body.classList.remove('focus');return}
  if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=link],[role=button],.srow,.tl[tabindex],[data-a=open]')){e.preventDefault();e.target.click();return}
  if(!authUser||$('#pal').style.display==='block'||$('#md').style.display==='block')return;
  if(e.target.closest('input,textarea,select,[contenteditable],.CodeMirror'))return;
@@ -1375,7 +1415,7 @@ document.addEventListener('pointerdown',e=>{if(e.target.id!=='rz')return;e.preve
 // kanban drag
 let drag=null;document.addEventListener('dragstart',e=>{const a=e.target.closest('.a[data-aid]');if(a)drag=a.dataset.aid});document.addEventListener('dragover',e=>{if(e.target.closest('.kc'))e.preventDefault()});
 document.addEventListener('drop',e=>{const k=e.target.closest('.kc');if(k&&drag){setAppStatus(S.apps.find(x=>x.id===drag),k.dataset.st);drag=null;save();render()}});
-addEventListener('hashchange',()=>{if(!authUser)return;const r=location.hash.slice(2);if(r&&r!==route&&NAV.some(n=>n[0]===r)){route=r;render()}});
+addEventListener('hashchange',()=>{if(!authUser)return;const r=(location.hash.slice(2)||'dash').split('?')[0];if(r&&r!==route&&NAV.some(n=>n[0]===r)){if(route==='mock')mkStopRec();closeDrawer(false,true);$('#pal').style.display='none';$('#md').style.display='none';$('#md').classList.remove('wide');kbIdx=-1;route=r;ui={q:'',f:'All',tp:'All',df:'All',so:'Original'};if(r!=='dash')col=true;render();$('#main').scrollTop=0}else if(r===route)closeDrawer()});
 let pwaPrompt=null;
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
