@@ -54,7 +54,7 @@ h1{margin:0;font-size:22px;font-weight:600;display:flex;align-items:center;gap:1
 .fl{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:50;padding:8vh 14px;overflow:auto}.ov>div{width:min(640px,100%);margin:auto;background:rgba(14,16,24,.96);border:1px solid var(--bd);border-radius:18px;padding:16px}
 #dr{position:fixed;right:0;top:0;bottom:0;width:min(560px,100%);background:rgba(12,14,21,.97);border-left:1px solid var(--bd);padding:20px;overflow:auto;z-index:40;display:none}
-#dr pre{white-space:pre-wrap;background:rgba(0,0,0,.35);border:1px solid var(--bd);border-radius:12px;padding:12px;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+#dr > pre,#dr #ans pre{white-space:pre-wrap;background:rgba(0,0,0,.35);border:1px solid var(--bd);border-radius:12px;padding:12px;font:13.5px/20px ui-monospace,Menlo,Consolas,monospace}
 .fm{display:grid;gap:10px;grid-template-columns:1fr 1fr}.fm label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--tx2)}.fm .w{grid-column:1/-1}.fm input,.fm select,.fm textarea{width:100%}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 10px;border-top:1px solid var(--bd);font-size:13px}th{color:var(--tx2);font-weight:500;font-size:12px}
 .kb{display:grid;grid-auto-flow:column;grid-auto-columns:250px;gap:12px;overflow:auto;padding-bottom:8px}.kc{background:rgba(255,255,255,.04);border:1px solid var(--bd);border-radius:14px;padding:10px;min-height:140px}.kc .a{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:9px;margin-top:8px;cursor:grab}
@@ -191,7 +191,7 @@ body.light select option{background:#fff;color:#151828}
 body.light button,body.light select,body.light input,body.light textarea{background-image:none;background-color:rgba(255,255,255,.92);color:var(--tx);border-color:rgba(20,26,48,.16)}
 body.light button.p{background:linear-gradient(180deg,#8b6ef3,#6d4de8);color:#fff;border-color:#6d4de8;box-shadow:0 6px 16px rgba(109,77,232,.28)}
 body.light .ov>div,body.light #dr{background:rgba(250,251,255,.98);color:var(--tx);border-color:rgba(20,26,48,.14)}
-body.light #dr pre{background:rgba(20,26,48,.05);color:var(--tx)}
+body.light #dr > pre,body.light #dr #ans pre{background:rgba(20,26,48,.05);color:var(--tx)}
 body.light .rev-row,body.light .tk,body.light .tl,body.light .kc,body.light .cal-d{background:rgba(20,26,48,.04)}
 body.light .srow:hover,body.light .row:hover,body.light #sb .nv:hover{background:rgba(109,77,232,.08)}
 body.light .bar{background:rgba(20,26,48,.10)}
@@ -209,9 +209,52 @@ body.light .lg{background:#fff;border-color:rgba(20,26,48,.12)}
 .sql-box{border:1px solid var(--bd);border-radius:14px;padding:12px;background:rgba(255,255,255,.03);margin-top:12px}
 .sql-tbl{overflow:auto;max-height:240px;border:1px solid var(--bd);border-radius:10px;margin-top:8px}
 .sql-tbl table{margin:0}.sql-tbl th,.sql-tbl td{padding:6px 9px;font-size:12px;white-space:nowrap}
-.CodeMirror{height:auto;min-height:150px;max-height:320px;border-radius:11px;border:1px solid var(--bd);font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
-.CodeMirror-scroll{min-height:150px;max-height:320px}
+.CodeMirror{height:240px;min-height:160px;max-height:360px;border-radius:11px;border:1px solid var(--bd);background:#0f121b!important;color:#e6eaf5!important;font-family:ui-monospace,"Cascadia Code",Menlo,Consolas,monospace!important;font-size:13.5px!important;line-height:20px!important;box-shadow:none!important}
+.CodeMirror-scroll{min-height:160px;max-height:360px;overflow:auto!important;margin-bottom:0!important;margin-right:0!important;padding-bottom:0!important}
+.CodeMirror-lines{padding:6px 0!important}
+.CodeMirror pre,.CodeMirror pre.CodeMirror-line,.CodeMirror pre.CodeMirror-line-like{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;margin:0!important;padding:0 10px!important;font-family:inherit!important;font-size:13.5px!important;line-height:20px!important;min-height:20px!important;box-shadow:none!important;white-space:pre!important}
+.CodeMirror-gutters{background:#0f121b!important;border-right:1px solid var(--bd)!important}
+.CodeMirror-linenumber{color:#677089!important;font-size:12px!important;line-height:20px!important;padding:0 8px 0 6px!important;min-width:28px}
+.CodeMirror-cursor{border-left:2px solid var(--lv)!important}
+.CodeMirror-activeline-background{background:rgba(167,139,250,.08)!important}
+.CodeMirror textarea{min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important}
+.CodeMirror-scrollbar-filler,.CodeMirror-gutter-filler{background:transparent!important}
+body.light .CodeMirror,body.light .CodeMirror-gutters{background:#f8f9fc!important;color:#171a26!important}
+body.light .CodeMirror-linenumber{color:#8a92a8!important}
+body.light .CodeMirror-cursor{border-left-color:var(--ac)!important}
 .ov.wide>div{width:min(860px,100%)}
+/* SQL Practice Two-Panel Workspace */
+#main.sql-full{padding:18px 22px 22px;overflow:hidden;display:flex;flex-direction:column}
+#main.sql-full .wrap{max-width:100%;width:100%;height:100%;display:flex;flex-direction:column;min-height:0}
+.sql-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;flex:none}
+.sql-ws{display:flex;gap:0;flex:1;min-height:460px;overflow:hidden;align-items:stretch}
+.sql-pane{display:flex;flex-direction:column;min-width:260px;overflow:hidden;padding:14px}
+.sql-scroll{flex:1;overflow:auto;min-height:0;padding-right:4px}
+.sql-sp{width:10px;flex:none;cursor:col-resize;display:flex;align-items:center;justify-content:center;user-select:none}
+.sql-sp::after{content:"";width:3px;height:44px;border-radius:3px;background:rgba(255,255,255,.16);transition:.15s}
+.sql-sp:hover::after{background:var(--ac);height:68px}
+.sql-hrz{height:10px;flex:none;cursor:row-resize;display:flex;align-items:center;justify-content:center;user-select:none}
+.sql-hrz::after{content:"";height:3px;width:44px;border-radius:3px;background:rgba(255,255,255,.16);transition:.15s}
+.sql-hrz:hover::after{background:var(--ac);width:68px}
+.sql-tabs{display:flex;gap:6px;margin-bottom:10px;border-bottom:1px solid var(--bd);padding-bottom:8px;flex:none}
+.sql-sec{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}
+.sql-sec h4{margin:0 0 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--lv)}
+.sql-hint{margin-top:12px}
+.sql-ed-wrap{display:flex;flex-direction:column;min-height:130px;overflow:hidden}
+.sql-ed-wrap .CodeMirror{flex:1;height:100%!important;min-height:130px;max-height:none!important}
+.sql-ed-wrap .CodeMirror-scroll{min-height:130px;max-height:none!important}
+.sql-res-wrap{flex:1;min-height:130px;overflow:auto;padding-top:4px}
+.sql-pk{font-size:10px;padding:1px 5px;border-radius:5px;background:var(--as);color:var(--lv);margin-left:4px}
+body.light .sql-sp::after,body.light .sql-hrz::after{background:rgba(20,26,48,.18)}
+@media(max-width:960px){
+ #main.sql-full{overflow:auto;padding:calc(62px + env(safe-area-inset-top)) 14px 40px!important}
+ #main.sql-full .wrap{height:auto}
+ .sql-ws{flex-direction:column;overflow:visible;gap:12px}
+ .sql-sp,.sql-hrz{display:none}
+ .sql-pane{flex:none!important;width:100%!important;max-height:none}
+ .sql-ed-wrap{flex:none!important;min-height:220px}
+ .sql-res-wrap{max-height:360px}
+}
 </style></head><body>
 <div id="bg"></div><div id="ov"></div><button class="mb" data-a="menu" aria-label="Menu" aria-controls="sb" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <nav id="sb" aria-label="Main navigation"></nav><div id="sb-bk" data-a="menuClose"></div><main id="main"></main><div id="fm"></div>
@@ -361,7 +404,7 @@ function sidebar(){const w=(col&&!hov)?60:S.cfg.sbw,sb=$('#sb');sb.style.width=w
  sb.innerHTML=`<div class="nv" data-a="col" title="Expand or collapse" role="button" tabindex="0"><span style="color:var(--lv)">${ic('menu')}</span><span class="lb"><b>Cozy Prep Hub</b></span></div><div class="nl">${NAV.map(([id,n,i])=>`<div class="nv ${id===route?'on':''}" data-a="go" data-id="${id}" title="${esc(n)}" role="link" tabindex="0">${ic(i)}<span class="lb">${esc(n)}</span></div>`).join('')}</div><div class="acc">${authUser?`<div class="nv" style="flex:1;min-width:0;padding:6px 8px" data-a="authOpen" title="${esc(authUser.email||'Account')}" role="button" tabindex="0">${avatarHtml(26)}<span class="lb lb-hide"><span style="display:block;font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis">${esc(acctName())}</span><span class="sm" style="display:flex;align-items:center;gap:5px;font-size:11px"><span class="sdot ${syncClass()}" data-sync-dot></span><span data-sync-lbl>${syncLabel()}</span></span></span></div><button class="g lb-hide" data-a="logout" title="Log out" aria-label="Log out">${ic('logout')}</button>`:`<div class="nv" style="flex:1" data-a="authOpen" title="Sign In / Log In" role="button" tabindex="0"><span style="color:var(--lv)">${ic('user')}</span><span class="lb">Sign In / Log In</span></div>`}</div><div id="rz" title="Drag to resize"></div>`;
  $('#main').style.paddingLeft=((col?60:S.cfg.sbw)+44)+'px'}
 function go(r){if(!authUser)return;if(route==='mock'&&r!=='mock')mkStopRec();kbIdx=-1;route=r;ui={q:'',f:'All',tp:'All',df:'All',so:'Original'};if(r!=='dash')col=true;location.hash='/'+r;$('#sb').classList.remove('mo');$('.mb').setAttribute('aria-expanded','false');if(pg(r))pushRecent('page',r,pg(r).name);render();$('#main').scrollTop=0}
-function render(){theme();if(!authReady){document.body.classList.add('locked');$('#sb').innerHTML='';$('#main').innerHTML=`<div class="card gate" style="text-align:center"><div class="gate-hd" style="justify-content:center;margin-bottom:0"><img src="./cozy-prep-icon.svg" alt=""><div><h2 style="margin:0;color:var(--tx)">Cozy Prep Hub</h2><div class="sm">Checking your session…</div></div></div></div>`;return}if(!authUser){document.body.classList.add('locked');$('#sb').innerHTML='';$('#dr').style.display='none';$('#pal').style.display='none';document.body.classList.remove('focus');$('#main').innerHTML=`<div class="card gate"><div class="gate-hd"><img src="./cozy-prep-icon.svg" alt=""><div style="flex:1;min-width:0"><h2 style="margin:0;color:var(--tx)">Cozy Prep Hub</h2><div class="sm">Sign in to access your prep sheets, tracker &amp; analytics</div></div>${canInstallUI()?`<button class="p pwa-btn" data-a="installApp" title="Install Cozy Prep Hub App">${ic('dl')}<span>Install</span></button>`:''}</div>${authFormHtml()}</div>`;return}document.body.classList.remove('locked');sidebar();const v=({dash,mock,comps,apps,tools,ana,set})[route];$('#main').innerHTML=`<div class="wrap">${v?v():pageView(pg(route))}</div>`;if(pg(route))list();if(route==='comps')cmpList();if(route==='mock'&&MK.active)mkTick();tick2();fmRender()}
+function render(){theme();if(!authReady){document.body.classList.add('locked');$('#sb').innerHTML='';$('#main').classList.remove('sql-full');$('#main').innerHTML=`<div class="card gate" style="text-align:center"><div class="gate-hd" style="justify-content:center;margin-bottom:0"><img src="./cozy-prep-icon.svg" alt=""><div><h2 style="margin:0;color:var(--tx)">Cozy Prep Hub</h2><div class="sm">Checking your session…</div></div></div></div>`;return}if(!authUser){document.body.classList.add('locked');$('#sb').innerHTML='';$('#dr').style.display='none';$('#pal').style.display='none';document.body.classList.remove('focus');$('#main').classList.remove('sql-full');$('#main').innerHTML=`<div class="card gate"><div class="gate-hd"><img src="./cozy-prep-icon.svg" alt=""><div style="flex:1;min-width:0"><h2 style="margin:0;color:var(--tx)">Cozy Prep Hub</h2><div class="sm">Sign in to access your prep sheets, tracker &amp; analytics</div></div>${canInstallUI()?`<button class="p pwa-btn" data-a="installApp" title="Install Cozy Prep Hub App">${ic('dl')}<span>Install</span></button>`:''}</div>${authFormHtml()}</div>`;return}document.body.classList.remove('locked');sidebar();const isSqlWs=route==='sql';$('#main').classList.toggle('sql-full',isSqlWs);const v=isSqlWs?sqlView:({dash,mock,comps,apps,tools,ana,set})[route];$('#main').innerHTML=`<div class="wrap">${v?v():pageView(pg(route))}</div>`;if(isSqlWs)initSqlWs();else if(pg(route))list();if(route==='comps')cmpList();if(route==='mock'&&MK.active)mkTick();tick2();fmRender()}
 // ---------- dashboard
 const W=(k,cls,html)=>S.cfg.hide[k]?'':`<section class="card ${cls}" data-w="${k}">${html}</section>`;
 function dash(){const t=today(),h=+new Date().toLocaleString('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Kolkata'}),gr=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
@@ -396,6 +439,225 @@ const qFallback=i=>{const q=i.t+(i.p==='sql'||i.p==='sqlq'?' sql query practice'
 const qSite=u=>{try{const h=new URL(u).hostname.replace(/^www\./,'').toLowerCase();if(h.includes('leetcode'))return['LeetCode','lc'];if(h.includes('geeksforgeeks'))return['GFG','gfg'];if(h.includes('takeuforward'))return['TUF',''];if(h.includes('hackerrank'))return['HackerRank',''];if(h.includes('codingninjas')||h.includes('naukri'))return['Naukri',''];if(h.includes('codeforces'))return['Codeforces',''];if(h.includes('interviewbit'))return['InterviewBit',''];return[h.split('.')[0],'']}catch(e){return['Link','']}};
 const qLinkHtml=i=>{const u=qUrl(i);if(u){const[lbl,cls]=qSite(u);return `<a class="ql ${cls}" href="${esc(u)}" target="_blank" rel="noopener" data-a="ext" title="${esc(u)}">${esc(lbl)} ↗</a><button class="g ql-ed" data-a="qlk" title="Edit direct link" aria-label="Edit link">${ic('pen')}</button>`}return `<a class="ql srch" href="${esc(qFallback(i))}" target="_blank" rel="noopener" data-a="ext" title="Search this question online">Search ↗</a><button class="g ql-ed" data-a="qlk" title="Add direct link" aria-label="Add link">${ic('pen')}</button>`};
 const row=i=>{const s=st(i),m=S.items[i.id]||{};return `<div class="row ${s==='Done'?'d':''}" data-id="${i.id}"><input type="checkbox" data-a="chk" ${s==='Done'?'checked':''} aria-label="Done"><div class="t" data-a="open" tabindex="0">${esc(i.t)}${m.doneAt?`<span class="sm"> · ${m.doneAt}</span>`:''}</div>${i.lv?`<span class="pl ${esc(i.lv)}">${esc(i.lv)}</span>`:'<span></span>'}<div class="ql-cell">${qLinkHtml(i)}</div><select data-a="st" aria-label="Status">${ST.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join('')}</select><button class="g rv ${s==='Revise'?'on':''}" data-a="rv" title="Needs revision">${ic('refresh')}</button><button class="g ${m.bm?'on':''}" data-a="bm" title="Bookmark">${ic('star')}</button></div>`};
+// ---------- SQL Practice two-panel LeetCode-style workspace
+let SQLW={curId:'',tab:'desc',expTbl:'',reveal:false,tables:[],schemas:{},rows:{},counts:{},relTables:[],expOut:null,expNote:'',expErr:'',res:null,err:'',ms:0,match:null,leftPct:48,edPct:48,loadedFor:''};
+function sqlItemsList(){
+ const p=pg('sql');if(!p)return[];
+ const q=ui.q.toLowerCase(),f=ui.f;
+ return items(p).filter(i=>{const s=st(i),m=S.items[i.id]||{};return(!q||(i.t+i.g+i.a+i.tip).toLowerCase().includes(q))&&(ui.tp==='All'||i.g===ui.tp)&&(ui.df==='All'||i.lv===ui.df)&&(f==='All'||(f==='Completed'?s==='Done':f==='Not completed'?s!=='Done':f==='Bookmarked'?m.bm:s==='Revise'))});
+}
+function sqlCurrent(){
+ const allSql=items(pg('sql')),filt=sqlItemsList(),pool=filt.length?filt:allSql;
+ if(!SQLW.curId||!pool.some(x=>x.id===SQLW.curId))SQLW.curId=pool[0]?.id||'';
+ const cur=allSql.find(x=>x.id===SQLW.curId)||allSql[0];
+ const idx=pool.findIndex(x=>x.id===cur?.id);
+ return{allSql,pool,cur,idx};
+}
+function sqlDetectTables(it,tbls){
+ const hay=((it?.a||'')+' '+(it?.t||'')).toLowerCase();
+ const hits=[],seen=new Set();
+ tbls.forEach(t=>{
+  const root=t.replace(/s$/,'');
+  if(new RegExp('\\b'+root+'s?\\b','i').test(hay)&&!seen.has(t)){seen.add(t);hits.push(t)}
+ });
+ if(!hits.length)tbls.slice(0,2).forEach(t=>hits.push(t));
+ return hits;
+}
+function sqlDescribe(it,rel){
+ const tblStr=rel.length?rel.map(t=>`<code>${esc(t)}</code>`).join(', '):'the sample database';
+ const colPreview=rel.map(t=>{const cs=(SQLW.schemas[t]||[]).map(c=>c.name);return cs.length?`<div><code>${esc(t)}</code>: <span class="sm">${cs.map(esc).join(', ')}</span></div>`:''}).filter(Boolean).join('');
+ return `<div style="line-height:1.65;font-size:13.5px;color:var(--tx)">
+  <p style="margin:0 0 8px"><b>Goal:</b> ${esc(it.t)}</p>
+  <p class="sm" style="margin:0 0 8px">Concept: <b>${esc(it.g)}</b>${it.lv?` · Difficulty: <b>${esc(it.lv)}</b>`:''}. Query ${tblStr} in the SQLite editor on the right so your output matches the <b>Expected Output</b> table below.</p>
+  ${colPreview?`<div class="sm" style="padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--bd)">${colPreview}</div>`:''}
+ </div>`;
+}
+function sqlTableHtml(cols,rows,limit=50){
+ if(!cols||!cols.length)return '<div class="sm">No columns.</div>';
+ return `<div class="sql-tbl"><table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,limit).map(r=>`<tr>${r.map(v=>`<td>${v===null?'<span class="sm">NULL</span>':esc(String(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function sqlSchemaTableHtml(cols){
+ return `<div class="sql-tbl"><table><thead><tr><th>Column</th><th>Type</th><th>Nullable</th></tr></thead><tbody>${cols.map(c=>`<tr><td><b>${esc(c.name)}</b>${c.pk?'<span class="sql-pk">PK</span>':''}</td><td class="sm">${esc(c.type||'TEXT')}</td><td class="sm">${c.notnull?'NOT NULL':'YES'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function sqlNormalizeOut(res){
+ if(!res||!res.length)return null;
+ const last=res[res.length-1];
+ return{cols:last.columns,rows:last.values};
+}
+function sqlCompareOut(actual,expected){
+ if(!actual||!expected||!expected.cols?.length)return null;
+ if(actual.cols.length!==expected.cols.length||actual.rows.length!==expected.rows.length)return false;
+ const ser=r=>JSON.stringify(r.map(v=>v===null?null:typeof v==='number'?Math.round(v*1000)/1000:String(v)));
+ const aSet=actual.rows.map(ser).sort(),bSet=expected.rows.map(ser).sort();
+ return aSet.every((v,idx)=>v===bSet[idx]);
+}
+async function sqlRefreshLiveData(it,forceReset){
+ try{
+  const db=await ensureSqlDb(!!forceReset);
+  const tRes=db.exec("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name");
+  const tbls=tRes[0]?tRes[0].values.map(r=>r[0]):[];
+  const schemas={},rows={},counts={};
+  tbls.forEach(t=>{
+   const sc=db.exec(`PRAGMA table_info("${t.replace(/"/g,'""')}")`);
+   schemas[t]=sc[0]?sc[0].values.map(r=>({name:r[1],type:r[2],notnull:!!r[3],pk:!!r[5]})):[];
+   const dt=db.exec(`SELECT * FROM "${t.replace(/"/g,'""')}" LIMIT 50`);
+   rows[t]=dt[0]?{cols:dt[0].columns,rows:dt[0].values}:{cols:schemas[t].map(c=>c.name),rows:[]};
+   const ct=db.exec(`SELECT COUNT(*) FROM "${t.replace(/"/g,'""')}"`);
+   counts[t]=ct[0]?ct[0].values[0][0]:rows[t].rows.length;
+  });
+  SQLW.tables=tbls;SQLW.schemas=schemas;SQLW.rows=rows;SQLW.counts=counts;
+  if(!SQLW.expTbl||!tbls.includes(SQLW.expTbl))SQLW.expTbl=tbls[0]||'';
+  SQLW.relTables=sqlDetectTables(it,tbls);
+  // Compute Expected Output strictly from a fresh isolated SQL.js instance seeded with SQL_SEED
+  SQLW.expOut=null;SQLW.expNote='';SQLW.expErr='';
+  if(it?.a&&_sqlMod){
+   const tmp=new _sqlMod.Database();
+   try{
+    tmp.run(SQL_SEED);
+    const cleanedSql=prepSqliteQuery(it.a).replace(/--[^\n]*/g,'').trim();
+    const out=tmp.exec(cleanedSql);
+    if(out&&out.length){
+     SQLW.expOut=sqlNormalizeOut(out);
+    }else{
+     const target=SQLW.relTables[0];
+     if(target&&/^\s*(BEGIN|DELETE|UPDATE|INSERT|CREATE)/i.test(cleanedSql)){
+      const after=tmp.exec(`SELECT * FROM "${target.replace(/"/g,'""')}" LIMIT 50`);
+      SQLW.expOut=sqlNormalizeOut(after);
+      SQLW.expNote=`State of "${target}" after running statement:`;
+     }else{
+      SQLW.expNote='Statement executes cleanly (no tabular rows returned).';
+     }
+    }
+   }catch(e){SQLW.expErr=e.message||String(e)}finally{tmp.close()}
+  }
+  SQLW.loadedFor=it?.id||'';
+  sqlRenderLeftBody();
+ }catch(e){
+  const el=$('#sql_l_dyn');
+  if(el)el.innerHTML=`<div class="msg-err">Could not initialize SQL.js database: ${esc(e.message||String(e))}</div>`;
+ }
+}
+function sqlLeftDynHtml(it){
+ if(!SQLW.tables.length)return '<div class="sm" style="padding:12px 0">Loading SQLite schema &amp; live table data…</div>';
+ if(SQLW.tab==='db'){
+  const t=SQLW.expTbl&&SQLW.tables.includes(SQLW.expTbl)?SQLW.expTbl:SQLW.tables[0];
+  const sc=SQLW.schemas[t]||[],dt=SQLW.rows[t]||{cols:[],rows:[]};
+  return `<div class="fl" style="margin:4px 0 10px;align-items:center"><span class="sm">Table:</span>${SQLW.tables.map(n=>`<button data-a="sqlPickTbl" data-t="${esc(n)}" class="${n===t?'p':''}" style="padding:4px 10px;font-size:12px">${esc(n)} (${SQLW.counts[n]??0})</button>`).join('')}<span style="flex:1"></span><button class="rbtn" data-a="sqlWsResetDb">Reset DB</button></div>
+   <div class="sql-sec" style="margin-top:6px;padding-top:8px"><h4>Schema — ${esc(t)}</h4>${sqlSchemaTableHtml(sc)}</div>
+   <div class="sql-sec"><h4>Actual Records (${SQLW.counts[t]??dt.rows.length} rows)</h4>${sqlTableHtml(dt.cols,dt.rows,50)}</div>`;
+ }
+ const m=meta(it.id),rel=SQLW.relTables;
+ return `<div class="sql-sec"><h4>Problem Description</h4>${sqlDescribe(it,rel)}</div>
+  <div class="sql-sec"><h4>Relevant Tables &amp; Sample Input (Live Database)</h4>
+   ${rel.map(t=>{const sc=SQLW.schemas[t]||[],dt=SQLW.rows[t]||{cols:[],rows:[]};return `<div style="margin-bottom:14px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px"><b><code>${esc(t)}</code></b><span class="sm">${SQLW.counts[t]??dt.rows.length} rows</span></div>${sqlSchemaTableHtml(sc)}<div class="sm" style="margin:6px 0 2px">Actual records in <code>${esc(t)}</code>:</div>${sqlTableHtml(dt.cols,dt.rows,20)}</div>`}).join('')}
+  </div>
+  <div class="sql-sec"><h4>Expected Output</h4>
+   ${SQLW.expErr?`<div class="sm">Preview unavailable in SQLite (${esc(SQLW.expErr)})</div>`:SQLW.expOut?`${SQLW.expNote?`<div class="sm" style="margin-bottom:4px">${esc(SQLW.expNote)}</div>`:''}${sqlTableHtml(SQLW.expOut.cols,SQLW.expOut.rows,30)}<div class="sm" style="margin-top:4px">${SQLW.expOut.rows.length} expected row${SQLW.expOut.rows.length===1?'':'s'}</div>`:`<div class="sm">${esc(SQLW.expNote||'No model output defined for this custom question.')}</div>`}
+  </div>
+  ${it.tip?`<details class="sql-hint"><summary><b>Hint</b><span class="sm" style="margin-left:auto">Click to expand</span></summary><div class="sm" style="padding:0 14px 14px;color:var(--tx);white-space:pre-wrap;line-height:1.6">${esc(it.tip)}</div></details>`:''}
+  ${it.a?`<div class="sql-sec"><div class="ctl" style="align-items:center;justify-content:space-between"><h4 style="margin:0">Solution</h4><div class="ctl"><button data-a="sqlRev">${SQLW.reveal?'Hide Solution':'Reveal Solution'}</button>${SQLW.reveal?`<button class="rbtn" data-a="sqlUseSol">Copy to Editor</button>`:''}</div></div>${SQLW.reveal?`<pre style="white-space:pre-wrap;background:rgba(0,0,0,.32);border:1px solid var(--bd);border-radius:12px;padding:12px;font:12.5px/1.55 ui-monospace,Consolas,monospace;margin-top:8px">${esc(it.a)}</pre>`:'<div class="sm" style="margin-top:6px">Model answer hidden by default. Try solving first, or click <b>Reveal Solution</b>.</div>'}</div>`:''}
+  <div class="sql-sec"><h4>Personal Notes</h4><textarea data-a="note" data-id="${it.id}" placeholder="Save key takeaways, edge cases, or interview talking points…" style="min-height:80px">${esc(m.note||'')}</textarea></div>`;
+}
+function sqlRenderLeftBody(){const el=$('#sql_l_dyn');if(!el)return;const{cur}=sqlCurrent();if(cur)el.innerHTML=sqlLeftDynHtml(cur)}
+function sqlResHtml(){
+ if(SQLW.err)return `<div class="msg-err" style="margin:8px 0 0"><b>SQL Error:</b> ${esc(SQLW.err)}</div>`;
+ if(!SQLW.res)return '<div class="sm" style="padding:8px 0">Write your SQL query above and click <b>Run Query</b> (or press <code>Ctrl + Enter</code>) to see results against the live database.</div>';
+ const badge=SQLW.match===true?'<span class="off-tag on">Matches Expected Output ✓</span>':SQLW.match===false?'<span class="off-tag" style="color:var(--warn);border-color:rgba(184,162,255,.4)">Output differs from Expected</span>':'';
+ const totalRows=SQLW.res.reduce((a,r)=>a+r.values.length,0);
+ return `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0"><span class="off-tag on">Success ✓ (${SQLW.ms} ms · ${totalRows} row${totalRows===1?'':'s'})</span>${badge}</div>${renderSqlRes(SQLW.res)}`;
+}
+async function sqlWsRun(){
+ const{cur}=sqlCurrent();if(!cur)return;
+ const raw=(_cm&&document.contains(_cm.getWrapperElement())?_cm.getValue():($('#sql_ed_ta')?.value||meta(cur.id).mine||'')).trim();
+ meta(cur.id).mine=raw;save();
+ const resBox=$('#sql_ws_res');
+ if(!raw){SQLW.err='Please enter a SQL query first.';SQLW.res=null;SQLW.match=null;if(resBox)resBox.innerHTML=sqlResHtml();return}
+ if(resBox)resBox.innerHTML='<div class="sm" style="padding:8px 0">Running query…</div>';
+ const t0=performance.now();
+ try{
+  const db=await ensureSqlDb(false);
+  const out=db.exec(prepSqliteQuery(raw));
+  SQLW.ms=Math.max(1,Math.round(performance.now()-t0));
+  SQLW.err='';SQLW.res=out;
+  SQLW.match=SQLW.expOut&&out?.length?sqlCompareOut(sqlNormalizeOut(out),SQLW.expOut):null;
+  if(resBox)resBox.innerHTML=sqlResHtml();
+  if(/^\s*(INSERT|UPDATE|DELETE|CREATE|DROP|ALTER)/i.test(raw))sqlRefreshLiveData(cur,false);
+ }catch(e){
+  SQLW.err=e.message||String(e);SQLW.res=null;SQLW.match=null;
+  if(resBox)resBox.innerHTML=sqlResHtml();
+ }
+}
+function sqlView(){
+ const p=pg('sql'),allSql=items(p),pr=prog(allSql),{pool,cur,idx}=sqlCurrent();
+ if(!cur)return `<h1>${ic('db')} ${esc(p.name)}</h1><div class="card sm">No SQL questions found.</div>`;
+ const m=meta(cur.id),s=st(cur),lu=qUrl(cur),tps=[...new Set(allSql.map(i=>i.g))],dfs=[...new Set(allSql.map(i=>i.lv).filter(Boolean))];
+ const prevId=idx>0?pool[idx-1].id:'',nextId=(idx>=0&&idx+1<pool.length)?pool[idx+1].id:'';
+ return `<div class="sql-top">
+   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1 style="font-size:19px">${ic('db')} ${esc(p.name)}</h1><span class="off-tag on">${pr.d}/${pr.n} Done (${pr.pct}%)</span></div>
+   <div class="ctl" style="align-items:center">
+    <select id="tp" aria-label="Topic filter" style="padding:4px 8px;font-size:12px"><option>All</option>${tps.map(x=>`<option ${x===ui.tp?'selected':''}>${esc(x)}</option>`).join('')}</select>
+    <select id="df" aria-label="Difficulty filter" style="padding:4px 8px;font-size:12px"><option>All</option>${dfs.map(x=>`<option ${x===ui.df?'selected':''}>${esc(x)}</option>`).join('')}</select>
+    <select id="sql_pick" aria-label="Choose SQL question" style="max-width:280px;padding:4px 8px;font-size:12px">${pool.map((q,n)=>`<option value="${q.id}" ${q.id===cur.id?'selected':''}>#${n+1} ${st(q)==='Done'?'✓ ':''}${esc(q.t.slice(0,55))}</option>`).join('')}</select>
+    <button data-a="sqlPrev" data-id="${prevId}" ${prevId?'':'disabled'}>← Prev</button>
+    <button data-a="sqlNext" data-id="${nextId}" ${nextId?'':'disabled'}>Next →</button>
+    <button data-a="add" class="p">+ Add</button>
+   </div>
+  </div>
+  <div class="sql-ws" style="--sql-l:${SQLW.leftPct}%;--sql-eh:${SQLW.edPct}%">
+   <section class="card sql-pane" id="sql_l" style="flex:0 0 var(--sql-l)">
+    <div class="sql-tabs">
+     <button data-a="sqlTab" data-v="desc" class="${SQLW.tab==='desc'?'p':''}">Problem &amp; Data</button>
+     <button data-a="sqlTab" data-v="db" class="${SQLW.tab==='db'?'p':''}">Database Explorer</button>
+     <span style="flex:1"></span>
+     <span class="sm" style="align-self:center">#${idx+1} of ${pool.length}</span>
+    </div>
+    <div class="sql-scroll">
+     <h2 style="font-size:18px;margin:2px 0 8px;color:var(--tx)">${esc(cur.t)}</h2>
+     <div class="fl" style="margin:0 0 10px;align-items:center">
+      <span class="off-tag">${esc(cur.g)}</span>
+      ${cur.lv?`<span class="pl ${esc(cur.lv)}">${esc(cur.lv)}</span>`:''}
+      ${qLinkHtml(cur)}
+      <select data-a="sqlSt" data-id="${cur.id}" aria-label="Completion status">${ST.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join('')}</select>
+      <select data-a="conf" data-id="${cur.id}" aria-label="Confidence"><option value="">Conf</option>${[1,2,3,4,5].map(n=>`<option ${m.conf==n?'selected':''}>${n}</option>`).join('')}</select>
+      <button data-a="sqlBm" data-id="${cur.id}" class="${m.bm?'on':''}" title="Bookmark">★</button>
+     </div>
+     <div class="fl" style="margin:0 0 8px;align-items:center">
+      <span class="sm">Spaced repetition${m.rev?.next?` · next ${m.rev.next} (${INT[m.rev.n||0]}d)`:''}:</span>
+      <button class="rbtn ez" data-a="revRate" data-id="${cur.id}" data-r="easy">Easy</button>
+      <button class="rbtn hd" data-a="revRate" data-id="${cur.id}" data-r="hard">Hard</button>
+      <button class="rbtn fg" data-a="revRate" data-id="${cur.id}" data-r="forgot">Forgot</button>
+     </div>
+     <div id="sql_l_dyn">${sqlLeftDynHtml(cur)}</div>
+    </div>
+   </section>
+   <div class="sql-sp" id="sql_sp" title="Drag to resize panels"></div>
+   <section class="card sql-pane" id="sql_r" style="flex:1;min-width:260px">
+    <div class="ctl" style="justify-content:space-between;align-items:center;margin-bottom:8px;flex:none">
+     <b style="font-size:13px">SQL Code Editor <span class="sm">(SQLite · saved automatically)</span></b>
+     <div class="ctl">
+      <button class="p" data-a="sqlWsRun">Run Query (Ctrl+Enter)</button>
+      <button data-a="sqlWsResetQ">Reset Query</button>
+      <button data-a="sqlWsResetDb">Reset DB</button>
+     </div>
+    </div>
+    <div class="sql-ed-wrap" style="flex:0 0 var(--sql-eh)">
+     <textarea id="sql_ed_ta" data-a="mine" data-id="${cur.id}" placeholder="-- Write your SQL query here..." style="height:100%;font-family:ui-monospace,Consolas,monospace">${esc(m.mine||'')}</textarea>
+    </div>
+    <div class="sql-hrz" id="sql_hrz" title="Drag to resize editor & results"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;flex:none"><b style="font-size:12.5px">Query Results</b></div>
+    <div class="sql-res-wrap" id="sql_ws_res">${sqlResHtml()}</div>
+   </section>
+  </div>`;
+}
+function initSqlWs(){
+ const{cur}=sqlCurrent();if(!cur)return;
+ initCodeEditor($('#sql_ed_ta'),cur.id,'text/x-sql',()=>sqlWsRun());
+ sqlRefreshLiveData(cur,false);
+ const sp=$('#sql_sp'),ws=$('.sql-ws');
+ if(sp&&ws)sp.onpointerdown=e=>{e.preventDefault();const rc=ws.getBoundingClientRect();const mv=ev=>{SQLW.leftPct=Math.max(26,Math.min(72,Math.round(100*(ev.clientX-rc.left)/rc.width)));ws.style.setProperty('--sql-l',SQLW.leftPct+'%');if(_cm)_cm.refresh?.()},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
+ const hrz=$('#sql_hrz'),rp=$('#sql_r');
+ if(hrz&&rp)hrz.onpointerdown=e=>{e.preventDefault();const rc=rp.getBoundingClientRect();const mv=ev=>{SQLW.edPct=Math.max(22,Math.min(76,Math.round(100*(ev.clientY-rc.top)/rc.height)));ws.style.setProperty('--sql-eh',SQLW.edPct+'%');if(_cm)_cm.refresh?.()},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
+}
 function pageView(p){const a=items(p),pr=prog(a),tps=[...new Set(a.map(i=>i.g))],dfs=[...new Set(a.map(i=>i.lv).filter(Boolean))];
  return `<h1>${ic(PI[p.id])} ${esc(p.name)}</h1><div class="sm" style="margin-top:4px">${pr.n} total · ${pr.d} completed · ${pr.n-pr.d} remaining · ${pr.pct}%</div><div class="bar" style="margin:10px 0"><div style="width:${pr.pct}%"></div></div>
  <div class="fl"><input id="q" placeholder="Search…" aria-label="Search this sheet" value="${esc(ui.q)}" style="flex:1;min-width:150px"><select id="f" aria-label="Status filter">${['All','Completed','Not completed','Bookmarked','Needs revision'].map(x=>`<option ${x===ui.f?'selected':''}>${x}</option>`).join('')}</select><select id="tp" aria-label="Topic"><option>All</option>${tps.map(x=>`<option ${x===ui.tp?'selected':''}>${esc(x)}</option>`).join('')}</select>${dfs.length?`<select id="df" aria-label="Difficulty"><option>All</option>${dfs.map(x=>`<option ${x===ui.df?'selected':''}>${esc(x)}</option>`).join('')}</select>`:''}<select id="so" aria-label="Sort">${['Original','A–Z'].map(x=>`<option ${x===ui.so?'selected':''}>${x}</option>`).join('')}</select>${a.some(i=>i.a||i.tip)?'<button data-a="rand">Practice</button>':''}${['sql','sqlq'].includes(p.id)?'<button data-a="sqlSandbox">SQL Sandbox</button>':''}${['striver','tcsp','tcs'].includes(p.id)?'<button data-a="openProfileSync">Sync LC / CF</button>':''}<button class="p" data-a="add">+ Add</button></div><div id="list"></div>`}
@@ -771,7 +1033,7 @@ function initCodeEditor(ta,id,lang,onCtrlEnter){
  ensureCodeMirror().then(()=>{
   if(!document.body.contains(ta)||!window.CodeMirror)return;
   if(_cm){try{_cm.toTextArea()}catch(e){}_cm=null}
-  const cm=CodeMirror.fromTextArea(ta,{mode:lang||'text/x-c++src',theme:S.cfg.theme==='light'?'default':'material-darker',lineNumbers:true,tabSize:2,indentWithTabs:false,lineWrapping:true,extraKeys:{'Ctrl-Enter':()=>onCtrlEnter?.(),'Cmd-Enter':()=>onCtrlEnter?.()}});
+  const cm=CodeMirror.fromTextArea(ta,{mode:lang||'text/x-c++src',theme:S.cfg.theme==='light'?'default':'material-darker',lineNumbers:true,tabSize:2,indentWithTabs:false,lineWrapping:false,viewportMargin:20,extraKeys:{'Ctrl-Enter':()=>onCtrlEnter?.(),'Cmd-Enter':()=>onCtrlEnter?.()}});
   cm.on('change',()=>{if(id){meta(id).mine=cm.getValue();save()}});
   _cm=cm;
  }).catch(()=>{});
@@ -901,7 +1163,7 @@ function openProfileSyncModal(){
  $('#md').style.display='block';
 }
 // ---------- drawer, palette, modal
-function openI(id,hide){if(!authUser)return;const i=all().find(x=>x.id===id);if(!i)return;const m=meta(id),lu=qUrl(i),isSql=['sql','sqlq'].includes(i.p),curLang=m.lang||(isSql?'text/x-sql':S.cfg.codeLang||'text/x-c++src');pushRecent('item',id,i.t);
+function openI(id,hide){if(!authUser)return;const i=all().find(x=>x.id===id);if(!i)return;if(i.p==='sql'&&!hide){$('#dr').style.display='none';SQLW.curId=id;SQLW.reveal=false;SQLW.res=null;SQLW.err='';SQLW.match=null;route='sql';col=true;location.hash='/sql';render();return}const m=meta(id),lu=qUrl(i),isSql=['sql','sqlq'].includes(i.p),curLang=m.lang||(isSql?'text/x-sql':S.cfg.codeLang||'text/x-c++src');pushRecent('item',id,i.t);
  $('#dr').style.display='block';$('#dr').innerHTML=`<div style="display:flex;justify-content:space-between"><span class="sm">${esc(pg(i.p).name)} · ${esc(i.g)} · ${esc(i.src||'custom')}</span><button class="g" data-a="dx" aria-label="Close">${ic('x')}</button></div><h2 style="font-size:19px;margin:10px 0;color:var(--tx)">${esc(i.t)}${lu?` <a href="${esc(lu)}" target="_blank" rel="noopener" style="color:var(--lv)">↗</a>`:''}</h2>
  <div class="fl"><select data-a="dst" data-id="${id}" aria-label="Status">${ST.map(x=>`<option ${x===st(i)?'selected':''}>${x}</option>`).join('')}</select><select data-a="conf" data-id="${id}" aria-label="Confidence"><option value="">Confidence</option>${[1,2,3,4,5].map(n=>`<option ${m.conf==n?'selected':''}>${n}</option>`).join('')}</select><button data-a="dbm" data-id="${id}" class="${m.bm?'on':''}">★ Bookmark</button></div>
  <div class="fl" style="align-items:center"><input data-a="qlink" data-id="${id}" placeholder="Direct question URL (LeetCode, GFG, etc.)…" value="${esc(lu)}" aria-label="Direct question URL" style="flex:1;min-width:180px">${lu?`<a class="ql ${qSite(lu)[1]}" href="${esc(lu)}" target="_blank" rel="noopener" style="padding:7px 12px">${esc(qSite(lu)[0])} ↗</a>`:`<a class="ql srch" href="${esc(qFallback(i))}" target="_blank" rel="noopener" style="padding:7px 12px">Search ↗</a>`}</div>
@@ -961,7 +1223,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  remHide:()=>{S.cfg.remDismiss=today();save();render()},
  remTest:async()=>{if(!('Notification'in window))return toast('Notifications not supported in this browser');const p=Notification.permission==='granted'?'granted':await Notification.requestPermission();if(p!=='granted'){toast('Notification permission '+p);render();return}await checkReminders(true);render()},
  remMailTest:()=>testEmailReminder(),
- add:()=>{const t=prompt('Title');if(!t)return;const g=prompt('Topic','My additions')||'My additions';let link=(prompt('Direct question link (optional, https://…)')||'').trim();if(link&&!/^https?:\/\//i.test(link))link='https://'+link;(S.custom[route]=S.custom[route]||[]).push({id:route+'-c'+Date.now(),src:'',g,t,link,st:'Not started',lv:'',a:'',tip:''});save();render()},
+ add:()=>{const t=prompt('Title');if(!t)return;const g=prompt('Topic','My additions')||'My additions';let link=(prompt('Direct question link (optional, https://…)')||'').trim();if(link&&!/^https?:\/\//i.test(link))link='https://'+link;const nid=route+'-c'+Date.now();(S.custom[route]=S.custom[route]||[]).push({id:nid,src:'',g,t,link,st:'Not started',lv:'',a:'',tip:''});if(route==='sql'){SQLW.curId=nid;SQLW.reveal=false;SQLW.res=null;SQLW.err='';SQLW.match=null}save();render()},
  qlk:()=>{const cur=qUrl(it());let v=prompt('Direct link for this question (LeetCode, GFG, etc.). Leave empty to reset.',cur);if(v===null)return;v=v.trim();if(v&&!/^https?:\/\//i.test(v))v='https://'+v;if(v)meta(id).link=v;else delete meta(id).link;save();list()},
  pgo:()=>{$('#pal').style.display='none';route=it().p;ui={q:'',f:'All',tp:'All',df:'All',so:'Original'};col=true;location.hash='/'+route;render();openI(id)},
  rec:()=>{if(el.dataset.k==='page')go(id);else if(el.dataset.k==='item'){const i=it();if(i){route=i.p;col=true;render();openI(id)}}else window.open(toolById(id)?.u,'_blank','noopener')},
@@ -991,6 +1253,16 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  sqlDrLoad:()=>{const x=all().find(q=>q.id===id);if(!x?.a)return;if(_cm&&document.contains(_cm.getWrapperElement()))_cm.setValue(x.a);else{const ta=$('#cm_ta');if(ta){ta.value=x.a;meta(id).mine=x.a;save()}}},
  sqlResetSb:()=>ensureSqlDb(true).then(()=>$('#sqlsb_out').innerHTML='<div class="sm" style="color:var(--ok);margin-top:8px">Sample database reset.</div>'),
  sqlResetDr:()=>ensureSqlDb(true).then(()=>$('#sql_dr_out').innerHTML='<div class="sm" style="color:var(--ok);margin-top:8px">Sample database reset.</div>'),
+ sqlTab:()=>{SQLW.tab=el.dataset.v;document.querySelectorAll('.sql-tabs button[data-a=sqlTab]').forEach(b=>b.classList.toggle('p',b.dataset.v===SQLW.tab));sqlRenderLeftBody()},
+ sqlPickTbl:()=>{SQLW.expTbl=el.dataset.t;sqlRenderLeftBody();document.querySelectorAll('#sql_l_dyn button[data-a=sqlPickTbl]').forEach(b=>b.classList.toggle('p',b.dataset.t===SQLW.expTbl))},
+ sqlRev:()=>{SQLW.reveal=!SQLW.reveal;sqlRenderLeftBody()},
+ sqlUseSol:()=>{const{cur}=sqlCurrent();if(!cur?.a)return;if(_cm&&document.contains(_cm.getWrapperElement()))_cm.setValue(cur.a);else{const ta=$('#sql_ed_ta');if(ta)ta.value=cur.a}meta(cur.id).mine=cur.a;save()},
+ sqlPrev:()=>{if(!id)return;SQLW.curId=id;SQLW.reveal=false;SQLW.res=null;SQLW.err='';SQLW.match=null;SQLW.tab='desc';render()},
+ sqlNext:()=>{if(!id)return;SQLW.curId=id;SQLW.reveal=false;SQLW.res=null;SQLW.err='';SQLW.match=null;SQLW.tab='desc';render()},
+ sqlBm:()=>{const m=meta(id);m.bm=!m.bm;save();render()},
+ sqlWsRun:()=>sqlWsRun(),
+ sqlWsResetQ:()=>{const{cur}=sqlCurrent();if(!cur)return;if(_cm&&document.contains(_cm.getWrapperElement()))_cm.setValue('');else{const ta=$('#sql_ed_ta');if(ta)ta.value=''}meta(cur.id).mine='';SQLW.res=null;SQLW.err='';SQLW.match=null;save();const rb=$('#sql_ws_res');if(rb)rb.innerHTML=sqlResHtml();toast('Query reset')},
+ sqlWsResetDb:()=>{const{cur}=sqlCurrent();ensureSqlDb(true).then(()=>{toast('Sample database reset');if(cur)sqlRefreshLiveData(cur,true)})},
  openProfileSync:()=>openProfileSyncModal(),
  tst:()=>{clearInterval(T.iv);T.sub=($('#sub')||{}).value||T.sub;T.base=0;T.startedAt=Date.now();T.run=true;saveT();T.iv=setInterval(tickT,500);tick2()},tpa:()=>{clearInterval(T.iv);if(T.run){T.base=elapsed();T.startedAt=null;T.run=false}else{T.startedAt=Date.now();T.run=true;T.iv=setInterval(tickT,500)}saveT();tick2()},trs:()=>trs(),
  focusOn:()=>{document.body.classList.add('focus');fmRender()},focusOff:()=>{document.body.classList.remove('focus');if(document.fullscreenElement)document.exitFullscreen()},fs:()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()},
@@ -1026,13 +1298,13 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
  }
  if(a==='asubmit'){if(!sb)return authMsg('Connect Supabase URL & Key first below.');const em=f.email.value.trim(),pw=f.pw.value,nm=(f.name?.value||'').trim();authMsg('');if(authTab==='in'){const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)authMsg(error.message);else{$('#md').style.display='none';toast('Welcome back!')}}else{const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:nm||em.split('@')[0]}}});if(error)authMsg(error.message);else if(!data.session)authMsg('Account created! Check '+em+' to verify your email, then sign in.',true);else{$('#md').style.display='none';toast('Account created!')}}}});
 document.addEventListener('change',e=>{if(!authUser)return;const el=e.target,a=el.dataset.a,row=el.closest('[data-id]'),id=el.dataset.id||(row&&row.dataset.id),i=()=>all().find(x=>x.id===id);
- if(a==='chk'){setSt(i(),el.checked?'Done':'Not started');render()}else if(a==='st'){setSt(i(),el.value);render()}else if(a==='dst'){setSt(i(),el.value);render();openI(id)}else if(a==='conf'){meta(id).conf=el.value;save()}else if(a==='qlang'){meta(id).lang=el.value;S.cfg.codeLang=el.value;save();if(_cm)_cm.setOption('mode',el.value)}
+ if(a==='chk'){setSt(i(),el.checked?'Done':'Not started');render()}else if(a==='st'||a==='sqlSt'){setSt(i(),el.value);render()}else if(a==='dst'){setSt(i(),el.value);render();openI(id)}else if(a==='conf'){meta(id).conf=el.value;save()}else if(a==='qlang'){meta(id).lang=el.value;S.cfg.codeLang=el.value;save();if(_cm)_cm.setOption('mode',el.value)}
  else if(a==='cpri'){const k=el.closest('[data-cid]').dataset.cid;S.cmp[k]=S.cmp[k]||{};S.cmp[k].pri=el.value;save();cmpList()}else if(a==='tchk'){const x=S.tasks.find(x=>x.id===el.closest('[data-tid]').dataset.tid),t=today();x.done=el.checked;S.log[t]=Math.max(0,(S.log[t]||0)+(el.checked?1:-1));save();render()}
  else if(a==='ast'){setAppStatus(S.apps.find(x=>x.id===el.closest('[data-aid]').dataset.aid),el.value);save();render()}
  else if(a==='cfg'){S.cfg[el.dataset.k]=el.type==='number'||el.dataset.k==='fmt'?+el.value:el.value;save();render()}else if(a==='cfgb'){S.cfg[el.dataset.k]=el.checked;save();render()}
  else if(a==='wid'){S.cfg.hide[el.dataset.k]=!el.checked;save()}
  else if(a==='remTog'){if(el.checked&&'Notification'in window&&Notification.permission==='default'){Notification.requestPermission().then(p=>{S.cfg.remOn=p==='granted';el.checked=S.cfg.remOn;save();render()})}else{S.cfg.remOn=el.checked;save();render()}}
- else if(el.id==='f'){ui.f=el.value;route==='apps'?render():list()}else if(el.id==='tp'){ui.tp=el.value;list()}else if(el.id==='df'){ui.df=el.value;list()}else if(el.id==='so'){ui.so=el.value;list()}
+ else if(el.id==='f'){ui.f=el.value;route==='apps'||route==='sql'?render():list()}else if(el.id==='tp'){ui.tp=el.value;route==='sql'?render():list()}else if(el.id==='df'){ui.df=el.value;route==='sql'?render():list()}else if(el.id==='so'){ui.so=el.value;list()}else if(el.id==='sql_pick'){SQLW.curId=el.value;SQLW.reveal=false;SQLW.res=null;SQLW.err='';SQLW.match=null;SQLW.tab='desc';render()}
  else if(el.id==='mksh'){MK.sheet=el.value;MK.topic='All';render()}else if(el.id==='mktp'){MK.topic=el.value}else if(el.id==='mkcnt'){MK.count=+el.value}else if(el.id==='mkmin'){MK.mins=+el.value}else if(el.id==='mkmd'){MK.mode=el.value}
  else if(['cc','cf','cs','cp'].includes(el.id)){cmpN=120;cmpList()}else if(el.id==='sub'){T.sub=el.value;saveT()}else if(el.id==='pomo'){T.pomo=el.checked;if(T.pomo&&elapsed()>=T.dur){T.base=0;T.startedAt=T.run?Date.now():null}saveT();tick2()}
  else if(el.id==='fi'){const f=el.files[0];if(!f)return;f.text().then(t=>{try{const x=JSON.parse(t);if(typeof x!=='object'||!x.items||!Array.isArray(x.tasks)||!Array.isArray(x.apps)||!x.cfg)throw 0;if(!confirm('Replace ALL current data with this backup?'))return;S=cleanState(x,S.cfg.name);save();render();toast('Backup restored')}catch(err){toast('That is not a valid Cozy Prep Hub backup.')}})}
