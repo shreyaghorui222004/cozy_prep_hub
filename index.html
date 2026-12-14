@@ -54,6 +54,9 @@ h1{margin:0;font-size:22px;font-weight:600;display:flex;align-items:center;gap:1
 .fl{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:50;padding:8vh 14px;overflow:auto}.ov>div{width:min(640px,100%);margin:auto;background:rgba(14,16,24,.96);border:1px solid var(--bd);border-radius:18px;padding:16px}
 #dr{position:fixed;right:0;top:0;bottom:0;width:min(560px,100%);background:rgba(12,14,21,.97);border-left:1px solid var(--bd);padding:20px;overflow:auto;z-index:40;display:none}
+#dr.sql-dr{width:min(820px,95vw)}
+#dr_rz{position:fixed;top:0;bottom:0;left:0;width:8px;cursor:col-resize;z-index:41;background:transparent}
+#dr_rz:hover{background:rgba(167,139,250,.35)}
 #dr > pre,#dr #ans pre{white-space:pre-wrap;background:rgba(0,0,0,.35);border:1px solid var(--bd);border-radius:12px;padding:12px;font:13.5px/20px ui-monospace,Menlo,Consolas,monospace}
 .fm{display:grid;gap:10px;grid-template-columns:1fr 1fr}.fm label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--tx2)}.fm .w{grid-column:1/-1}.fm input,.fm select,.fm textarea{width:100%}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 10px;border-top:1px solid var(--bd);font-size:13px}th{color:var(--tx2);font-weight:500;font-size:12px}
@@ -240,10 +243,11 @@ body.light .CodeMirror-cursor{border-left-color:var(--ac)!important}
 .sql-sec{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}
 .sql-sec h4{margin:0 0 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--lv)}
 .sql-hint{margin-top:12px}
-.sql-ed-wrap{display:flex;flex-direction:column;min-height:130px;overflow:hidden}
-.sql-ed-wrap .CodeMirror{flex:1;height:100%!important;min-height:130px;max-height:none!important}
-.sql-ed-wrap .CodeMirror-scroll{min-height:130px;max-height:none!important}
-.sql-res-wrap{flex:1;min-height:130px;overflow:auto;padding-top:4px}
+.sql-ed-wrap{display:flex;flex-direction:column;min-height:160px}
+.sql-qrow{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;cursor:pointer;border:1px solid transparent;margin-bottom:4px}
+.sql-qrow:hover{background:rgba(255,255,255,.05)}
+.sql-qrow.on{background:var(--as);border-color:rgba(167,139,250,.45)}
+.sql-res-wrap{overflow:auto;padding-top:4px}
 .sql-pk{font-size:10px;padding:1px 5px;border-radius:5px;background:var(--as);color:var(--lv);margin-left:4px}
 body.light .sql-sp::after,body.light .sql-hrz::after{background:rgba(20,26,48,.18)}
 @media(max-width:960px){
@@ -439,8 +443,8 @@ const qFallback=i=>{const q=i.t+(i.p==='sql'||i.p==='sqlq'?' sql query practice'
 const qSite=u=>{try{const h=new URL(u).hostname.replace(/^www\./,'').toLowerCase();if(h.includes('leetcode'))return['LeetCode','lc'];if(h.includes('geeksforgeeks'))return['GFG','gfg'];if(h.includes('takeuforward'))return['TUF',''];if(h.includes('hackerrank'))return['HackerRank',''];if(h.includes('codingninjas')||h.includes('naukri'))return['Naukri',''];if(h.includes('codeforces'))return['Codeforces',''];if(h.includes('interviewbit'))return['InterviewBit',''];return[h.split('.')[0],'']}catch(e){return['Link','']}};
 const qLinkHtml=i=>{const u=qUrl(i);if(u){const[lbl,cls]=qSite(u);return `<a class="ql ${cls}" href="${esc(u)}" target="_blank" rel="noopener" data-a="ext" title="${esc(u)}">${esc(lbl)} ↗</a><button class="g ql-ed" data-a="qlk" title="Edit direct link" aria-label="Edit link">${ic('pen')}</button>`}return `<a class="ql srch" href="${esc(qFallback(i))}" target="_blank" rel="noopener" data-a="ext" title="Search this question online">Search ↗</a><button class="g ql-ed" data-a="qlk" title="Add direct link" aria-label="Add link">${ic('pen')}</button>`};
 const row=i=>{const s=st(i),m=S.items[i.id]||{};return `<div class="row ${s==='Done'?'d':''}" data-id="${i.id}"><input type="checkbox" data-a="chk" ${s==='Done'?'checked':''} aria-label="Done"><div class="t" data-a="open" tabindex="0">${esc(i.t)}${m.doneAt?`<span class="sm"> · ${m.doneAt}</span>`:''}</div>${i.lv?`<span class="pl ${esc(i.lv)}">${esc(i.lv)}</span>`:'<span></span>'}<div class="ql-cell">${qLinkHtml(i)}</div><select data-a="st" aria-label="Status">${ST.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join('')}</select><button class="g rv ${s==='Revise'?'on':''}" data-a="rv" title="Needs revision">${ic('refresh')}</button><button class="g ${m.bm?'on':''}" data-a="bm" title="Bookmark">${ic('star')}</button></div>`};
-// ---------- SQL Practice two-panel LeetCode-style workspace
-let SQLW={curId:'',tab:'desc',expTbl:'',reveal:false,tables:[],schemas:{},rows:{},counts:{},relTables:[],expOut:null,expNote:'',expErr:'',res:null,err:'',ms:0,match:null,leftPct:48,edPct:48,loadedFor:''};
+// ---------- SQL Practice & Top 110 SQL Queries 1->8 workspace
+let SQLW={curId:'',tblPick:'__rel__',tables:[],schemas:{},rows:{},counts:{},relTables:[],expOut:null,expNote:'',expErr:'',res:null,err:'',ms:0,match:null,leftPct:30,loadedFor:'',drW:0};
 function sqlItemsList(){
  const p=pg('sql');if(!p)return[];
  const q=ui.q.toLowerCase(),f=ui.f;
@@ -454,22 +458,19 @@ function sqlCurrent(){
  return{allSql,pool,cur,idx};
 }
 function sqlDetectTables(it,tbls){
- const hay=((it?.a||'')+' '+(it?.t||'')).toLowerCase();
+ const hay=((it?.a||'')+' '+(it?.t||'')+' '+(it?.g||'')).toLowerCase();
+ const hints={employees:/\b(emp|employees?|salary|salaries|sal|manager|hire|earner|duplicate email)\b/i,departments:/\b(dept|departments?)\b/i,customers:/\b(cust|customers?|client|city|cities|duplicate customer)\b/i,orders:/\b(order|orders|revenue|month|deliver|cancel|pending|spend)\b/i,products:/\b(product|products|category|price|sold)\b/i,order_items:/\b(order_items?|quantity|every category|highest total quantity)\b/i,accounts:/\b(account|accounts|balance|transfer|acid|rollback)\b/i};
  const hits=[],seen=new Set();
- tbls.forEach(t=>{
-  const root=t.replace(/s$/,'');
-  if(new RegExp('\\b'+root+'s?\\b','i').test(hay)&&!seen.has(t)){seen.add(t);hits.push(t)}
- });
- if(!hits.length)tbls.slice(0,2).forEach(t=>hits.push(t));
+ tbls.forEach(t=>{if((hints[t]&&hints[t].test(hay))||new RegExp('\\b'+t.replace(/s$/,'')+'s?\\b','i').test(hay)){if(!seen.has(t)){seen.add(t);hits.push(t)}}});
+ if(!hits.length)tbls.filter(t=>['employees','departments'].includes(t)).forEach(t=>hits.push(t));
+ if(!hits.length&&tbls[0])hits.push(tbls[0]);
  return hits;
 }
 function sqlDescribe(it,rel){
  const tblStr=rel.length?rel.map(t=>`<code>${esc(t)}</code>`).join(', '):'the sample database';
- const colPreview=rel.map(t=>{const cs=(SQLW.schemas[t]||[]).map(c=>c.name);return cs.length?`<div><code>${esc(t)}</code>: <span class="sm">${cs.map(esc).join(', ')}</span></div>`:''}).filter(Boolean).join('');
  return `<div style="line-height:1.65;font-size:13.5px;color:var(--tx)">
-  <p style="margin:0 0 8px"><b>Goal:</b> ${esc(it.t)}</p>
-  <p class="sm" style="margin:0 0 8px">Concept: <b>${esc(it.g)}</b>${it.lv?` · Difficulty: <b>${esc(it.lv)}</b>`:''}. Query ${tblStr} in the SQLite editor on the right so your output matches the <b>Expected Output</b> table below.</p>
-  ${colPreview?`<div class="sm" style="padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--bd)">${colPreview}</div>`:''}
+  <p style="margin:0 0 6px"><b>Problem:</b> ${esc(it.t)}</p>
+  <p class="sm" style="margin:0">Topic: <b>${esc(it.g)}</b>${it.lv?` · Difficulty: <b>${esc(it.lv)}</b>`:''}. Inspect the actual records in ${tblStr} below, then write and execute your SQLite query.</p>
  </div>`;
 }
 function sqlTableHtml(cols,rows,limit=50){
@@ -491,7 +492,7 @@ function sqlCompareOut(actual,expected){
  const aSet=actual.rows.map(ser).sort(),bSet=expected.rows.map(ser).sort();
  return aSet.every((v,idx)=>v===bSet[idx]);
 }
-async function sqlRefreshLiveData(it,forceReset){
+async function sqlRefreshLiveData(it,forceReset,dynSel='#sql_dyn',onReady){
  try{
   const db=await ensureSqlDb(!!forceReset);
   const tRes=db.exec("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name");
@@ -506,9 +507,7 @@ async function sqlRefreshLiveData(it,forceReset){
    counts[t]=ct[0]?ct[0].values[0][0]:rows[t].rows.length;
   });
   SQLW.tables=tbls;SQLW.schemas=schemas;SQLW.rows=rows;SQLW.counts=counts;
-  if(!SQLW.expTbl||!tbls.includes(SQLW.expTbl))SQLW.expTbl=tbls[0]||'';
   SQLW.relTables=sqlDetectTables(it,tbls);
-  // Compute Expected Output strictly from a fresh isolated SQL.js instance seeded with SQL_SEED
   SQLW.expOut=null;SQLW.expNote='';SQLW.expErr='';
   if(it?.a&&_sqlMod){
    const tmp=new _sqlMod.Database();
@@ -531,46 +530,91 @@ async function sqlRefreshLiveData(it,forceReset){
    }catch(e){SQLW.expErr=e.message||String(e)}finally{tmp.close()}
   }
   SQLW.loadedFor=it?.id||'';
-  sqlRenderLeftBody();
+  const el=$(dynSel);
+  if(el&&it)el.innerHTML=sqlDataAndExpectedHtml(it);
+  onReady?.();
  }catch(e){
-  const el=$('#sql_l_dyn');
-  if(el)el.innerHTML=`<div class="msg-err">Could not initialize SQL.js database: ${esc(e.message||String(e))}</div>`;
+  const el=$(dynSel);
+  if(el)el.innerHTML=`<div class="msg-err">Could not load SQL.js database: ${esc(e.message||String(e))}</div>`;
  }
 }
-function sqlLeftDynHtml(it){
- if(!SQLW.tables.length)return '<div class="sm" style="padding:12px 0">Loading SQLite schema &amp; live table data…</div>';
- if(SQLW.tab==='db'){
-  const t=SQLW.expTbl&&SQLW.tables.includes(SQLW.expTbl)?SQLW.expTbl:SQLW.tables[0];
-  const sc=SQLW.schemas[t]||[],dt=SQLW.rows[t]||{cols:[],rows:[]};
-  return `<div class="fl" style="margin:4px 0 10px;align-items:center"><span class="sm">Table:</span>${SQLW.tables.map(n=>`<button data-a="sqlPickTbl" data-t="${esc(n)}" class="${n===t?'p':''}" style="padding:4px 10px;font-size:12px">${esc(n)} (${SQLW.counts[n]??0})</button>`).join('')}<span style="flex:1"></span><button class="rbtn" data-a="sqlWsResetDb">Reset DB</button></div>
-   <div class="sql-sec" style="margin-top:6px;padding-top:8px"><h4>Schema — ${esc(t)}</h4>${sqlSchemaTableHtml(sc)}</div>
-   <div class="sql-sec"><h4>Actual Records (${SQLW.counts[t]??dt.rows.length} rows)</h4>${sqlTableHtml(dt.cols,dt.rows,50)}</div>`;
- }
- const m=meta(it.id),rel=SQLW.relTables;
- return `<div class="sql-sec"><h4>Problem Description</h4>${sqlDescribe(it,rel)}</div>
-  <div class="sql-sec"><h4>Relevant Tables &amp; Sample Input (Live Database)</h4>
-   ${rel.map(t=>{const sc=SQLW.schemas[t]||[],dt=SQLW.rows[t]||{cols:[],rows:[]};return `<div style="margin-bottom:14px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px"><b><code>${esc(t)}</code></b><span class="sm">${SQLW.counts[t]??dt.rows.length} rows</span></div>${sqlSchemaTableHtml(sc)}<div class="sm" style="margin:6px 0 2px">Actual records in <code>${esc(t)}</code>:</div>${sqlTableHtml(dt.cols,dt.rows,20)}</div>`}).join('')}
+function sqlDataAndExpectedHtml(it){
+ if(!SQLW.tables.length)return '<div class="sql-sec"><h4>2. Input Database Tables</h4><div class="sm">Loading live SQLite database tables…</div></div><div class="sql-sec"><h4>3. Expected Output</h4><div class="sm">Computing expected output…</div></div>';
+ const rel=SQLW.relTables.length?SQLW.relTables:sqlDetectTables(it,SQLW.tables);
+ const pick=SQLW.tblPick&&SQLW.tblPick!=='__rel__'&&SQLW.tables.includes(SQLW.tblPick)?SQLW.tblPick:'__rel__';
+ const showList=pick==='__rel__'?rel:[pick];
+ return `<div class="sql-sec">
+   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px">
+    <h4 style="margin:0">2. Input Database Tables <span class="sm" style="text-transform:none;font-weight:400">(live SQLite records)</span></h4>
+    <select data-a="sqlTblSel" aria-label="Select database table" style="padding:4px 8px;font-size:12px">
+     <option value="__rel__" ${pick==='__rel__'?'selected':''}>Relevant tables (${rel.join(', ')})</option>
+     ${SQLW.tables.map(t=>`<option value="${esc(t)}" ${pick===t?'selected':''}>${esc(t)} (${SQLW.counts[t]??0} rows)</option>`).join('')}
+    </select>
+   </div>
+   ${showList.map(t=>{const sc=SQLW.schemas[t]||[],dt=SQLW.rows[t]||{cols:[],rows:[]};return `<div style="margin-bottom:12px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px"><b><code>${esc(t)}</code></b><span class="sm">${SQLW.counts[t]??dt.rows.length} rows</span></div>${sqlSchemaTableHtml(sc)}${sqlTableHtml(dt.cols,dt.rows,30)}</div>`}).join('')}
   </div>
-  <div class="sql-sec"><h4>Expected Output</h4>
-   ${SQLW.expErr?`<div class="sm">Preview unavailable in SQLite (${esc(SQLW.expErr)})</div>`:SQLW.expOut?`${SQLW.expNote?`<div class="sm" style="margin-bottom:4px">${esc(SQLW.expNote)}</div>`:''}${sqlTableHtml(SQLW.expOut.cols,SQLW.expOut.rows,30)}<div class="sm" style="margin-top:4px">${SQLW.expOut.rows.length} expected row${SQLW.expOut.rows.length===1?'':'s'}</div>`:`<div class="sm">${esc(SQLW.expNote||'No model output defined for this custom question.')}</div>`}
-  </div>
-  ${it.tip?`<details class="sql-hint"><summary><b>Hint</b><span class="sm" style="margin-left:auto">Click to expand</span></summary><div class="sm" style="padding:0 14px 14px;color:var(--tx);white-space:pre-wrap;line-height:1.6">${esc(it.tip)}</div></details>`:''}
-  ${it.a?`<div class="sql-sec"><div class="ctl" style="align-items:center;justify-content:space-between"><h4 style="margin:0">Solution</h4><div class="ctl"><button data-a="sqlRev">${SQLW.reveal?'Hide Solution':'Reveal Solution'}</button>${SQLW.reveal?`<button class="rbtn" data-a="sqlUseSol">Copy to Editor</button>`:''}</div></div>${SQLW.reveal?`<pre style="white-space:pre-wrap;background:rgba(0,0,0,.32);border:1px solid var(--bd);border-radius:12px;padding:12px;font:12.5px/1.55 ui-monospace,Consolas,monospace;margin-top:8px">${esc(it.a)}</pre>`:'<div class="sm" style="margin-top:6px">Model answer hidden by default. Try solving first, or click <b>Reveal Solution</b>.</div>'}</div>`:''}
-  <div class="sql-sec"><h4>Personal Notes</h4><textarea data-a="note" data-id="${it.id}" placeholder="Save key takeaways, edge cases, or interview talking points…" style="min-height:80px">${esc(m.note||'')}</textarea></div>`;
+  <div class="sql-sec">
+   <h4>3. Expected Output</h4>
+   ${!it?.a?'<div class="sm">No pre-built expected output query for this item — inspect the live tables above and test your SQL below.</div>':SQLW.expErr?`<div class="sm">Preview unavailable in SQLite (${esc(SQLW.expErr)})</div>`:SQLW.expOut?`${SQLW.expNote?`<div class="sm" style="margin-bottom:4px">${esc(SQLW.expNote)}</div>`:''}${sqlTableHtml(SQLW.expOut.cols,SQLW.expOut.rows,30)}<div class="sm" style="margin-top:4px">${SQLW.expOut.rows.length} expected row${SQLW.expOut.rows.length===1?'':'s'}</div>`:`<div class="sm">${esc(SQLW.expNote||'No rows returned.')}</div>`}
+  </div>`;
 }
-function sqlRenderLeftBody(){const el=$('#sql_l_dyn');if(!el)return;const{cur}=sqlCurrent();if(cur)el.innerHTML=sqlLeftDynHtml(cur)}
 function sqlResHtml(){
  if(SQLW.err)return `<div class="msg-err" style="margin:8px 0 0"><b>SQL Error:</b> ${esc(SQLW.err)}</div>`;
- if(!SQLW.res)return '<div class="sm" style="padding:8px 0">Write your SQL query above and click <b>Run Query</b> (or press <code>Ctrl + Enter</code>) to see results against the live database.</div>';
+ if(!SQLW.res)return '<div class="sm" style="padding:6px 0">Write your SQL query above and click <b>Run Query</b> (or press <code>Ctrl + Enter</code>). Output appears here, separate from the input tables.</div>';
  const badge=SQLW.match===true?'<span class="off-tag on">Matches Expected Output ✓</span>':SQLW.match===false?'<span class="off-tag" style="color:var(--warn);border-color:rgba(184,162,255,.4)">Output differs from Expected</span>':'';
  const totalRows=SQLW.res.reduce((a,r)=>a+r.values.length,0);
  return `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0"><span class="off-tag on">Success ✓ (${SQLW.ms} ms · ${totalRows} row${totalRows===1?'':'s'})</span>${badge}</div>${renderSqlRes(SQLW.res)}`;
 }
-async function sqlWsRun(){
- const{cur}=sqlCurrent();if(!cur)return;
- const raw=(_cm&&document.contains(_cm.getWrapperElement())?_cm.getValue():($('#sql_ed_ta')?.value||meta(cur.id).mine||'')).trim();
- meta(cur.id).mine=raw;save();
- const resBox=$('#sql_ws_res');
+function sqlFlowHtml(it,opts={}){
+ const m=meta(it.id),s=st(it),taId=opts.taId||'sql_ed_ta',dynId=opts.dynId||'sql_dyn',resId=opts.resId||'sql_ws_res',runAct=opts.runAct||'sqlWsRun',resetQAct=opts.resetQAct||'sqlWsResetQ',resetDbAct=opts.resetDbAct||'sqlWsResetDb';
+ return `<div class="sql-sec" style="margin-top:6px;padding-top:8px">
+   <h4>1. Question Description</h4>
+   <div class="fl" style="margin:0 0 8px;align-items:center">
+    <span class="off-tag">${esc(it.g)}</span>
+    ${it.lv?`<span class="pl ${esc(it.lv)}">${esc(it.lv)}</span>`:''}
+    ${qLinkHtml(it)}
+    <select data-a="${opts.stAct||'sqlSt'}" data-id="${it.id}" aria-label="Completion status">${ST.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join('')}</select>
+    <select data-a="conf" data-id="${it.id}" aria-label="Confidence"><option value="">Conf</option>${[1,2,3,4,5].map(n=>`<option ${m.conf==n?'selected':''}>${n}</option>`).join('')}</select>
+    <button data-a="${opts.bmAct||'sqlBm'}" data-id="${it.id}" class="${m.bm?'on':''}" title="Bookmark">★</button>
+   </div>
+   <div class="fl" style="margin:0 0 8px;align-items:center">
+    <span class="sm">Spaced repetition${m.rev?.next?` · next ${m.rev.next} (${INT[m.rev.n||0]}d)`:''}:</span>
+    <button class="rbtn ez" data-a="revRate" data-id="${it.id}" data-r="easy">Easy</button>
+    <button class="rbtn hd" data-a="revRate" data-id="${it.id}" data-r="hard">Hard</button>
+    <button class="rbtn fg" data-a="revRate" data-id="${it.id}" data-r="forgot">Forgot</button>
+   </div>
+   ${sqlDescribe(it,SQLW.relTables)}
+  </div>
+  <div id="${dynId}">${sqlDataAndExpectedHtml(it)}</div>
+  <div class="sql-sec">
+   <h4>4. SQL Code Editor <span class="sm" style="text-transform:none;font-weight:400">(SQLite · saved automatically)</span></h4>
+   <div class="sql-ed-wrap">
+    <textarea id="${taId}" data-a="mine" data-id="${it.id}" placeholder="-- Write your SQL query here..." style="min-height:170px;font-family:ui-monospace,Consolas,monospace">${esc(m.mine||'')}</textarea>
+   </div>
+  </div>
+  <div class="ctl" style="margin-top:10px;align-items:center">
+   <button class="p" data-a="${runAct}" data-id="${it.id}">5. Run Query (Ctrl+Enter)</button>
+   <button data-a="${resetQAct}" data-id="${it.id}">Reset Query</button>
+   <button data-a="${resetDbAct}" data-id="${it.id}">Reset DB</button>
+  </div>
+  <div class="sql-sec">
+   <h4>6. Actual Query Output</h4>
+   <div class="sql-res-wrap" id="${resId}">${sqlResHtml()}</div>
+  </div>
+  <div class="sql-sec">
+   <h4>7. Hints &amp; Model Answer</h4>
+   <details class="sql-hint" style="margin-top:6px"><summary><b>Hint</b><span class="sm" style="margin-left:auto">Click to expand</span></summary><div class="sm" style="padding:0 14px 14px;color:var(--tx);white-space:pre-wrap;line-height:1.6">${esc(it.tip||'Review the table schemas and records in Section 2, then filter or join only the needed columns.')}</div></details>
+   <details class="sql-hint" style="margin-top:8px"><summary><b>Model Answer / Solution</b><span class="sm" style="margin-left:auto">Click to expand</span></summary><div style="padding:0 14px 14px">${it.a?`<pre style="white-space:pre-wrap;background:rgba(0,0,0,.32);border:1px solid var(--bd);border-radius:10px;padding:10px;font:13px/20px ui-monospace,Consolas,monospace;margin:0 0 8px">${esc(it.a)}</pre><button class="rbtn" data-a="sqlUseSol" data-id="${it.id}">Copy Solution to Editor</button>`:'<div class="sm">No pre-written model SQL stored for this question.</div>'}</div></details>
+  </div>
+  <div class="sql-sec">
+   <h4>8. Notes</h4>
+   <textarea data-a="note" data-id="${it.id}" placeholder="Save key takeaways, edge cases, or interview talking points…" style="min-height:80px">${esc(m.note||'')}</textarea>
+  </div>`;
+}
+async function sqlExecInto(it,taSel,resSel,dynSel){
+ const raw=(_cm&&document.contains(_cm.getWrapperElement())?_cm.getValue():($(taSel)?.value||meta(it.id).mine||'')).trim();
+ meta(it.id).mine=raw;save();
+ const resBox=$(resSel);
  if(!raw){SQLW.err='Please enter a SQL query first.';SQLW.res=null;SQLW.match=null;if(resBox)resBox.innerHTML=sqlResHtml();return}
  if(resBox)resBox.innerHTML='<div class="sm" style="padding:8px 0">Running query…</div>';
  const t0=performance.now();
@@ -581,82 +625,49 @@ async function sqlWsRun(){
   SQLW.err='';SQLW.res=out;
   SQLW.match=SQLW.expOut&&out?.length?sqlCompareOut(sqlNormalizeOut(out),SQLW.expOut):null;
   if(resBox)resBox.innerHTML=sqlResHtml();
-  if(/^\s*(INSERT|UPDATE|DELETE|CREATE|DROP|ALTER)/i.test(raw))sqlRefreshLiveData(cur,false);
+  if(/^\s*(INSERT|UPDATE|DELETE|CREATE|DROP|ALTER)/i.test(raw))sqlRefreshLiveData(it,false,dynSel);
  }catch(e){
   SQLW.err=e.message||String(e);SQLW.res=null;SQLW.match=null;
   if(resBox)resBox.innerHTML=sqlResHtml();
  }
 }
+async function sqlWsRun(){const{cur}=sqlCurrent();if(cur)return sqlExecInto(cur,'#sql_ed_ta','#sql_ws_res','#sql_dyn')}
 function sqlView(){
  const p=pg('sql'),allSql=items(p),pr=prog(allSql),{pool,cur,idx}=sqlCurrent();
  if(!cur)return `<h1>${ic('db')} ${esc(p.name)}</h1><div class="card sm">No SQL questions found.</div>`;
- const m=meta(cur.id),s=st(cur),lu=qUrl(cur),tps=[...new Set(allSql.map(i=>i.g))],dfs=[...new Set(allSql.map(i=>i.lv).filter(Boolean))];
+ const tps=[...new Set(allSql.map(i=>i.g))],dfs=[...new Set(allSql.map(i=>i.lv).filter(Boolean))];
  const prevId=idx>0?pool[idx-1].id:'',nextId=(idx>=0&&idx+1<pool.length)?pool[idx+1].id:'';
  return `<div class="sql-top">
    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1 style="font-size:19px">${ic('db')} ${esc(p.name)}</h1><span class="off-tag on">${pr.d}/${pr.n} Done (${pr.pct}%)</span></div>
    <div class="ctl" style="align-items:center">
     <select id="tp" aria-label="Topic filter" style="padding:4px 8px;font-size:12px"><option>All</option>${tps.map(x=>`<option ${x===ui.tp?'selected':''}>${esc(x)}</option>`).join('')}</select>
     <select id="df" aria-label="Difficulty filter" style="padding:4px 8px;font-size:12px"><option>All</option>${dfs.map(x=>`<option ${x===ui.df?'selected':''}>${esc(x)}</option>`).join('')}</select>
-    <select id="sql_pick" aria-label="Choose SQL question" style="max-width:280px;padding:4px 8px;font-size:12px">${pool.map((q,n)=>`<option value="${q.id}" ${q.id===cur.id?'selected':''}>#${n+1} ${st(q)==='Done'?'✓ ':''}${esc(q.t.slice(0,55))}</option>`).join('')}</select>
+    <select id="sql_pick" aria-label="Choose SQL question" style="max-width:260px;padding:4px 8px;font-size:12px">${pool.map((q,n)=>`<option value="${q.id}" ${q.id===cur.id?'selected':''}>#${n+1} ${st(q)==='Done'?'✓ ':''}${esc(q.t.slice(0,55))}</option>`).join('')}</select>
     <button data-a="sqlPrev" data-id="${prevId}" ${prevId?'':'disabled'}>← Prev</button>
     <button data-a="sqlNext" data-id="${nextId}" ${nextId?'':'disabled'}>Next →</button>
     <button data-a="add" class="p">+ Add</button>
    </div>
   </div>
-  <div class="sql-ws" style="--sql-l:${SQLW.leftPct}%;--sql-eh:${SQLW.edPct}%">
+  <div class="sql-ws" style="--sql-l:${SQLW.leftPct}%">
    <section class="card sql-pane" id="sql_l" style="flex:0 0 var(--sql-l)">
-    <div class="sql-tabs">
-     <button data-a="sqlTab" data-v="desc" class="${SQLW.tab==='desc'?'p':''}">Problem &amp; Data</button>
-     <button data-a="sqlTab" data-v="db" class="${SQLW.tab==='db'?'p':''}">Database Explorer</button>
-     <span style="flex:1"></span>
-     <span class="sm" style="align-self:center">#${idx+1} of ${pool.length}</span>
-    </div>
-    <div class="sql-scroll">
-     <h2 style="font-size:18px;margin:2px 0 8px;color:var(--tx)">${esc(cur.t)}</h2>
-     <div class="fl" style="margin:0 0 10px;align-items:center">
-      <span class="off-tag">${esc(cur.g)}</span>
-      ${cur.lv?`<span class="pl ${esc(cur.lv)}">${esc(cur.lv)}</span>`:''}
-      ${qLinkHtml(cur)}
-      <select data-a="sqlSt" data-id="${cur.id}" aria-label="Completion status">${ST.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join('')}</select>
-      <select data-a="conf" data-id="${cur.id}" aria-label="Confidence"><option value="">Conf</option>${[1,2,3,4,5].map(n=>`<option ${m.conf==n?'selected':''}>${n}</option>`).join('')}</select>
-      <button data-a="sqlBm" data-id="${cur.id}" class="${m.bm?'on':''}" title="Bookmark">★</button>
-     </div>
-     <div class="fl" style="margin:0 0 8px;align-items:center">
-      <span class="sm">Spaced repetition${m.rev?.next?` · next ${m.rev.next} (${INT[m.rev.n||0]}d)`:''}:</span>
-      <button class="rbtn ez" data-a="revRate" data-id="${cur.id}" data-r="easy">Easy</button>
-      <button class="rbtn hd" data-a="revRate" data-id="${cur.id}" data-r="hard">Hard</button>
-      <button class="rbtn fg" data-a="revRate" data-id="${cur.id}" data-r="forgot">Forgot</button>
-     </div>
-     <div id="sql_l_dyn">${sqlLeftDynHtml(cur)}</div>
-    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex:none"><b style="font-size:12.5px">Questions (${pool.length})</b><span class="sm">#${idx+1}/${pool.length}</span></div>
+    <div class="sql-scroll">${pool.map((q,n)=>`<div class="sql-qrow ${q.id===cur.id?'on':''}" data-a="sqlPickRow" data-id="${q.id}"><span class="sm" style="width:24px">${n+1}.</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px">${esc(q.t)}</span>${st(q)==='Done'?'<span style="color:var(--ok);font-size:12px">✓</span>':''}</div>`).join('')}</div>
    </section>
    <div class="sql-sp" id="sql_sp" title="Drag to resize panels"></div>
-   <section class="card sql-pane" id="sql_r" style="flex:1;min-width:260px">
-    <div class="ctl" style="justify-content:space-between;align-items:center;margin-bottom:8px;flex:none">
-     <b style="font-size:13px">SQL Code Editor <span class="sm">(SQLite · saved automatically)</span></b>
-     <div class="ctl">
-      <button class="p" data-a="sqlWsRun">Run Query (Ctrl+Enter)</button>
-      <button data-a="sqlWsResetQ">Reset Query</button>
-      <button data-a="sqlWsResetDb">Reset DB</button>
-     </div>
+   <section class="card sql-pane" id="sql_r" style="flex:1;min-width:320px">
+    <div class="sql-scroll">
+     <h2 style="font-size:19px;margin:0 0 6px;color:var(--tx)">${esc(cur.t)}</h2>
+     ${sqlFlowHtml(cur)}
     </div>
-    <div class="sql-ed-wrap" style="flex:0 0 var(--sql-eh)">
-     <textarea id="sql_ed_ta" data-a="mine" data-id="${cur.id}" placeholder="-- Write your SQL query here..." style="height:100%;font-family:ui-monospace,Consolas,monospace">${esc(m.mine||'')}</textarea>
-    </div>
-    <div class="sql-hrz" id="sql_hrz" title="Drag to resize editor & results"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;flex:none"><b style="font-size:12.5px">Query Results</b></div>
-    <div class="sql-res-wrap" id="sql_ws_res">${sqlResHtml()}</div>
    </section>
   </div>`;
 }
 function initSqlWs(){
  const{cur}=sqlCurrent();if(!cur)return;
  initCodeEditor($('#sql_ed_ta'),cur.id,'text/x-sql',()=>sqlWsRun());
- sqlRefreshLiveData(cur,false);
+ sqlRefreshLiveData(cur,false,'#sql_dyn');
  const sp=$('#sql_sp'),ws=$('.sql-ws');
- if(sp&&ws)sp.onpointerdown=e=>{e.preventDefault();const rc=ws.getBoundingClientRect();const mv=ev=>{SQLW.leftPct=Math.max(26,Math.min(72,Math.round(100*(ev.clientX-rc.left)/rc.width)));ws.style.setProperty('--sql-l',SQLW.leftPct+'%');if(_cm)_cm.refresh?.()},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
- const hrz=$('#sql_hrz'),rp=$('#sql_r');
- if(hrz&&rp)hrz.onpointerdown=e=>{e.preventDefault();const rc=rp.getBoundingClientRect();const mv=ev=>{SQLW.edPct=Math.max(22,Math.min(76,Math.round(100*(ev.clientY-rc.top)/rc.height)));ws.style.setProperty('--sql-eh',SQLW.edPct+'%');if(_cm)_cm.refresh?.()},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
+ if(sp&&ws)sp.onpointerdown=e=>{e.preventDefault();const rc=ws.getBoundingClientRect();const mv=ev=>{SQLW.leftPct=Math.max(18,Math.min(55,Math.round(100*(ev.clientX-rc.left)/rc.width)));ws.style.setProperty('--sql-l',SQLW.leftPct+'%');if(_cm)_cm.refresh?.()},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
 }
 function pageView(p){const a=items(p),pr=prog(a),tps=[...new Set(a.map(i=>i.g))],dfs=[...new Set(a.map(i=>i.lv).filter(Boolean))];
  return `<h1>${ic(PI[p.id])} ${esc(p.name)}</h1><div class="sm" style="margin-top:4px">${pr.n} total · ${pr.d} completed · ${pr.n-pr.d} remaining · ${pr.pct}%</div><div class="bar" style="margin:10px 0"><div style="width:${pr.pct}%"></div></div>
@@ -1163,19 +1174,29 @@ function openProfileSyncModal(){
  $('#md').style.display='block';
 }
 // ---------- drawer, palette, modal
-function openI(id,hide){if(!authUser)return;const i=all().find(x=>x.id===id);if(!i)return;if(i.p==='sql'&&!hide){$('#dr').style.display='none';SQLW.curId=id;SQLW.reveal=false;SQLW.res=null;SQLW.err='';SQLW.match=null;route='sql';col=true;location.hash='/sql';render();return}const m=meta(id),lu=qUrl(i),isSql=['sql','sqlq'].includes(i.p),curLang=m.lang||(isSql?'text/x-sql':S.cfg.codeLang||'text/x-c++src');pushRecent('item',id,i.t);
- $('#dr').style.display='block';$('#dr').innerHTML=`<div style="display:flex;justify-content:space-between"><span class="sm">${esc(pg(i.p).name)} · ${esc(i.g)} · ${esc(i.src||'custom')}</span><button class="g" data-a="dx" aria-label="Close">${ic('x')}</button></div><h2 style="font-size:19px;margin:10px 0;color:var(--tx)">${esc(i.t)}${lu?` <a href="${esc(lu)}" target="_blank" rel="noopener" style="color:var(--lv)">↗</a>`:''}</h2>
- <div class="fl"><select data-a="dst" data-id="${id}" aria-label="Status">${ST.map(x=>`<option ${x===st(i)?'selected':''}>${x}</option>`).join('')}</select><select data-a="conf" data-id="${id}" aria-label="Confidence"><option value="">Confidence</option>${[1,2,3,4,5].map(n=>`<option ${m.conf==n?'selected':''}>${n}</option>`).join('')}</select><button data-a="dbm" data-id="${id}" class="${m.bm?'on':''}">★ Bookmark</button></div>
- <div class="fl" style="align-items:center"><input data-a="qlink" data-id="${id}" placeholder="Direct question URL (LeetCode, GFG, etc.)…" value="${esc(lu)}" aria-label="Direct question URL" style="flex:1;min-width:180px">${lu?`<a class="ql ${qSite(lu)[1]}" href="${esc(lu)}" target="_blank" rel="noopener" style="padding:7px 12px">${esc(qSite(lu)[0])} ↗</a>`:`<a class="ql srch" href="${esc(qFallback(i))}" target="_blank" rel="noopener" style="padding:7px 12px">Search ↗</a>`}</div>
- ${i.x?`<div class="sm">${Object.entries(i.x).map(([k,v])=>`${esc(k)}: ${esc(v)}`).join(' · ')}</div>`:''}${m.doneAt?`<div class="sm">Last practiced: ${m.doneAt}</div>`:''}
- <div class="fl" style="align-items:center"><span class="sm">Spaced repetition${m.rev?.next?` · next ${m.rev.next} (${INT[m.rev.n||0]}d)`:''}:</span><button class="rbtn ez" data-a="revRate" data-id="${id}" data-r="easy">Easy</button><button class="rbtn hd" data-a="revRate" data-id="${id}" data-r="hard">Hard</button><button class="rbtn fg" data-a="revRate" data-id="${id}" data-r="forgot">Forgot</button></div>
- ${i.a?(hide?`<button data-a="show" class="p" style="margin:10px 0">Show answer</button><div id="ans" style="display:none"><pre>${esc(i.a)}</pre></div>`:`<h2>Model answer / details</h2><pre>${esc(i.a)}</pre>`):''}${i.tip?`<h2>Note from workbook</h2><div class="card sm" style="white-space:pre-wrap;color:var(--tx)">${esc(i.tip)}</div>`:''}
- <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px"><h2 style="margin:0">My code / answer</h2><select data-a="qlang" data-id="${id}" aria-label="Editor language" style="padding:3px 8px;font-size:12px">${[['text/x-c++src','C++'],['text/x-python','Python'],['text/x-java','Java'],['text/x-sql','SQL'],['javascript','JavaScript'],['markdown','Markdown / Text']].map(([v,l])=>`<option value="${v}" ${curLang===v?'selected':''}>${l}</option>`).join('')}</select></div>
- <textarea id="cm_ta" data-a="mine" data-id="${id}" style="min-height:150px;margin-top:8px;font-family:ui-monospace,Consolas,monospace" aria-label="My answer">${esc(m.mine||'')}</textarea>
- ${isSql?`<div class="sql-box"><div class="ctl" style="align-items:center;justify-content:space-between"><b style="font-size:12.5px">In-Browser SQLite Runner (SQL.js)</b><div class="ctl"><button class="p rbtn" data-a="sqlDrRun" data-id="${id}">Run Query (Ctrl+Enter)</button>${i.a?`<button class="rbtn" data-a="sqlDrLoad" data-id="${id}">Load Model SQL</button>`:''}<button class="rbtn" data-a="sqlResetDr">Reset DB</button></div></div>${SQL_SCHEMA_INFO}<div id="sql_dr_out"></div></div>`:''}
- <h2>Notes</h2><textarea data-a="note" data-id="${id}" aria-label="Notes">${esc(m.note||'')}</textarea>
- ${hide?`<div class="fl"><button class="p" data-a="pn" data-id="${id}">Prepared · next</button><button data-a="pr" data-id="${id}">Needs revision · next</button><button data-a="rand">Skip</button></div>`:''}`;
- initCodeEditor($('#cm_ta'),id,curLang,isSql?()=>runSqlQuery($('#cm_ta')?.value,'#sql_dr_out'):null);
+function openI(id,hide){if(!authUser)return;const i=all().find(x=>x.id===id);if(!i)return;if(i.p==='sql'&&!hide){$('#dr').style.display='none';SQLW.curId=id;SQLW.tblPick='__rel__';SQLW.res=null;SQLW.err='';SQLW.match=null;route='sql';col=true;location.hash='/sql';render();return}const m=meta(id),lu=qUrl(i),isSql=['sql','sqlq'].includes(i.p),curLang=m.lang||(isSql?'text/x-sql':S.cfg.codeLang||'text/x-c++src');pushRecent('item',id,i.t);
+ const dr=$('#dr');dr.style.display='block';dr.classList.toggle('sql-dr',isSql&&!SQLW.drW);dr.style.width=SQLW.drW?(SQLW.drW+'px'):'';
+ if(isSql){
+  SQLW.curId=id;SQLW.tblPick='__rel__';SQLW.res=null;SQLW.err='';SQLW.match=null;
+  dr.innerHTML=`<div id="dr_rz" title="Drag left edge to resize"></div><div style="display:flex;justify-content:space-between;align-items:center"><span class="sm">${esc(pg(i.p).name)} · ${esc(i.g)} · ${esc(i.src||'custom')}</span><button class="g" data-a="dx" aria-label="Close">${ic('x')}</button></div><h2 style="font-size:19px;margin:8px 0 4px;color:var(--tx)">${esc(i.t)}${lu?` <a href="${esc(lu)}" target="_blank" rel="noopener" style="color:var(--lv)">↗</a>`:''}</h2>${sqlFlowHtml(i,{taId:'cm_ta',dynId:'sql_dr_dyn',resId:'sql_dr_res',runAct:'sqlDrRun',resetQAct:'sqlDrResetQ',resetDbAct:'sqlDrResetDb',stAct:'dst',bmAct:'dbm'})}`;
+  initCodeEditor($('#cm_ta'),id,'text/x-sql',()=>sqlExecInto(i,'#cm_ta','#sql_dr_res','#sql_dr_dyn'));
+  sqlRefreshLiveData(i,false,'#sql_dr_dyn');
+ }else{
+  dr.innerHTML=`<div id="dr_rz" title="Drag left edge to resize"></div><div style="display:flex;justify-content:space-between"><span class="sm">${esc(pg(i.p).name)} · ${esc(i.g)} · ${esc(i.src||'custom')}</span><button class="g" data-a="dx" aria-label="Close">${ic('x')}</button></div><h2 style="font-size:19px;margin:10px 0;color:var(--tx)">${esc(i.t)}${lu?` <a href="${esc(lu)}" target="_blank" rel="noopener" style="color:var(--lv)">↗</a>`:''}</h2>
+  <div class="fl"><select data-a="dst" data-id="${id}" aria-label="Status">${ST.map(x=>`<option ${x===st(i)?'selected':''}>${x}</option>`).join('')}</select><select data-a="conf" data-id="${id}" aria-label="Confidence"><option value="">Confidence</option>${[1,2,3,4,5].map(n=>`<option ${m.conf==n?'selected':''}>${n}</option>`).join('')}</select><button data-a="dbm" data-id="${id}" class="${m.bm?'on':''}">★ Bookmark</button></div>
+  <div class="fl" style="align-items:center"><input data-a="qlink" data-id="${id}" placeholder="Direct question URL (LeetCode, GFG, etc.)…" value="${esc(lu)}" aria-label="Direct question URL" style="flex:1;min-width:180px">${lu?`<a class="ql ${qSite(lu)[1]}" href="${esc(lu)}" target="_blank" rel="noopener" style="padding:7px 12px">${esc(qSite(lu)[0])} ↗</a>`:`<a class="ql srch" href="${esc(qFallback(i))}" target="_blank" rel="noopener" style="padding:7px 12px">Search ↗</a>`}</div>
+  ${i.x?`<div class="sm">${Object.entries(i.x).map(([k,v])=>`${esc(k)}: ${esc(v)}`).join(' · ')}</div>`:''}${m.doneAt?`<div class="sm">Last practiced: ${m.doneAt}</div>`:''}
+  <div class="fl" style="align-items:center"><span class="sm">Spaced repetition${m.rev?.next?` · next ${m.rev.next} (${INT[m.rev.n||0]}d)`:''}:</span><button class="rbtn ez" data-a="revRate" data-id="${id}" data-r="easy">Easy</button><button class="rbtn hd" data-a="revRate" data-id="${id}" data-r="hard">Hard</button><button class="rbtn fg" data-a="revRate" data-id="${id}" data-r="forgot">Forgot</button></div>
+  ${i.a?(hide?`<button data-a="show" class="p" style="margin:10px 0">Show answer</button><div id="ans" style="display:none"><pre>${esc(i.a)}</pre></div>`:`<h2>Model answer / details</h2><pre>${esc(i.a)}</pre>`):''}${i.tip?`<h2>Note from workbook</h2><div class="card sm" style="white-space:pre-wrap;color:var(--tx)">${esc(i.tip)}</div>`:''}
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px"><h2 style="margin:0">My code / answer</h2><select data-a="qlang" data-id="${id}" aria-label="Editor language" style="padding:3px 8px;font-size:12px">${[['text/x-c++src','C++'],['text/x-python','Python'],['text/x-java','Java'],['text/x-sql','SQL'],['javascript','JavaScript'],['markdown','Markdown / Text']].map(([v,l])=>`<option value="${v}" ${curLang===v?'selected':''}>${l}</option>`).join('')}</select></div>
+  <textarea id="cm_ta" data-a="mine" data-id="${id}" style="min-height:150px;margin-top:8px;font-family:ui-monospace,Consolas,monospace" aria-label="My answer">${esc(m.mine||'')}</textarea>
+  <h2>Notes</h2><textarea data-a="note" data-id="${id}" aria-label="Notes">${esc(m.note||'')}</textarea>
+  ${hide?`<div class="fl"><button class="p" data-a="pn" data-id="${id}">Prepared · next</button><button data-a="pr" data-id="${id}">Needs revision · next</button><button data-a="rand">Skip</button></div>`:''}`;
+  initCodeEditor($('#cm_ta'),id,curLang,null);
+ }
+ const rz=$('#dr_rz');
+ if(rz)rz.onpointerdown=e=>{e.preventDefault();const mv=ev=>{const w=Math.max(420,Math.min(innerWidth*0.95,innerWidth-ev.clientX));SQLW.drW=Math.round(w);dr.classList.remove('sql-dr');dr.style.width=SQLW.drW+'px';rz.style.left=(innerWidth-SQLW.drW)+'px';if(_cm)_cm.refresh?.()},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
+ if(rz)rz.style.left=Math.max(0,innerWidth-(SQLW.drW||(isSql?Math.min(820,innerWidth*0.95):Math.min(560,innerWidth))))+'px';
 }
 function rand(){const a=items(pg(route)).filter(i=>(i.a||i.tip)&&st(i)!=='Done');if(!a.length){toast('Everything here is marked done.');return}openI(a[Math.floor(Math.random()*a.length)].id,true)}
 function palSearch(q){q=q.toLowerCase();if(q.length<2){$('#pr').innerHTML='<div class="sm">Type at least 2 characters.</div>';return}
@@ -1249,20 +1270,18 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  mkStart:()=>mkStart(),mkSpeak:()=>mkSpeak(),mkHint:()=>{MK.showHint=!MK.showHint;render()},mkAi:()=>mkAiFeedback(),mkRate:()=>mkRate(el.dataset.r),mkEnd:()=>mkFinish(true),mkReset:()=>{MK.active=false;MK.done=false;render()},
  sqlSandbox:()=>openSqlSandbox(),
  sqlSbRun:()=>runSqlQuery($('#sqlsb_ta')?.value,'#sqlsb_out'),
- sqlDrRun:()=>runSqlQuery($('#cm_ta')?.value,'#sql_dr_out'),
- sqlDrLoad:()=>{const x=all().find(q=>q.id===id);if(!x?.a)return;if(_cm&&document.contains(_cm.getWrapperElement()))_cm.setValue(x.a);else{const ta=$('#cm_ta');if(ta){ta.value=x.a;meta(id).mine=x.a;save()}}},
+ sqlDrRun:()=>{const x=all().find(q=>q.id===id);if(x)sqlExecInto(x,'#cm_ta','#sql_dr_res','#sql_dr_dyn')},
+ sqlDrResetQ:()=>{const ta=$('#cm_ta');if(_cm&&document.contains(_cm.getWrapperElement()))_cm.setValue('');else if(ta)ta.value='';meta(id).mine='';SQLW.res=null;SQLW.err='';SQLW.match=null;save();const rb=$('#sql_dr_res');if(rb)rb.innerHTML=sqlResHtml();toast('Query reset')},
+ sqlDrResetDb:()=>{const x=all().find(q=>q.id===id);ensureSqlDb(true).then(()=>{toast('Sample database reset');if(x)sqlRefreshLiveData(x,true,'#sql_dr_dyn')})},
  sqlResetSb:()=>ensureSqlDb(true).then(()=>$('#sqlsb_out').innerHTML='<div class="sm" style="color:var(--ok);margin-top:8px">Sample database reset.</div>'),
- sqlResetDr:()=>ensureSqlDb(true).then(()=>$('#sql_dr_out').innerHTML='<div class="sm" style="color:var(--ok);margin-top:8px">Sample database reset.</div>'),
- sqlTab:()=>{SQLW.tab=el.dataset.v;document.querySelectorAll('.sql-tabs button[data-a=sqlTab]').forEach(b=>b.classList.toggle('p',b.dataset.v===SQLW.tab));sqlRenderLeftBody()},
- sqlPickTbl:()=>{SQLW.expTbl=el.dataset.t;sqlRenderLeftBody();document.querySelectorAll('#sql_l_dyn button[data-a=sqlPickTbl]').forEach(b=>b.classList.toggle('p',b.dataset.t===SQLW.expTbl))},
- sqlRev:()=>{SQLW.reveal=!SQLW.reveal;sqlRenderLeftBody()},
- sqlUseSol:()=>{const{cur}=sqlCurrent();if(!cur?.a)return;if(_cm&&document.contains(_cm.getWrapperElement()))_cm.setValue(cur.a);else{const ta=$('#sql_ed_ta');if(ta)ta.value=cur.a}meta(cur.id).mine=cur.a;save()},
- sqlPrev:()=>{if(!id)return;SQLW.curId=id;SQLW.reveal=false;SQLW.res=null;SQLW.err='';SQLW.match=null;SQLW.tab='desc';render()},
- sqlNext:()=>{if(!id)return;SQLW.curId=id;SQLW.reveal=false;SQLW.res=null;SQLW.err='';SQLW.match=null;SQLW.tab='desc';render()},
+ sqlPickRow:()=>{SQLW.curId=id;SQLW.tblPick='__rel__';SQLW.res=null;SQLW.err='';SQLW.match=null;render()},
+ sqlUseSol:()=>{const x=all().find(q=>q.id===id)||sqlCurrent().cur;if(!x?.a)return;const ta=$('#sql_ed_ta')||$('#cm_ta');if(_cm&&document.contains(_cm.getWrapperElement()))_cm.setValue(x.a);else if(ta)ta.value=x.a;meta(x.id).mine=x.a;save()},
+ sqlPrev:()=>{if(!id)return;SQLW.curId=id;SQLW.tblPick='__rel__';SQLW.res=null;SQLW.err='';SQLW.match=null;render()},
+ sqlNext:()=>{if(!id)return;SQLW.curId=id;SQLW.tblPick='__rel__';SQLW.res=null;SQLW.err='';SQLW.match=null;render()},
  sqlBm:()=>{const m=meta(id);m.bm=!m.bm;save();render()},
  sqlWsRun:()=>sqlWsRun(),
  sqlWsResetQ:()=>{const{cur}=sqlCurrent();if(!cur)return;if(_cm&&document.contains(_cm.getWrapperElement()))_cm.setValue('');else{const ta=$('#sql_ed_ta');if(ta)ta.value=''}meta(cur.id).mine='';SQLW.res=null;SQLW.err='';SQLW.match=null;save();const rb=$('#sql_ws_res');if(rb)rb.innerHTML=sqlResHtml();toast('Query reset')},
- sqlWsResetDb:()=>{const{cur}=sqlCurrent();ensureSqlDb(true).then(()=>{toast('Sample database reset');if(cur)sqlRefreshLiveData(cur,true)})},
+ sqlWsResetDb:()=>{const{cur}=sqlCurrent();ensureSqlDb(true).then(()=>{toast('Sample database reset');if(cur)sqlRefreshLiveData(cur,true,'#sql_dyn')})},
  openProfileSync:()=>openProfileSyncModal(),
  tst:()=>{clearInterval(T.iv);T.sub=($('#sub')||{}).value||T.sub;T.base=0;T.startedAt=Date.now();T.run=true;saveT();T.iv=setInterval(tickT,500);tick2()},tpa:()=>{clearInterval(T.iv);if(T.run){T.base=elapsed();T.startedAt=null;T.run=false}else{T.startedAt=Date.now();T.run=true;T.iv=setInterval(tickT,500)}saveT();tick2()},trs:()=>trs(),
  focusOn:()=>{document.body.classList.add('focus');fmRender()},focusOff:()=>{document.body.classList.remove('focus');if(document.fullscreenElement)document.exitFullscreen()},fs:()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()},
@@ -1298,7 +1317,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
  }
  if(a==='asubmit'){if(!sb)return authMsg('Connect Supabase URL & Key first below.');const em=f.email.value.trim(),pw=f.pw.value,nm=(f.name?.value||'').trim();authMsg('');if(authTab==='in'){const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)authMsg(error.message);else{$('#md').style.display='none';toast('Welcome back!')}}else{const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:nm||em.split('@')[0]}}});if(error)authMsg(error.message);else if(!data.session)authMsg('Account created! Check '+em+' to verify your email, then sign in.',true);else{$('#md').style.display='none';toast('Account created!')}}}});
 document.addEventListener('change',e=>{if(!authUser)return;const el=e.target,a=el.dataset.a,row=el.closest('[data-id]'),id=el.dataset.id||(row&&row.dataset.id),i=()=>all().find(x=>x.id===id);
- if(a==='chk'){setSt(i(),el.checked?'Done':'Not started');render()}else if(a==='st'||a==='sqlSt'){setSt(i(),el.value);render()}else if(a==='dst'){setSt(i(),el.value);render();openI(id)}else if(a==='conf'){meta(id).conf=el.value;save()}else if(a==='qlang'){meta(id).lang=el.value;S.cfg.codeLang=el.value;save();if(_cm)_cm.setOption('mode',el.value)}
+ if(a==='chk'){setSt(i(),el.checked?'Done':'Not started');render()}else if(a==='st'||a==='sqlSt'){setSt(i(),el.value);render()}else if(a==='dst'){setSt(i(),el.value);render();openI(id)}else if(a==='conf'){meta(id).conf=el.value;save()}else if(a==='qlang'){meta(id).lang=el.value;S.cfg.codeLang=el.value;save();if(_cm)_cm.setOption('mode',el.value)}else if(a==='sqlTblSel'){SQLW.tblPick=el.value;const dyn=$('#sql_dyn')||$('#sql_dr_dyn');const x=route==='sql'?sqlCurrent().cur:all().find(q=>q.id===SQLW.curId);if(dyn&&x)dyn.innerHTML=sqlDataAndExpectedHtml(x)}
  else if(a==='cpri'){const k=el.closest('[data-cid]').dataset.cid;S.cmp[k]=S.cmp[k]||{};S.cmp[k].pri=el.value;save();cmpList()}else if(a==='tchk'){const x=S.tasks.find(x=>x.id===el.closest('[data-tid]').dataset.tid),t=today();x.done=el.checked;S.log[t]=Math.max(0,(S.log[t]||0)+(el.checked?1:-1));save();render()}
  else if(a==='ast'){setAppStatus(S.apps.find(x=>x.id===el.closest('[data-aid]').dataset.aid),el.value);save();render()}
  else if(a==='cfg'){S.cfg[el.dataset.k]=el.type==='number'||el.dataset.k==='fmt'?+el.value:el.value;save();render()}else if(a==='cfgb'){S.cfg[el.dataset.k]=el.checked;save();render()}
