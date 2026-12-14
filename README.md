@@ -31,7 +31,7 @@ A modern, multi-user **Study & Placement Prep Dashboard** built with a glossy bl
   - Offline caching for the app shell, icons, and bundled study/company datasets, with automatic cloud sync when back online.
 - **Curated Study Sheets**
   - **DSA Sheets:** *Striver A2Z*, *TCS NQT Questions*, and *20 Essential DSA Patterns* (all 20 patterns with LeetCode links & difficulty ordering).
-  - **Tech, SQL & Career Sheets:** *SQL Practice*, *Top 110 SQL Queries*, *System Design Sheet* (32 HLD & LLD problems), *GenAI Interview Q&A*, *LLM & GenAI Questions*, *LLM & GenAI Topics*, *Resume Interview Questions*, *Aptitude Tracker*, *Communication Plan*, and categorized *Interview Questions* across Core CS, Web, Languages & Databases.
+  - **Tech, SQL & Career Sheets:** *SQL Practice*, *Top 110 SQL Queries*, *System Design Sheet* (32 HLD & LLD problems), *GenAI Interview Q&A*, *LLM & GenAI Questions*, *LLM & GenAI Topics*, *Resume Interview Questions*, *Aptitude Tracker*, and categorized *Interview Questions* across Core CS, Web, Languages & Databases.
   - Track completion status (`Not started`, `In progress`, `Done`, `Revise`), confidence ratings (`1–5`), custom notes, personal code/answers, random Practice mode, direct LeetCode/GFG/search links, and add your own custom questions.
   - **Spaced Repetition (`Due Today`):** Dashboard revision queue with **Easy / Hard / Forgot** ratings (`1d / 3d / 7d / 15d / 30d` intervals) and automatic interval adjustment.
   - **CodeMirror Editor & SQL.js Runner:** Syntax-highlighted code notes (`C++`, `Python`, `Java`, `SQL`, `JavaScript`, `Markdown`) and an **in-browser SQLite WebAssembly (SQL.js) runner** with pre-seeded sample tables for *SQL Practice* & *Top 110 SQL Queries*.
