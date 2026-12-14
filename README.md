@@ -33,20 +33,24 @@ A modern, multi-user **Study & Placement Prep Dashboard** built with a glassmorp
   - *TCS NQT Questions*, *DSA Patterns*, *Striver A2Z*, *SQL Practice*, *Top 110 SQL Queries*, *GenAI Interview Q&A*, *LLM & GenAI Questions*, *LLM & GenAI Topics*, *Resume Interview Questions*, *Aptitude Tracker*, and *Communication Plan*.
   - Track completion status (`Not started`, `In progress`, `Done`, `Revise`), confidence ratings (`1–5`), custom notes, personal code/answers, random Practice mode, direct LeetCode/GFG/search links, and add your own custom questions.
   - **Spaced Repetition (`Due Today`):** Dashboard revision queue with **Easy / Hard / Forgot** ratings (`1d / 3d / 7d / 15d / 30d` intervals) and automatic interval adjustment.
+  - **CodeMirror Editor & SQL.js Runner:** Syntax-highlighted code notes (`C++`, `Python`, `Java`, `SQL`, `JavaScript`, `Markdown`) and an **in-browser SQLite WebAssembly (SQL.js) runner** with pre-seeded sample tables for *SQL Practice* & *Top 110 SQL Queries*.
+  - **LeetCode & Codeforces Auto-Sync:** Automatically match solved problems from public Codeforces / LeetCode submissions to mark *Striver A2Z*, *DSA Patterns*, and *TCS NQT* questions Done.
 - **Mock Interview Mode**
   - Pick any sheet or topic, practice under a per-question countdown timer, write or speak answers (Web Speech API dictation), self-rate into your spaced-repetition queue, and request optional **AI Feedback** via a secure Supabase Edge Function (`supabase/functions/ai-feedback`).
 - **PWA & Email Reminders**
   - Browser/PWA daily notifications for revisions due, upcoming deadlines/interviews/follow-ups, and study streak protection, plus optional daily email reminders via Supabase Edge Functions (`send-reminders`) + `pg_cron`.
-- **Companies Directory (617+ Companies)**
+- **Companies Directory & Company-to-Prep Mapping (617+ Companies)**
   - Filter by priority, company type, and application status; sort by sheet order, priority, fresher CTC package, or A–Z.
+  - Click **Prep** on any company (e.g., *Prep for TCS*) to see mapped study sheets, overall readiness percentage, and 1-click Mock Interview launch.
   - Automatic brand logos (`thesvg` + multi-provider favicon fallback) with per-company domain override (`✎`).
   - One-click **+ Track** to add any company directly to your Application Tracker.
-- **Application Tracker (Table, Kanban, Calendar, Offers & Funnel)**
-  - Switch between **Table**, **Kanban** (drag-and-drop), **Calendar** (deadlines, interviews & follow-ups), **Offers** (side-by-side CTC / joining date comparison), and **Funnel** (`Applied → OA → Interview → Offer`) views.
+- **Application Tracker (Table, Kanban, Calendar, Offers, Funnel & Resumes)**
+  - Switch between **Table**, **Kanban** (drag-and-drop), **Calendar** (deadlines, interviews & follow-ups), **Offers** (side-by-side CTC / joining date comparison), **Funnel** (`Applied → OA → Interview → Offer`), and **Resumes** views.
+  - Attach **Resume versions** to each application and compare callback rates across versions.
   - Tracks contact/referral person, follow-up date, per-stage notes, full stage timeline history, and **CSV** export.
-- **Dashboard, Focus Timer & Study Analytics**
-  - Greeting, 12/24-hour clock, **Focus Mode** (Pomodoro 25 min / Stopwatch), To-Do list, personal Notes, Quick Access job/AI shortcuts, global **Command Palette (`Ctrl + K`)**.
-  - **Study Analytics:** 26-week GitHub-style study heatmap, weekly questions & hours progress rings, Weak Topics Detector (`1-click Open / Mock`), auto-generated weekly summary, and Daily / Weekly / Monthly charts.
+- **Dashboard, Focus Timer, Light/Dark Theme, Shortcuts & Badges**
+  - **Light & Dark Themes**, greeting, 12/24-hour clock, **Focus Mode** (Pomodoro 25 min / Stopwatch), To-Do list, personal Notes, Quick Access shortcuts, global **Command Palette (`Ctrl + K`)**, and Vim/shortcut keys (`/`, `n`, `j/k`, `o`, `x/r/b`, `t`, `?`).
+  - **Study Analytics & Badges:** 26-week GitHub-style study heatmap, weekly questions & hours progress rings, Weak Topics Detector, auto-generated weekly summary, and **Badges & Milestones** (7-day streak, 100 questions done, First Interview, etc.).
   - Customizable glass transparency, purple accent intensity, background blur, custom wallpaper upload, and JSON backup export/restore.
 
 ---
@@ -66,6 +70,7 @@ cozy-prep-hub/
 │   ├── reminders_cron.sql # Optional pg_cron schedule for daily email reminders
 │   └── functions/
 │       ├── ai-feedback/   # Edge Function for Mock Interview AI feedback (Gemini / OpenAI)
+│       ├── leetcode-sync/ # Edge Function for fetching public LeetCode solved problems
 │       └── send-reminders/# Edge Function for Resend email reminders (due revisions, deadlines, streak)
 ├── README.md              # Project documentation
 └── .gitignore
@@ -117,10 +122,11 @@ If you fork this project and want to connect your **own** Supabase backend:
 
 > **Security note:** The `sb_publishable_...` / `anon` key in `index.html` is intentionally public for browser clients and is secured by PostgreSQL Row-Level Security (`auth.uid()`). Never commit any `service_role` / `sb_secret_...` key or database password.
 
-### Optional: AI Mock Feedback & Daily Email Reminders (Edge Functions)
-1. Deploy both Supabase Edge Functions using the Supabase CLI:
+### Optional: AI Mock Feedback, LeetCode Sync & Email Reminders (Edge Functions)
+1. Deploy the Supabase Edge Functions using the Supabase CLI:
    ```bash
    supabase functions deploy ai-feedback
+   supabase functions deploy leetcode-sync
    supabase functions deploy send-reminders
    ```
 2. Add your secrets in **Supabase Dashboard → Edge Functions → Secrets** (or `supabase secrets set`):
