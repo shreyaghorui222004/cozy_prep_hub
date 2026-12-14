@@ -31,7 +31,7 @@ A modern, multi-user **Study & Placement Prep Dashboard** built with a glossy bl
   - Offline caching for the app shell, icons, and bundled study/company datasets, with automatic cloud sync when back online.
 - **Curated Study Sheets**
   - **DSA Sheets:** *Striver A2Z* and *TCS NQT Questions*.
-  - **Tech, SQL & Career Sheets:** *SQL Practice*, *Top 110 SQL Queries*, *System Design Sheet* (32 HLD & LLD problems), *GenAI Interview Q&A*, *LLM & GenAI Questions*, *LLM & GenAI Topics*, *Resume Interview Questions*, and *Aptitude Tracker*.
+  - **Tech, SQL & Career Sheets:** *SQL Practice*, *Top 110 SQL Queries*, *System Design Sheet* (32 HLD & LLD problems), *GenAI Interview Q&A*, *LLM & GenAI Questions*, *LLM & GenAI Topics*, *Own Resume Questions* (per-user private questions & notes), and *Aptitude Tracker*.
   - Track completion status (`Not started`, `In progress`, `Done`, `Revise`), confidence ratings (`1–5`), custom notes, personal code/answers, random Practice mode, direct LeetCode/GFG/search links, and add your own custom questions.
   - **Spaced Repetition (`Due Today`):** Dashboard revision queue with **Easy / Hard / Forgot** ratings (`1d / 3d / 7d / 15d / 30d` intervals) and automatic interval adjustment.
   - **CodeMirror Editor & SQL.js Runner:** Syntax-highlighted code notes (`C++`, `Python`, `Java`, `SQL`, `JavaScript`, `Markdown`) and an **in-browser SQLite WebAssembly (SQL.js) runner** with pre-seeded sample tables for *SQL Practice* & *Top 110 SQL Queries*.
@@ -50,7 +50,7 @@ A modern, multi-user **Study & Placement Prep Dashboard** built with a glossy bl
   - Attach **Resume versions** to each application and compare callback rates across versions.
   - Tracks contact/referral person, follow-up date, per-stage notes, full stage timeline history, and **CSV** export.
 - **Dashboard, Focus Timer, Light/Dark Theme, Shortcuts & Badges**
-  - **Light & Dark Themes**, greeting, 12/24-hour clock, **Focus Mode** (Pomodoro 25 min / Stopwatch), To-Do list, personal Notes, Quick Access shortcuts, global **Command Palette (`Ctrl + K`)**, and Vim/shortcut keys (`/`, `n`, `j/k`, `o`, `x/r/b`, `t`, `?`).
+  - **Light & Dark Themes**, greeting, 12/24-hour clock, **Focus Mode** (Pomodoro 25 min / Stopwatch), To-Do list, Quick Access shortcuts, global **Command Palette (`Ctrl + K`)**, and Vim/shortcut keys (`/`, `n`, `j/k`, `o`, `x/r/b`, `t`, `?`).
   - **Study Analytics & Badges:** 26-week GitHub-style study heatmap, weekly questions & hours progress rings, Weak Topics Detector, auto-generated weekly summary, and **Badges & Milestones** (7-day streak, 100 questions done, First Interview, etc.).
   - Customizable glass transparency, purple accent intensity, background blur, custom wallpaper upload, and JSON backup export/restore.
 

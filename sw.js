@@ -1,13 +1,13 @@
-const CACHE_NAME = 'cozy-prep-hub-v15';
+const CACHE_NAME = 'cozy-prep-hub-v18';
 const APP_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './cozy-prep-icon.svg?v=3',
-  './icons/icon-192.png?v=3',
-  './icons/icon-512.png?v=3',
-  './icons/icon-maskable-512.png?v=3',
-  './icons/apple-touch-icon.png?v=3',
+  './cozy-prep-icon.svg?v=5',
+  './icons/icon-192.png?v=5',
+  './icons/icon-512.png?v=5',
+  './icons/icon-maskable-512.png?v=5',
+  './icons/apple-touch-icon.png?v=5',
   './data/sheets-catalog.json'
 ];
 
