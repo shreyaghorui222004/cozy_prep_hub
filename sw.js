@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cozy-prep-hub-v13';
+const CACHE_NAME = 'cozy-prep-hub-v15';
 const APP_ASSETS = [
   './',
   './index.html',
@@ -8,8 +8,7 @@ const APP_ASSETS = [
   './icons/icon-512.png?v=3',
   './icons/icon-maskable-512.png?v=3',
   './icons/apple-touch-icon.png?v=3',
-  './data/sheets-catalog.json',
-  './data/interview-hub.json'
+  './data/sheets-catalog.json'
 ];
 
 const SUPABASE_SDK_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';

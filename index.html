@@ -367,9 +367,9 @@ const DEF=()=>({items:{},log:{},sess:[],tasks:[],custom:{},apps:[],cmp:{},mocks:
 const getSbCfg=()=>{let x={};try{x=JSON.parse(localStorage.getItem(SB_CFG_KEY)||'{}')}catch(e){}return{url:String(window.COZY_SB_URL||x.url||DEFAULT_SB_URL||'').trim(),key:String(window.COZY_SB_KEY||x.key||DEFAULT_SB_KEY||'').trim()}};
 let sb=null,authUser=null,authReady=false,syncSt='local',syncMsg='',syncTimer=null,lastTs=0,authTab='in';
 const storeKey=u=>KEY+':'+((u===undefined?authUser?.id:u)||'guest');
-const REMOVED_SHEETS=new Set(['tcsp','comm','patterns-20','love-babbar','shradha','rohit-negi','arsh-goyal','fraz','neetcode-150','company-dsa','package-dsa','dsa-playlists','core-subjects','sd-playlists','role-wise','cold-emails','resume-templates']);
-const REMOVED_ITEM_RE=/^(tcsp|comm|p20|patterns-20|lb|sk|rn|ag|fz|nc|cd|pk|love-babbar|shradha|rohit-negi|arsh-goyal|fraz|neetcode-150|company-dsa|package-dsa)-/;
-const cleanState=(x,fbName='Guest')=>{const d=DEF(),dc=d.cfg,dt=d.tools;if(!x||typeof x!=='object')return Object.assign({},d,{cfg:Object.assign({},dc,{name:fbName})});const s=Object.assign({},d,x);if(!s.items||typeof s.items!=='object')s.items={};Object.keys(s.items).forEach(k=>{if(REMOVED_ITEM_RE.test(k))delete s.items[k]});if(!s.custom||typeof s.custom!=='object')s.custom={};REMOVED_SHEETS.forEach(k=>{delete s.custom[k]});if(Array.isArray(s.recent))s.recent=s.recent.filter(r=>r&&!(r.k==='page'&&REMOVED_SHEETS.has(r.id))&&!(r.k==='item'&&REMOVED_ITEM_RE.test(r.id||'')));if(!Array.isArray(s.resumes))s.resumes=[];if(!s.badges||typeof s.badges!=='object')s.badges={};s.cfg=Object.assign({},dc,x.cfg||{});s.cfg.hide=Object.assign({},dc.hide,x.cfg?.hide||{});if(!s.cfg.name||s.cfg.name==='Guest')s.cfg.name=fbName;s.tools=Object.assign({},dt,x.tools||{});if((s.cfg.v||0)<2)Object.assign(s.cfg,{ct:72,bl:8,dk:32,v:2});if(x.tools&&!x.tools.qaJobsV1){s.tools.qa=[...new Set([...jobQuickAccess,...(s.tools.qa||[]).filter(id=>!['leetcode','codeforces','gfg'].includes(id))])];s.tools.qaJobsV1=true}if(x.tools&&!x.tools.qaMoreJobsV1){s.tools.qa=[...new Set([...(s.tools.qa||[]),...moreJobQuickAccess])];s.tools.qaMoreJobsV1=true}return s};
+const REMOVED_SHEETS=new Set(['tcsp','comm','patterns-20','interview-hub','love-babbar','shradha','rohit-negi','arsh-goyal','fraz','neetcode-150','company-dsa','package-dsa','dsa-playlists','core-subjects','sd-playlists','role-wise','cold-emails','resume-templates']);
+const REMOVED_ITEM_RE=/^(tcsp|comm|p20|patterns-20|iq|lb|sk|rn|ag|fz|nc|cd|pk|love-babbar|shradha|rohit-negi|arsh-goyal|fraz|neetcode-150|company-dsa|package-dsa)-/;
+const cleanState=(x,fbName='Guest')=>{const d=DEF(),dc=d.cfg,dt=d.tools;if(!x||typeof x!=='object')return Object.assign({},d,{cfg:Object.assign({},dc,{name:fbName})});const s=Object.assign({},d,x);if(!s.items||typeof s.items!=='object')s.items={};Object.keys(s.items).forEach(k=>{if(REMOVED_ITEM_RE.test(k))delete s.items[k]});if(!s.custom||typeof s.custom!=='object')s.custom={};Object.keys(s.custom).forEach(k=>{if(REMOVED_SHEETS.has(k)||k.startsWith('iq-'))delete s.custom[k]});if(Array.isArray(s.recent))s.recent=s.recent.filter(r=>r&&!(r.k==='page'&&(REMOVED_SHEETS.has(r.id)||String(r.id||'').startsWith('iq-')))&&!(r.k==='item'&&REMOVED_ITEM_RE.test(r.id||'')));if(!Array.isArray(s.resumes))s.resumes=[];if(!s.badges||typeof s.badges!=='object')s.badges={};s.cfg=Object.assign({},dc,x.cfg||{});s.cfg.hide=Object.assign({},dc.hide,x.cfg?.hide||{});if(!s.cfg.name||s.cfg.name==='Guest')s.cfg.name=fbName;s.tools=Object.assign({},dt,x.tools||{});if((s.cfg.v||0)<2)Object.assign(s.cfg,{ct:72,bl:8,dk:32,v:2});if(x.tools&&!x.tools.qaJobsV1){s.tools.qa=[...new Set([...jobQuickAccess,...(s.tools.qa||[]).filter(id=>!['leetcode','codeforces','gfg'].includes(id))])];s.tools.qaJobsV1=true}if(x.tools&&!x.tools.qaMoreJobsV1){s.tools.qa=[...new Set([...(s.tools.qa||[]),...moreJobQuickAccess])];s.tools.qaMoreJobsV1=true}return s};
 const readLocal=u=>{try{const raw=localStorage.getItem(storeKey(u));const ts=+(localStorage.getItem(storeKey(u)+':ts')||0);return raw?{data:JSON.parse(raw),ts}:null}catch(e){return null}};
 const writeLocal=(u,s,ts)=>{try{localStorage.setItem(storeKey(u),JSON.stringify(s));localStorage.setItem(storeKey(u)+':ts',String(ts))}catch(e){toast('Storage is full — export a backup.')}};
 const guestDirty=g=>g&&(Object.keys(g.items||{}).length>0||(g.tasks||[]).length>0||(g.apps||[]).length>0||(g.sess||[]).length>0||!!(g.notes||'').trim()||Object.keys(g.cmp||{}).length>0);
@@ -393,28 +393,20 @@ const P={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.list}</svg>`;
 const PI={tcs:'code',striver:'list',sql:'db',sqlq:'db',apt:'calc',genai:'brain',llm:'brain',llmt:'brain',resume:'file','system-design':'layers'};
 D.forEach(p=>p.items.forEach(i=>i.p=p.id));
-let XD={loaded:false,dsaHub:[],extraSheets:[],iq:{sections:[],cards:[],sheets:[]},res:{playlists:{},resources:{}}};
-const ALL_NAV_IDS=()=>['dash','dsa-hub','interview-hub','notes-hub','mock','comps','apps','tools','ana','set',...D.map(d=>d.id),'system-design',...XD.iq.sheets.map(s=>s.id)];
-const ROUTE_META={'dash':['Dashboard','Overview'],'dsa-hub':['DSA Sheets','Sheets'],'interview-hub':['Interview Questions','Resources'],'notes-hub':['Notes','Resources'],'mock':['Mock Interview','Workspace'],'comps':['Companies','Workspace'],'apps':['Application Tracker','Workspace'],'tools':['Tools & Resources','Workspace'],'ana':['Study Analytics','Workspace'],'set':['Settings','Workspace'],'system-design':['System Design Sheet','Sheets']};
-const allSheets=()=>[...D,...XD.extraSheets,...XD.iq.sheets];
-const NAV=[['dash','Dashboard','home'],...D.map(p=>[p.id,p.name,PI[p.id]||'list']),['dsa-hub','DSA Sheets','layers'],['interview-hub','Interview Questions','brain'],['notes-hub','Notes','pen'],['mock','Mock Interview','play'],['comps','Companies','build'],['apps','Application Tracker','brief'],['tools','Tools & Resources','grid'],['ana','Study Analytics','chart'],['set','Settings','gear']];
+let XD={loaded:false,dsaHub:[],extraSheets:[]};
+const ALL_NAV_IDS=()=>['dash','dsa-hub','notes-hub','mock','comps','apps','tools','ana','set',...D.map(d=>d.id),'system-design'];
+const ROUTE_META={'dash':['Dashboard','Overview'],'dsa-hub':['DSA Sheets','Sheets'],'notes-hub':['Notes','Resources'],'mock':['Mock Interview','Workspace'],'comps':['Companies','Workspace'],'apps':['Application Tracker','Workspace'],'tools':['Tools & Resources','Workspace'],'ana':['Study Analytics','Workspace'],'set':['Settings','Workspace'],'system-design':['System Design Sheet','Sheets']};
+const allSheets=()=>[...D,...XD.extraSheets];
+const NAV=[['dash','Dashboard','home'],...D.map(p=>[p.id,p.name,PI[p.id]||'list']),['dsa-hub','DSA Sheets','layers'],['notes-hub','Notes','pen'],['mock','Mock Interview','play'],['comps','Companies','build'],['apps','Application Tracker','brief'],['tools','Tools & Resources','grid'],['ana','Study Analytics','chart'],['set','Settings','gear']];
 const pg=id=>allSheets().find(p=>p.id===id);const items=p=>{if(!p)return[];const base=(p.id==='resume'&&S.cfg.hideResTpl)?[]:p.items;return[...base,...(S.custom[p.id]||[]).map(i=>(i.p=p.id,i))]};const all=()=>allSheets().flatMap(items);
-function validRoute(r){return NAV.some(n=>n[0]===r)||!!ROUTE_META[r]||!!pg(r)||r.startsWith('iq-')}
+function validRoute(r){return NAV.some(n=>n[0]===r)||!!ROUTE_META[r]||!!pg(r)}
 async function initHubData(){
  if(XD.loaded||typeof fetch!=='function')return;
  try{
-  const[sc,ih]=await Promise.all([
-   fetch('./data/sheets-catalog.json').then(r=>r.ok?r.json():null).catch(()=>null),
-   fetch('./data/interview-hub.json').then(r=>r.ok?r.json():null).catch(()=>null)
-  ]);
+  const sc=await fetch('./data/sheets-catalog.json').then(r=>r.ok?r.json():null).catch(()=>null);
   if(sc){
    XD.dsaHub=sc.dsaHub||[];
    XD.extraSheets=(sc.extraSheets||[]).map(s=>({...s,items:(s.items||[]).map(i=>({...i,p:s.id}))}));
-  }
-  if(ih){
-   XD.iq.sections=ih.sections||[];
-   XD.iq.cards=XD.iq.sections.flatMap(sec=>sec.cards||[]);
-   XD.iq.sheets=XD.iq.cards.map(c=>({id:c.id,name:c.title,desc:c.desc,items:(c.items||[]).map(i=>({...i,p:c.id}))}));
   }
   XD.loaded=true;
   if(authUser)render();
@@ -520,18 +512,19 @@ function badgesShelfHtml(){
 }
 const pushRecent=(k,id,t)=>{S.recent=[{k,id,t},...S.recent.filter(r=>!(r.k===k&&r.id===id))].slice(0,8);save()};
 let route=(location.hash.slice(2)||'dash'),col=false,hov=false,ui={q:'',f:'All',tp:'All',df:'All',so:'Original'},view='Table',anaV='Daily',cmpN=120,qaEdit=false,focus=false,iqQ='';
-let sbGrp={dsa:true,playDsa:false,playCore:false,playSd:false};
+let sbGrp={dsa:true,genai:true};
 if(!validRoute(route))route='dash';
 const SB_BRAND_SVG='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z"/></svg>';
 function theme(){const c=S.cfg,lt=c.theme==='light',r=document.documentElement.style;document.body.classList.toggle('light',lt);const mt=$('meta[name=theme-color]');if(mt)mt.setAttribute('content',lt?'#F3F4F8':'#05060A');r.setProperty('--card',lt?`rgba(255,255,255,${Math.min(.96,Math.max(.75,c.ct/100)).toFixed(2)})`:`rgba(14,17,24,${Math.min(.95,Math.max(.68,c.ct/100)).toFixed(2)})`);r.setProperty('--as',`rgba(${lt?'234,88,12':'249,115,22'},${((lt?.18:.24)*c.ai/100).toFixed(2)})`);r.setProperty('--dk',(c.dk/100).toFixed(2));r.setProperty('--bl',Math.max(8,c.bl)+'px');r.setProperty('--bgi',c.bg?`url(${c.bg})`:'none');$('#bg').style.backgroundImage=c.bg?`url(${c.bg})`:'none';document.body.classList.toggle('rm',!!c.rm)}
 function sbNavItem(id,label,iconName,subHtml,grpKey,badgeTxt){
- const on=id===route||(grpKey==='dsa'&&['striver','tcs'].includes(route));
+ const on=id===route||(grpKey==='dsa'&&['striver','tcs'].includes(route))||(grpKey==='genai'&&['genai','llm','llmt'].includes(route));
  const exp=grpKey&&sbGrp[grpKey];
  return `<div class="nv ${on?'on':''} ${exp?'exp':''}" ${grpKey?`data-a="sbTog" data-g="${grpKey}" data-route="${id}"`:`data-a="go" data-id="${id}"`} title="${esc(label)}" role="${grpKey?'button':'link'}" tabindex="0">${ic(iconName)}<span class="lb">${esc(label)}</span>${badgeTxt?`<span class="sb-badge">${esc(badgeTxt)}</span>`:''}${grpKey?`<span class="sb-chv">${ic('arrow')}</span>`:''}</div>${subHtml&&exp?`<div class="sb-sub">${subHtml}</div>`:''}`;
 }
 function sidebar(){
  const w=(col&&!hov)?64:Math.max(240,S.cfg.sbw),sb=$('#sb');sb.style.width=w+'px';sb.classList.toggle('nr',w<120);
  const dsaSub=[['dsa-hub','All DSA Sheets (2)'],['striver','Striver A2Z'],['tcs','TCS NQT Questions']].map(([sid,sn])=>`<div class="nv ${route===sid?'on':''}" data-a="go" data-id="${sid}" role="link" tabindex="0"><span class="lb">${esc(sn)}</span></div>`).join('');
+ const aiSub=[['genai','GenAI Interview Q&A'],['llm','LLM & GenAI Questions'],['llmt','LLM & GenAI Topics']].map(([sid,sn])=>`<div class="nv ${route===sid?'on':''}" data-a="go" data-id="${sid}" role="link" tabindex="0"><span class="lb">${esc(sn)}</span></div>`).join('');
  const sqlBadge=(route==='sql'||route==='sqlq')?'Active':'';
  const html=`
   <div class="sb-brand" data-a="go" data-id="dash" role="button" tabindex="0" title="Cozy Prep Hub"><span class="sb-logo">${SB_BRAND_SVG}</span><span class="lb sb-title">Cozy Prep Hub</span></div>
@@ -544,8 +537,7 @@ function sidebar(){
    ${sbNavItem('system-design','System Design Sheet','grid')}
    <div class="sb-grp">Resources</div>
    ${sbNavItem('apt','Aptitude Arena','calc')}
-   ${sbNavItem('interview-hub','Interview Questions','brain')}
-   ${sbNavItem('genai','GenAI & LLM Sheets','brain')}
+   ${sbNavItem('genai','GenAI & LLM Sheets','brain',aiSub,'genai','3')}
    ${sbNavItem('resume','Resume Questions','file')}
    ${sbNavItem('notes-hub','Notes','pen')}
    <div class="sb-grp">Workspace</div>
@@ -564,7 +556,7 @@ function sidebar(){
 function routeCrumb(r){
  if(ROUTE_META[r])return ROUTE_META[r];
  const p=pg(r);
- if(p){if(r.startsWith('iq-'))return[p.name,'Interview Questions'];if(['genai','llm','llmt'].includes(r))return[p.name,'GenAI & LLM'];return[p.name,'Sheets']}
+ if(p){if(['genai','llm','llmt'].includes(r))return[p.name,'GenAI & LLM'];return[p.name,'Sheets']}
  return['Dashboard','Overview'];
 }
 function topbarHtml(){
@@ -598,7 +590,7 @@ function topbarHtml(){
  </header>`;
 }
 function go(r){if(!authUser)return;if(!validRoute(r))r='dash';if(route==='mock'&&r!=='mock')mkStopRec();if(typeof closeDrawer==='function')closeDrawer(false,true);$('#pal').style.display='none';$('#md').style.display='none';$('#md').classList.remove('wide');kbIdx=-1;route=r;ui={q:'',f:'All',tp:'All',df:'All',so:'Original'};if(location.hash.slice(2)!==r)location.hash='/'+r;$('#sb').classList.remove('mo');$('.mb').setAttribute('aria-expanded','false');if(pg(r))pushRecent('page',r,pg(r).name);render();$('#main').scrollTop=0}
-function render(){theme();if(!authReady){document.body.classList.add('locked');$('#sb').innerHTML='';$('#main').classList.remove('sql-full');$('#main').innerHTML=`<div class="card gate" style="text-align:center"><div class="gate-hd" style="justify-content:center;margin-bottom:0"><img src="./cozy-prep-icon.svg" alt=""><div><h2 style="margin:0;color:var(--tx)">Cozy Prep Hub</h2><div class="sm">Checking your session…</div></div></div></div>`;return}if(!authUser){document.body.classList.add('locked');$('#sb').innerHTML='';$('#dr').style.display='none';$('#pal').style.display='none';document.body.classList.remove('focus');$('#main').classList.remove('sql-full');$('#main').innerHTML=`<div class="card gate"><div class="gate-hd"><img src="./cozy-prep-icon.svg" alt=""><div style="flex:1;min-width:0"><h2 style="margin:0;color:var(--tx)">Cozy Prep Hub</h2><div class="sm">Sign in to access your prep sheets, tracker &amp; analytics</div></div>${canInstallUI()?`<button class="p pwa-btn" data-a="installApp" title="Install Cozy Prep Hub App">${ic('dl')}<span>Install</span></button>`:''}</div>${authFormHtml()}</div>`;return}document.body.classList.remove('locked');sidebar();const isSqlWs=route==='sql';$('#main').classList.toggle('sql-full',isSqlWs);const routeMap={dash,mock,comps,apps,tools,ana,set,'dsa-hub':dsaHubView,'interview-hub':interviewHubView,'notes-hub':notesHubView};const v=isSqlWs?sqlView:routeMap[route];$('#main').innerHTML=`${topbarHtml()}<div class="wrap">${v?v():(pg(route)?pageView(pg(route)):'<div class="card"><h2 style="margin-top:0">Loading section…</h2><p class="sm">Fetching sheet data from local cache.</p></div>')}</div>`;if(isSqlWs)initSqlWs();else if(!v&&pg(route))list();if(route==='comps')cmpList();if(route==='mock'&&MK.active)mkTick();tick2();fmRender()}
+function render(){theme();if(!authReady){document.body.classList.add('locked');$('#sb').innerHTML='';$('#main').classList.remove('sql-full');$('#main').innerHTML=`<div class="card gate" style="text-align:center"><div class="gate-hd" style="justify-content:center;margin-bottom:0"><img src="./cozy-prep-icon.svg" alt=""><div><h2 style="margin:0;color:var(--tx)">Cozy Prep Hub</h2><div class="sm">Checking your session…</div></div></div></div>`;return}if(!authUser){document.body.classList.add('locked');$('#sb').innerHTML='';$('#dr').style.display='none';$('#pal').style.display='none';document.body.classList.remove('focus');$('#main').classList.remove('sql-full');$('#main').innerHTML=`<div class="card gate"><div class="gate-hd"><img src="./cozy-prep-icon.svg" alt=""><div style="flex:1;min-width:0"><h2 style="margin:0;color:var(--tx)">Cozy Prep Hub</h2><div class="sm">Sign in to access your prep sheets, tracker &amp; analytics</div></div>${canInstallUI()?`<button class="p pwa-btn" data-a="installApp" title="Install Cozy Prep Hub App">${ic('dl')}<span>Install</span></button>`:''}</div>${authFormHtml()}</div>`;return}document.body.classList.remove('locked');sidebar();const isSqlWs=route==='sql';$('#main').classList.toggle('sql-full',isSqlWs);const routeMap={dash,mock,comps,apps,tools,ana,set,'dsa-hub':dsaHubView,'notes-hub':notesHubView};const v=isSqlWs?sqlView:routeMap[route];$('#main').innerHTML=`${topbarHtml()}<div class="wrap">${v?v():(pg(route)?pageView(pg(route)):'<div class="card"><h2 style="margin-top:0">Loading section…</h2><p class="sm">Fetching sheet data from local cache.</p></div>')}</div>`;if(isSqlWs)initSqlWs();else if(!v&&pg(route))list();if(route==='comps')cmpList();if(route==='mock'&&MK.active)mkTick();tick2();fmRender()}
 // ---------- dashboard
 const W=(k,cls,html)=>S.cfg.hide[k]?'':`<section class="card ${cls}" data-w="${k}">${html}</section>`;
 function dash(){const t=today(),h=+new Date().toLocaleString('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Kolkata'}),gr=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
@@ -887,25 +879,6 @@ function dsaHubView(){
   </div>`;
  }).join('');
  return `<h1 class="page-title">DSA Sheets</h1><p class="page-sub">Curated problem sheets and structured roadmaps to help you master Data Structures &amp; Algorithms.</p><div class="hub-grid">${cards}</div>`;
-}
-function interviewHubView(){
- if(!XD.loaded){initHubData();return `<h1 class="page-title">Most Asked Interview Questions</h1><p class="page-sub">Loading question categories…</p>`}
- const q=iqQ.trim().toLowerCase();
- const secs=(XD.iq.sections||[]).map(sec=>{
-  const matched=(sec.cards||[]).filter(c=>!q||(c.title+' '+c.desc+' '+sec.title).toLowerCase().includes(q));
-  if(!matched.length)return '';
-  return `<section style="margin-top:24px"><h2 style="font:600 18px/1.3 Poppins,Inter,sans-serif;color:var(--tx);margin:0 0 12px">${esc(sec.title)}</h2><div class="iq-grid">${matched.map(c=>{
-   const s=pg(c.id),pr=s?prog(items(s)):{d:0,n:(c.items||[]).length,pct:0};
-   return `<div class="iq-card" data-a="go" data-id="${esc(c.id)}" role="button" tabindex="0">
-    <div class="iq-head"><span class="iq-ic" style="background:${esc(c.accent||'#F97316')}">${ic(c.icon||'brain')}</span><div style="min-width:0"><div style="font-weight:600;font-size:14.5px;color:var(--tx)">${esc(c.title)}</div><div class="sm">${pr.d}/${pr.n} solved</div></div></div>
-    <div class="iq-desc">${esc(c.desc||'')}</div>
-    <div style="display:flex;align-items:center;gap:8px;margin-top:auto"><span class="sm" style="display:inline-flex;align-items:center;gap:5px">${ic('list')} ${pr.n} Questions</span><div class="bar" style="flex:1"><div style="width:${pr.pct}%"></div></div></div>
-   </div>`;
-  }).join('')}</div></section>`;
- }).join('');
- return `<h1 class="page-title">Most Asked Interview Questions</h1><p class="page-sub">Frequently asked technical interview questions across core CS subjects, web frameworks, languages, and databases.</p>
- <div class="fl" style="margin-top:16px"><div style="position:relative;flex:1;max-width:460px"><input id="iq_q" placeholder="Search technologies (e.g., DBMS, JavaScript, Python, SQL…)" value="${esc(iqQ)}" aria-label="Search interview question categories" style="width:100%;padding-left:14px"></div></div>
- ${secs||'<div class="card sm" style="margin-top:14px">No categories match your search.</div>'}`;
 }
 function notesHubView(){
  const noted=all().filter(i=>(S.items[i.id]?.note||'').trim()||(S.items[i.id]?.mine||'').trim());
@@ -1669,7 +1642,7 @@ document.addEventListener('change',e=>{if(!authUser)return;const el=e.target,a=e
  else if(el.id==='bgf'){const f=el.files[0];if(!f)return;const im=new Image;im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,1920/im.width);c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.cfg.bg=c.toDataURL('image/jpeg',.82);save();render()};im.src=URL.createObjectURL(f)}});
 document.addEventListener('input',e=>{if(!authUser)return;const el=e.target,a=el.dataset.a;
  if(el.id==='q'){ui.q=el.value;route==='apps'?(clearTimeout(window._t),window._t=setTimeout(()=>{render();$('#q').focus();$('#q').setSelectionRange(99,99)},250)):list()}
- else if(el.id==='cq')cmpList();else if(el.id==='iq_q'){iqQ=el.value;const pos=el.selectionStart;render();const n=$('#iq_q');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(ex){}}}else if(el.id==='pq')palSearch(el.value);else if(el.id==='nt'){S.notes=el.value;save()}
+ else if(el.id==='cq')cmpList();else if(el.id==='pq')palSearch(el.value);else if(el.id==='nt'){S.notes=el.value;save()}
  else if(el.id==='mkans'&&MK.active&&MK.items[MK.idx]){MK.answers[MK.items[MK.idx].id]=el.value}
  else if(a==='mine'){meta(el.dataset.id).mine=el.value;save()}else if(a==='note'){meta(el.dataset.id).note=el.value;save()}else if(a==='qlink'){let v=el.value.trim();if(v&&!/^https?:\/\//i.test(v))v='https://'+v;if(v)meta(el.dataset.id).link=v;else delete meta(el.dataset.id).link;save();if(pg(route))list()}
  else if(a==='rng'){const k=el.dataset.k;S.cfg[k]=+el.value;$('#v_'+k).textContent=el.value;save();if(k==='sbw')sidebar();else theme()}});
