@@ -31,16 +31,22 @@ A modern, multi-user **Study & Placement Prep Dashboard** built with a glassmorp
   - Offline caching for the app shell, icons, and bundled study/company datasets, with automatic cloud sync when back online.
 - **11 Curated Study Sheets (1,318 Questions)**
   - *TCS NQT Questions*, *DSA Patterns*, *Striver A2Z*, *SQL Practice*, *Top 110 SQL Queries*, *GenAI Interview Q&A*, *LLM & GenAI Questions*, *LLM & GenAI Topics*, *Resume Interview Questions*, *Aptitude Tracker*, and *Communication Plan*.
-  - Track completion status (`Not started`, `In progress`, `Done`, `Revise`), confidence ratings (`1–5`), custom notes, personal code/answers, random Practice mode, and add your own custom questions.
-- **Companies Directory (617 Companies)**
+  - Track completion status (`Not started`, `In progress`, `Done`, `Revise`), confidence ratings (`1–5`), custom notes, personal code/answers, random Practice mode, direct LeetCode/GFG/search links, and add your own custom questions.
+  - **Spaced Repetition (`Due Today`):** Dashboard revision queue with **Easy / Hard / Forgot** ratings (`1d / 3d / 7d / 15d / 30d` intervals) and automatic interval adjustment.
+- **Mock Interview Mode**
+  - Pick any sheet or topic, practice under a per-question countdown timer, write or speak answers (Web Speech API dictation), self-rate into your spaced-repetition queue, and request optional **AI Feedback** via a secure Supabase Edge Function (`supabase/functions/ai-feedback`).
+- **PWA & Email Reminders**
+  - Browser/PWA daily notifications for revisions due, upcoming deadlines/interviews/follow-ups, and study streak protection, plus optional daily email reminders via Supabase Edge Functions (`send-reminders`) + `pg_cron`.
+- **Companies Directory (617+ Companies)**
   - Filter by priority, company type, and application status; sort by sheet order, priority, fresher CTC package, or A–Z.
   - Automatic brand logos (`thesvg` + multi-provider favicon fallback) with per-company domain override (`✎`).
   - One-click **+ Track** to add any company directly to your Application Tracker.
-- **Application Tracker**
-  - Switch between **Table** and **Kanban** (drag-and-drop) views across 10 hiring stages.
-  - Export all applications to **CSV**.
+- **Application Tracker (Table, Kanban, Calendar, Offers & Funnel)**
+  - Switch between **Table**, **Kanban** (drag-and-drop), **Calendar** (deadlines, interviews & follow-ups), **Offers** (side-by-side CTC / joining date comparison), and **Funnel** (`Applied → OA → Interview → Offer`) views.
+  - Tracks contact/referral person, follow-up date, per-stage notes, full stage timeline history, and **CSV** export.
 - **Dashboard, Focus Timer & Study Analytics**
-  - Greeting, 12/24-hour clock, **Focus Mode** (Pomodoro 25 min / Stopwatch), To-Do list, personal Notes, Quick Access job/AI shortcuts, global **Command Palette (`Ctrl + K`)**, and Study Analytics charts (Daily / Weekly / Monthly).
+  - Greeting, 12/24-hour clock, **Focus Mode** (Pomodoro 25 min / Stopwatch), To-Do list, personal Notes, Quick Access job/AI shortcuts, global **Command Palette (`Ctrl + K`)**.
+  - **Study Analytics:** 26-week GitHub-style study heatmap, weekly questions & hours progress rings, Weak Topics Detector (`1-click Open / Mock`), auto-generated weekly summary, and Daily / Weekly / Monthly charts.
   - Customizable glass transparency, purple accent intensity, background blur, custom wallpaper upload, and JSON backup export/restore.
 
 ---
@@ -56,7 +62,11 @@ cozy-prep-hub/
 ├── icons/                 # PNG app icons (192x192, 512x512, maskable 512x512, Apple 180x180)
 ├── screenshots/           # App screenshots for documentation
 ├── supabase/
-│   └── schema.sql         # PostgreSQL tables (profiles, user_states), triggers, RLS & grants
+│   ├── schema.sql         # PostgreSQL tables (profiles, user_states), triggers, RLS & grants
+│   ├── reminders_cron.sql # Optional pg_cron schedule for daily email reminders
+│   └── functions/
+│       ├── ai-feedback/   # Edge Function for Mock Interview AI feedback (Gemini / OpenAI)
+│       └── send-reminders/# Edge Function for Resend email reminders (due revisions, deadlines, streak)
 ├── README.md              # Project documentation
 └── .gitignore
 ```
@@ -106,6 +116,17 @@ If you fork this project and want to connect your **own** Supabase backend:
    - Paste them into `DEFAULT_SB_URL` and `DEFAULT_SB_KEY` near the top of the `<script>` in [`index.html`](index.html#L159) *(or remove them to allow users to enter their own via the Sign-In screen)*.
 
 > **Security note:** The `sb_publishable_...` / `anon` key in `index.html` is intentionally public for browser clients and is secured by PostgreSQL Row-Level Security (`auth.uid()`). Never commit any `service_role` / `sb_secret_...` key or database password.
+
+### Optional: AI Mock Feedback & Daily Email Reminders (Edge Functions)
+1. Deploy both Supabase Edge Functions using the Supabase CLI:
+   ```bash
+   supabase functions deploy ai-feedback
+   supabase functions deploy send-reminders
+   ```
+2. Add your secrets in **Supabase Dashboard → Edge Functions → Secrets** (or `supabase secrets set`):
+   - For AI Feedback (`ai-feedback`): `GEMINI_API_KEY` (or `OPENAI_API_KEY`)
+   - For Email Reminders (`send-reminders`): `RESEND_API_KEY`, `REMINDER_FROM_EMAIL`, `CRON_SECRET`, `APP_URL`
+3. Enable `pg_cron` & `pg_net` in **Supabase → Database → Extensions** and run [`supabase/reminders_cron.sql`](supabase/reminders_cron.sql) in the SQL Editor (after replacing the project URL & cron secret) to schedule daily 8:00 PM IST reminder checks.
 
 ---
 
