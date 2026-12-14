@@ -1,0 +1,162 @@
+{
+  "sections": [
+    {
+      "title": "Core Subjects",
+      "cards": [
+        {
+          "id": "iq-dbms",
+          "title": "DBMS Questions",
+          "desc": "ACID properties, normalization, indexing, B+ trees, concurrency control, and deadlocks.",
+          "icon": "db",
+          "accent": "#60A5FA",
+          "items": [
+            {"id": "iq-dbms-1", "g": "Transactions", "t": "Explain ACID properties with real banking examples.", "lv": "Easy", "a": "Atomicity (all-or-nothing commit/rollback), Consistency (invariants/constraints hold), Isolation (concurrent tx visibility levels), Durability (WAL/disk persistence after commit).", "tip": "Pair Atomicity with undo log and Durability with redo/WAL."},
+            {"id": "iq-dbms-2", "g": "Normalization", "t": "Difference between 3NF and BCNF.", "lv": "Medium", "a": "3NF allows A -> B if B is a prime attribute; BCNF strictly requires the left-hand side of every non-trivial functional dependency to be a superkey.", "tip": "BCNF eliminates remaining redundancy on overlapping candidate keys."},
+            {"id": "iq-dbms-3", "g": "Indexing", "t": "Why do databases use B+ Trees instead of Hash Indexes for range queries?", "lv": "Medium", "a": "B+ Trees keep keys sorted in linked leaf nodes enabling fast O(log N + K) range scans, whereas hash indexes only support O(1) equality lookups.", "tip": "Mention leaf-level doubly linked list."}
+          ]
+        },
+        {
+          "id": "iq-os",
+          "title": "OS Questions",
+          "desc": "Processes vs threads, CPU scheduling, virtual memory, paging, mutexes, and deadlocks.",
+          "icon": "layers",
+          "accent": "#F97316",
+          "items": [
+            {"id": "iq-os-1", "g": "Concurrency", "t": "Process vs Thread: memory sharing & context switch cost.", "lv": "Easy", "a": "Processes have isolated address spaces (IPC needed); threads share heap/code within a process and have separate stacks/registers, making thread context switches much cheaper.", "tip": "Mention TLB flush cost on process switch."},
+            {"id": "iq-os-2", "g": "Memory", "t": "What is Virtual Memory, Page Fault, and Thrashing?", "lv": "Medium", "a": "Virtual memory maps virtual pages to physical frames via page tables + TLB. Accessing an unmapped page triggers a page fault. Excess paging causes thrashing (CPU spends more time swapping than executing).", "tip": "Mitigated by working-set model / LRU replacement."},
+            {"id": "iq-os-3", "g": "Deadlocks", "t": "Four Coffman conditions for a Deadlock.", "lv": "Easy", "a": "Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait.", "tip": "Breaking lock ordering breaks Circular Wait."}
+          ]
+        },
+        {
+          "id": "iq-oops",
+          "title": "OOPS Questions",
+          "desc": "Encapsulation, abstraction, runtime polymorphism, SOLID principles, and design patterns.",
+          "icon": "code",
+          "accent": "#4ADE80",
+          "items": [
+            {"id": "iq-oops-1", "g": "Polymorphism", "t": "Compile-time vs Runtime Polymorphism (VTable).", "lv": "Easy", "a": "Overloading resolves at compile time; virtual method overriding resolves at runtime via vptr/vtable dispatch.", "tip": "Mention virtual destructors in C++."},
+            {"id": "iq-oops-2", "g": "SOLID", "t": "Explain all five SOLID principles briefly.", "lv": "Medium", "a": "Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion.", "tip": "Give a 1-line code refactor example for Open/Closed or DIP."}
+          ]
+        },
+        {
+          "id": "iq-cn",
+          "title": "Computer Networks",
+          "desc": "OSI/TCP-IP layers, HTTP/HTTPS handshake, DNS resolution, congestion control, and sockets.",
+          "icon": "cloud",
+          "accent": "#38BDF8",
+          "items": [
+            {"id": "iq-cn-1", "g": "Protocols", "t": "Walk through what happens when you type a URL and press Enter.", "lv": "Medium", "a": "DNS cache/recursive lookup -> TCP 3-way handshake -> TLS 1.3 handshake -> HTTP request/response -> browser DOM/CSSOM/render.", "tip": "Note TLS 1.3 reduces handshake to 1-RTT."},
+            {"id": "iq-cn-2", "g": "Transport", "t": "TCP vs UDP: guarantees, headers, and use cases.", "lv": "Easy", "a": "TCP is connection-oriented, reliable, ordered, congestion-controlled (HTTP/DB); UDP is connectionless, low-overhead, best-effort (video streaming, DNS, gaming).", "tip": "Mention QUIC / HTTP/3 runs over UDP."}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Web Development",
+      "cards": [
+        {
+          "id": "iq-js",
+          "title": "JavaScript Questions",
+          "desc": "Closures, event loop, microtasks vs macrotasks, prototypes, async/await, and memory.",
+          "icon": "code",
+          "accent": "#FACC15",
+          "items": [
+            {"id": "iq-js-1", "g": "Runtime", "t": "Explain the JS Event Loop, Call Stack, Microtasks & Macrotasks.", "lv": "Medium", "a": "Sync call stack empties first -> all queued Microtasks (Promise.then, queueMicrotask) drain -> next Macrotask (setTimeout, I/O) -> render.", "tip": "Promise callbacks always run before setTimeout(0)."},
+            {"id": "iq-js-2", "g": "Scoping", "t": "What is a Closure and where do you use it?", "lv": "Easy", "a": "A function bundled with references to its lexical environment, enabling private state, memoization, debouncing, and currying.", "tip": "Watch for stale closures in loops/hooks."}
+          ]
+        },
+        {
+          "id": "iq-ts",
+          "title": "TypeScript Questions",
+          "desc": "Type narrowing, generics, utility types, union vs intersection, and interface vs type.",
+          "icon": "code",
+          "accent": "#60A5FA",
+          "items": [
+            {"id": "iq-ts-1", "g": "Type System", "t": "Difference between interface and type alias, and unknown vs any.", "lv": "Easy", "a": "Interfaces support declaration merging; types support unions/tuples/mapped types cleanly. unknown requires type narrowing before use, whereas any disables type checking.", "tip": "Always prefer unknown over any at API boundaries."}
+          ]
+        },
+        {
+          "id": "iq-react",
+          "title": "React Questions",
+          "desc": "Reconciliation, hooks rules, state batching, memoization, and rendering performance.",
+          "icon": "layers",
+          "accent": "#38BDF8",
+          "items": [
+            {"id": "iq-react-1", "g": "Internals", "t": "How does React Reconciliation & keys work?", "lv": "Medium", "a": "React diffs Fiber trees using element type and stable sibling keys; array index keys break state/DOM reuse when items reorder or insert.", "tip": "Use stable IDs for keys."},
+            {"id": "iq-react-2", "g": "Hooks", "t": "When should you use useMemo / useCallback vs leaving them out?", "lv": "Medium", "a": "Use them only to preserve referential equality for memoized children / effect dependencies or genuinely expensive pure calculations — premature memoization adds overhead.", "tip": "Profile with React DevTools first."}
+          ]
+        },
+        {
+          "id": "iq-node",
+          "title": "Node.js Questions",
+          "desc": "libuv worker pool, streams, backpressure, clustering, and non-blocking API design.",
+          "icon": "build",
+          "accent": "#4ADE80",
+          "items": [
+            {"id": "iq-node-1", "g": "Architecture", "t": "How does single-threaded Node.js handle concurrent I/O?", "lv": "Medium", "a": "OS epoll/kqueue async sockets for network I/O and libuv threadpool for FS/crypto/DNS callbacks scheduled back onto the event loop.", "tip": "CPU-heavy loops block the main thread; offload to Worker Threads."}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Programming Languages",
+      "cards": [
+        {
+          "id": "iq-cpp",
+          "title": "C++ Questions",
+          "desc": "RAII, smart pointers, move semantics, STL internals, and memory layout.",
+          "icon": "code",
+          "accent": "#60A5FA",
+          "items": [
+            {"id": "iq-cpp-1", "g": "Memory", "t": "unique_ptr vs shared_ptr vs weak_ptr.", "lv": "Medium", "a": "unique_ptr has sole ownership (zero overhead); shared_ptr uses atomic ref-counting; weak_ptr breaks cyclic shared_ptr references.", "tip": "Prefer make_unique / make_shared."}
+          ]
+        },
+        {
+          "id": "iq-java",
+          "title": "Java Questions",
+          "desc": "JVM internals, garbage collection, HashMap internals, concurrency, and Streams.",
+          "icon": "code",
+          "accent": "#F97316",
+          "items": [
+            {"id": "iq-java-1", "g": "Collections", "t": "How does HashMap handle hash collisions in Java 8+?", "lv": "Medium", "a": "Bucket array of linked nodes transitions to a Red-Black Tree when bin size reaches threshold 8 (and capacity >= 64), improving worst-case from O(N) to O(log N).", "tip": "Explain hashCode() and equals() contract."}
+          ]
+        },
+        {
+          "id": "iq-python",
+          "title": "Python Questions",
+          "desc": "GIL, generators, decorators, asyncio, memory management, and dataclasses.",
+          "icon": "code",
+          "accent": "#FACC15",
+          "items": [
+            {"id": "iq-py-1", "g": "Runtime", "t": "What is the GIL and how do you scale CPU-bound vs IO-bound Python?", "lv": "Medium", "a": "CPython Global Interpreter Lock allows one thread to execute Python bytecode at a time; use multiprocessing / C extensions for CPU-bound work and asyncio/threads for IO-bound tasks.", "tip": "Mention NumPy/PyTorch release the GIL in C kernels."}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "DevOps & Databases",
+      "cards": [
+        {
+          "id": "iq-docker",
+          "title": "Docker & Kubernetes",
+          "desc": "Container layers, multi-stage builds, Pods, Deployments, Services, and autoscaling.",
+          "icon": "cloud",
+          "accent": "#38BDF8",
+          "items": [
+            {"id": "iq-doc-1", "g": "Containers", "t": "How do Docker image layers & multi-stage builds shrink images?", "lv": "Easy", "a": "Each instruction adds a cached read-only unionfs layer; multi-stage builds compile in a builder stage and copy only runtime artifacts to a slim/distroless final image.", "tip": "Order COPY package.json before source code for layer cache hits."}
+          ]
+        },
+        {
+          "id": "iq-pg",
+          "title": "PostgreSQL & Redis",
+          "desc": "MVCC, vacuuming, query plans, Redis data structures, eviction, and caching patterns.",
+          "icon": "db",
+          "accent": "#A78BFA",
+          "items": [
+            {"id": "iq-pg-1", "g": "Internals", "t": "How does PostgreSQL MVCC avoid read-write locks?", "lv": "Medium", "a": "Updates write new row tuple versions tagged with transaction IDs (xmin/xmax) so readers see consistent snapshots without blocking writers; VACUUM reclaims dead tuples.", "tip": "Contrast cache-aside vs write-through in Redis."}
+          ]
+        }
+      ]
+    }
+  ]
+}
